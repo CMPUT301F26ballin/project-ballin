@@ -83,6 +83,13 @@ class MainOwnerMenu(){
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 OwnerOptionsButton(
+                    "My Conversations",
+                    "messageListScreen/$ownerID",
+                    "toOwnerConversations",
+                    navController
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+                OwnerOptionsButton(
                     "Past Notifications",
                     "OwnerNotificationListScreen/$ownerID",
                     "toOwnerPastNotifications",

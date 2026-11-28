@@ -70,13 +70,12 @@ class CampsiteDetailScreen(){
 
         TopAppBar(navController, "Campsite Details") {
             var showAvailability by remember { mutableStateOf(false) }
-            var showMap by remember { mutableStateOf(false) }
 
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(16.dp, 0.dp)
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(state = rememberScrollState(), enabled = !mapMoving)
             ) {
 
                 Spacer(modifier = Modifier.padding(8.dp))

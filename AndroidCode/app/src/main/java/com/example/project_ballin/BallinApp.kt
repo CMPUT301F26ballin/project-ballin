@@ -126,6 +126,7 @@ class BallinApp() {
 
         //MessagingScreen
         val messagingScreen = MessagingScreen()
+        val messageListScreen = com.example.project_ballin.reusableui.MessageListScreen()
 
         //Reporting/Violation Screens
         val adminViolationChoiceScreen = AdminViolationChoiceScreen()
@@ -220,9 +221,34 @@ class BallinApp() {
                     onCancel = { reservationList.cancelReservation(res) })
             }
 
+            composable("messageListScreen/{senderID}") {
+                val senderID = it.arguments!!.getString("senderID")
+
+                val conversations = messageList.getConversations(senderID!!)
+
+                messageListScreen.MessageListScreen(
+                    navController,
+                    senderID,
+                    conversations,
+                    onGetUserName = {
+                        val returnString: String
+                        val entrant = entrantList.getEntrant(it)
+                        if(entrant == null){
+                            returnString = ownerList.getOwner(it)!!.firstName
+                        }
+                        else{
+                            returnString = entrant.firstName
+                        }
+                        returnString
+                    }
+
+                    )
+
+            }
+
             composable("messagingScreen/{senderID}/{receiverID}") {
-                val senderID = it.arguments!!.getString("UserID")
-                val receiverID = it.arguments!!.getString("OwnerID")
+                val senderID = it.arguments!!.getString("senderID")
+                val receiverID = it.arguments!!.getString("receiverID")
 
                 var recipientName: String
                 val user = entrantList.getEntrant(receiverID!!)

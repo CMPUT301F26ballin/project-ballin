@@ -93,7 +93,7 @@ class ReservationDetailScreen {
                     Text("End Date: $endDate")
                 }
                 Row(modifier = Modifier.padding(16.dp)){
-                    Button(onClick = {navController.navigate("messagingScreen/${res.userID}/${ownerID}")},
+                    Button(onClick = {navController.navigate("messagingScreen/${ownerID}/${res.userID}")},
                         modifier = Modifier.fillMaxWidth()) {
                         Text("Message User")
                     }
