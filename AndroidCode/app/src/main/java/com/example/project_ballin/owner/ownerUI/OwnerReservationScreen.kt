@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material3.Card
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -51,7 +52,7 @@ class OwnerReservationScreen {
                 .padding(16.dp)) {
                 itemsIndexed(reservations) { index, reservation ->
                     ReservationRow(reservation, onClick = {if(clickable){
-                     navController.navigate("reservationDetailScreen/$reservation")
+                     navController.navigate("reservationDetailScreen/$reservation/$ownerID")
                     }})
                     if (index < reservations.lastIndex) {
                         HorizontalDivider()
@@ -72,7 +73,7 @@ class OwnerReservationScreen {
         val endDate = formatDateMillisToDMY(reservation.dates.last())
         val reserverName = entrantList.getEntrant(reservation.userID!!)
 
-        Column(modifier = Modifier.fillMaxWidth().clickable(onClick = {onClick()})) {
+        Card(modifier = Modifier.fillMaxWidth().clickable(onClick = {onClick()})) {
             Row(modifier = Modifier.padding(8.dp)) {
                 Text("Start Date: $startDate")
                 Spacer(modifier = Modifier.width(12.dp))

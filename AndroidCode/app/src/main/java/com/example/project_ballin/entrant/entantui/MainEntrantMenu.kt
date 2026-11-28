@@ -73,6 +73,13 @@ class MainEntrantMenu(){
                     navController
                 )
                 Spacer(modifier = Modifier.height(16.dp))
+                EntrantHomeButton(
+                    "MY CONVERSATIONS",
+                    "messageListScreen/$entrantID",
+                    "MY CONVERSATIONS",
+                    navController
+                )
+                Spacer(modifier = Modifier.height(16.dp))
                 EntrantHomeButton("SCAN QR CODE", "ScanQRCode/${entrantID}", "SCAN QR CODE", navController)
                 Spacer(modifier = Modifier.height(16.dp))
                 EntrantHomeButton(

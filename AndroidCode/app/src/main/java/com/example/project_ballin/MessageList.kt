@@ -103,4 +103,52 @@ class MessageList {
         return returnList
     }
 
+    /**
+     * A method that returns a list of all users the sender has messaged previously.
+     *
+     * @param senderID A string of the messaging user's ID
+     * @return A list of the most recent messages in each of the user's conversations
+     * */
+    fun getConversations(senderID: String): List<Message>{
+        val returnList = mutableListOf<Message>()
+        messages.forEach { message ->
+            if(message.senderID == senderID){
+                var conversationExists = false
+                returnList.forEach { otherMessage ->
+                    if(otherMessage.senderID==message.recipientID || otherMessage.recipientID==message.recipientID){
+                        conversationExists = true
+                        if(otherMessage.dateSent < message.dateSent){
+                            returnList.add(message)
+                            returnList.remove(otherMessage)
+                        }
+                    }
+
+                }
+                if(!conversationExists){
+                    returnList.add(message)
+                }
+            }
+            else if(message.recipientID == senderID){
+                var conversationExists = false
+                returnList.forEach { otherMessage ->
+                    if(otherMessage.senderID==message.senderID || otherMessage.recipientID==message.senderID){
+                        conversationExists = true
+                        if(otherMessage.dateSent < message.dateSent){
+                            returnList.add(message)
+                            returnList.remove(otherMessage)
+                        }
+                    }
+
+                }
+                if(!conversationExists){
+                    returnList.add(message)
+                }
+            }
+        }
+        returnList.sortByDescending { message -> message.dateSent }
+        returnList.reverse()
+        return returnList
+
+    }
+
 }
