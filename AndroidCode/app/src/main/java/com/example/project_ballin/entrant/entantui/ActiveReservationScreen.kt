@@ -390,7 +390,7 @@ class ActiveReservationScreen {
 
                 Button(
                     onClick = {
-
+                        navController.navigate("messageScreen/${entrant.userID}/${campsite!!.ownerID}")
                     },
                     modifier = Modifier
                         .fillMaxWidth()

@@ -247,8 +247,8 @@ class BallinApp() {
             }
 
             composable("messagingScreen/{senderID}/{receiverID}") {
-                val senderID = it.arguments!!.getString("UserID")
-                val receiverID = it.arguments!!.getString("OwnerID")
+                val senderID = it.arguments!!.getString("senderID")
+                val receiverID = it.arguments!!.getString("receiverID")
 
                 var recipientName: String
                 val user = entrantList.getEntrant(receiverID!!)
