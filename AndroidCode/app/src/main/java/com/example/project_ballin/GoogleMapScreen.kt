@@ -15,6 +15,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -30,12 +31,15 @@ import com.google.maps.android.compose.CameraPositionState
 import com.google.maps.android.compose.GoogleMap
 import com.google.maps.android.compose.Marker
 import com.google.android.gms.maps.model.Marker
+import com.google.maps.android.compose.CameraMoveStartedReason
 import com.google.maps.android.compose.rememberCameraPositionState
 import com.google.maps.android.compose.rememberMarkerState
 
 /**
  * A general composable screen that can be inserted into any place that needs a Google Maps view.
  * The screen can take in a campsite object and display its location on the screen.
+ *
+ *
  *
  *
  * */
@@ -45,6 +49,11 @@ class GoogleMapScreen {
      * The screen composable function that displays the map. Shows the current location of a given campsite
      * and allows for editing that location (in scenarios where that is needed.)
      *
+     * Sources:
+     * Title: Google Maps CameraPosition Jetpack Compose
+     * Inquirer: mlauth (Nov 29, 2022)
+     * Responder: Stephen Venouze (Nov 30, 2022)
+     * https://stackoverflow.com/questions/74615693/google-maps-cameraposition-jetpack-compose
      *
      * */
     @SuppressLint("NotConstructor")
@@ -57,10 +66,17 @@ class GoogleMapScreen {
 
         val cameraPositionState = rememberCameraPositionState{
             position = CameraPosition(curLoc, 5f, 0f, 0f)
-            onMoving(isMoving)
         }
         val markerState = rememberMarkerState(position = curLoc)
 
+        LaunchedEffect(cameraPositionState.isMoving) {
+            if(cameraPositionState.isMoving && cameraPositionState.cameraMoveStartedReason == CameraMoveStartedReason.GESTURE){
+                onMoving(true)
+            }
+            else{
+                onMoving(false)
+            }
+        }
 
         Card(modifier = Modifier.fillMaxSize()){
             Column{
@@ -78,6 +94,7 @@ class GoogleMapScreen {
                     },
                     cameraPositionState = cameraPositionState
                 ) {
+                    if(cameraPositionState.isMoving)
                     Marker(
                         state = markerState,
 
