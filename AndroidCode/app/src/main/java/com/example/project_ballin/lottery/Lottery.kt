@@ -47,6 +47,15 @@ data class Lottery(
     var losers: MutableList<String> = mutableListOf(),
     var bWinnersDrawn: Boolean = false
 ){
+
+    /**
+     * Adds a user to the given lottery's list of winners
+     * @param id the userID of the winning entrant
+     * */
     fun addWinner(id: String) { winners.add(id) }
+    /**
+     * Adds a user to the given lottery's list of losers
+     * @param id the userID of the winning entrant
+     * */
     fun addLoser(id: String) { losers.add(id) }
 }

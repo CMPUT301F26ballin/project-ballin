@@ -3,7 +3,6 @@ package com.example.project_ballin
 import android.annotation.SuppressLint
 import android.util.Log
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -32,7 +31,6 @@ import com.example.project_ballin.entrant.entantui.MainEntrantMenu
 import com.example.project_ballin.entrant.entantui.PastReservationScreen
 import com.example.project_ballin.lottery.Lottery
 import com.example.project_ballin.lottery.LotteryList
-import com.example.project_ballin.owner.Owner
 //import com.example.project_ballin.owner.ownerUI.CampsiteDetailScreen commented out cuz its giving me an error -Nick
 import com.example.project_ballin.owner.ownerUI.CampsiteInputScreen
 import com.example.project_ballin.owner.ownerUI.CampsiteListScreen
@@ -43,8 +41,6 @@ import com.example.project_ballin.owner.ownerUI.OwnerReservationScreen
 import com.example.project_ballin.reusableui.PolicyGuidelinesScreen
 import com.example.project_ballin.reusableui.UserProfile
 import com.example.project_ballin.reusableui.UserReportScreen
-import com.google.firebase.firestore.Blob
-import kotlin.uuid.Uuid
 import com.example.project_ballin.owner.ownerUI.NotificationSendScreen
 import com.example.project_ballin.owner.ownerUI.OwnerNotificationListScreen
 import com.example.project_ballin.owner.ownerUI.WaitlistListScreen
@@ -126,7 +122,7 @@ class BallinApp() {
 
         //MessagingScreen
         val messagingScreen = MessagingScreen()
-        val messageListScreen = com.example.project_ballin.reusableui.MessageListScreen()
+        val conversationListScreen = com.example.project_ballin.reusableui.ConversationListScreen()
 
         //Reporting/Violation Screens
         val adminViolationChoiceScreen = AdminViolationChoiceScreen()
@@ -226,7 +222,7 @@ class BallinApp() {
 
                 val conversations = messageList.getConversations(senderID!!)
 
-                messageListScreen.MessageListScreen(
+                conversationListScreen.MessageListScreen(
                     navController,
                     senderID,
                     conversations,
