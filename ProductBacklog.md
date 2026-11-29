@@ -5,7 +5,7 @@
 - Story Points: 1
 - Risk: Low
 
-**US 01.01.02 As an entrant, I want to filter campsites by location, date, and number of guests.** 
+**US 01.01.02 As an entrant, I want to filter campsites by location, date, and number of guests.**✅ 
 - Story Points: 2
 - Risk: Low
 
@@ -235,7 +235,7 @@
 - Story Points: 3
 - Risk: Medium
 
-**US 03.02.05 As an admin, I should be able to be a campsite owner and/or entrant with my admin profile**
+**US 03.02.05 As an admin, I should be able to be a campsite owner and/or entrant with my admin profile**✅
 - Story Points: 8
 - Risk: High
 

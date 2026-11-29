@@ -1,5 +1,6 @@
 package com.example.project_ballin.lottery
 
+import androidx.compose.runtime.mutableStateListOf
 import com.example.project_ballin.Campsite
 import com.example.project_ballin.User
 import com.example.project_ballin.entrant.Entrant
@@ -58,4 +59,6 @@ data class Lottery(
      * @param id the userID of the winning entrant
      * */
     fun addLoser(id: String) { losers.add(id) }
+
+
 }

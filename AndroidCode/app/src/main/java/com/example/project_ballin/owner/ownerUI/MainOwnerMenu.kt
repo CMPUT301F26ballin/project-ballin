@@ -13,6 +13,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -22,6 +23,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.project_ballin.OwnerList
 import com.example.project_ballin.UserRole
+import com.example.project_ballin.lottery.Lottery
 import com.example.project_ballin.reusableui.TopAppBar
 import com.example.project_ballin.reusableui.UserDetailModel
 
@@ -43,7 +45,15 @@ class MainOwnerMenu(){
  * */
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
-    fun OwnerMenuScreen(navController: NavController, ownerID: String,  adminPrivileges: Boolean = false) {
+    fun OwnerMenuScreen(navController: NavController,
+                        ownerID: String,
+                        adminPrivileges: Boolean = false,
+                        checkOverdueLotteries: () -> Unit)
+    {
+        // check for overdue lotteries to draw
+        LaunchedEffect(Unit) {
+            checkOverdueLotteries()
+        }
 
         val ownerList = remember { OwnerList() }
         val owner = ownerList.getOwner(ownerID)

@@ -1,5 +1,7 @@
 package com.example.project_ballin.lottery
 
+import kotlin.String
+
 /**
  * A class that draws the winners for a lottery, and
  * removes the winners from the pool after being drawn
@@ -7,17 +9,45 @@ package com.example.project_ballin.lottery
  */
 class LotteryDrawer {
 
-    fun draw(lottery: Lottery): List<String> {
+    fun checkOverdueLotteries(
+        lotteries: List<Lottery>,
+        notify: (message: String, lotteryID: String, entrantIDs: List<String>) -> Boolean): List<Lottery> {
+        var now: Long = System.currentTimeMillis()
+        val overdue = mutableListOf<Lottery>()
+        lotteries.forEach { lottery ->
+            lottery.registrationEnd?.let {
+                if (it <= now && !lottery.bWinnersDrawn) {
+                    // lottery overdue and undrawn
+                    draw(lottery, notify)
+                    overdue += lottery
+                }
+            }
+        }
+        return overdue
+    }
+
+    fun draw(
+        lottery: Lottery,
+        notify: (message: String, lotteryID: String, entrantIDs: List<String>) -> Boolean): List<String>
+    {
+        lottery.bWinnersDrawn = true
         val winners = lottery.waitList.shuffled().take(lottery.numWinners)
         winners.forEach {
             lottery.waitList.remove(it)
             lottery.addWinner(it)
         }
+        notify("Congratulation! You won a lottery!",
+            lottery.lotteryID,
+            lottery.winners)
+
         // Everyone still on the waitlist lost
         lottery.waitList.toList().forEach {
             lottery.waitList.remove(it)
             lottery.addLoser(it)
         }
+        notify("Sorry! You didn't win the lottery.",
+            lottery.lotteryID,
+            lottery.losers)
         return winners
     }
 }

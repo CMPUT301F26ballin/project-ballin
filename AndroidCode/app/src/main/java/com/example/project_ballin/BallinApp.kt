@@ -30,6 +30,7 @@ import com.example.project_ballin.entrant.entantui.EntrantSiteSelector
 import com.example.project_ballin.entrant.entantui.MainEntrantMenu
 import com.example.project_ballin.entrant.entantui.PastReservationScreen
 import com.example.project_ballin.lottery.Lottery
+import com.example.project_ballin.lottery.LotteryDrawer
 import com.example.project_ballin.lottery.LotteryList
 //import com.example.project_ballin.owner.ownerUI.CampsiteDetailScreen commented out cuz its giving me an error -Nick
 import com.example.project_ballin.owner.ownerUI.CampsiteInputScreen
@@ -136,9 +137,19 @@ class BallinApp() {
 
 
             composable("OwnerMenu/{OwnerID}") {
-                val ownerIDString = it.arguments!!.getString("OwnerID")
+                val ownerIDString = it.arguments!!.getString("OwnerID")!!
                 val hasAdminPrivileges = (adminList.getAdmin(ownerIDString!!) != null)
-                mainOwnerMenu.OwnerMenuScreen(navController, ownerIDString!!, hasAdminPrivileges)
+                mainOwnerMenu.OwnerMenuScreen(
+                    navController, ownerIDString,
+                    hasAdminPrivileges,
+                    checkOverdueLotteries = {
+                        val drawn = LotteryDrawer().checkOverdueLotteries(
+                            lotteryList.getOwnerLotteries(ownerIDString)
+                        ) { msg, lotteryID, ids ->
+                            notificationList.sendToEntrants(msg, lotteryID, ids) }
+                        drawn.forEach { lotteryList.updateLottery(it, it)}
+                    }
+                )
             }
 
             composable("CampsiteListScreen/{OwnerID}") {
@@ -385,7 +396,8 @@ class BallinApp() {
                 }
                 WaitlistListScreen().WaitlistListScreen(
                     navController,
-                    entrants
+                    entrants,
+                    reservationList
                 )
             }
 
@@ -571,7 +583,8 @@ class BallinApp() {
                     EntrantBrowseReservations().BrowseReservations(
                         navController,
                         campsiteList,
-                        entrant
+                        entrant,
+                        lotteryList
                     )
                 }
             }
@@ -583,7 +596,14 @@ class BallinApp() {
                         navController,
                         entrant,
                         campsiteList,
-                        reservationList
+                        reservationList,
+                        lotteryList,
+                        onLeaveLottery = { lottery, entrant ->
+                            lotteryList.leaveWaitingList(lottery.lotteryID, entrant.userID)
+                        },
+                        onLeaveReservation = { reservation ->
+                            reservationList.cancelReservation(reservation)
+                        }
                     )
                 }
             }
