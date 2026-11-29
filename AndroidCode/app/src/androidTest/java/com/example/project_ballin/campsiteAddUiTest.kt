@@ -10,6 +10,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -22,6 +23,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.example.project_ballin.entrant.Entrant
 import com.example.project_ballin.entrant.Reservation
 import com.example.project_ballin.owner.ownerUI.CampsiteInputScreen
 import com.example.project_ballin.owner.ownerUI.CampsiteListScreen
@@ -41,9 +43,10 @@ class campsiteAddUiTest {
     private lateinit var reservationScreen: OwnerReservationScreen
     private lateinit var testSite: Campsite
     private lateinit var siteList: MutableList<Campsite>
+    private lateinit var resList: MutableList<Reservation>
     private lateinit var stubNavController: NavHostController
     private lateinit var stubOwnerID: String
-
+    private lateinit var reservationDetailScreen: ReservationDetailScreen
     
 
     @get:Rule
@@ -58,6 +61,7 @@ class campsiteAddUiTest {
         campsiteInputScreen = CampsiteInputScreen()
         campsiteDetailScreen = CampsiteDetailScreen()
         reservationScreen = OwnerReservationScreen()
+        reservationDetailScreen = ReservationDetailScreen()
         testSite = Campsite(
             name = "Test1",
             ID = "1",
@@ -76,6 +80,31 @@ class campsiteAddUiTest {
 
 
         )
+
+        resList = mutableListOf(Reservation(
+            "1",
+            listOf(System.currentTimeMillis()-(60000*60*24)),
+            "1",
+            false,
+            "1"
+
+        ),
+            Reservation(
+                "1",
+                listOf(System.currentTimeMillis()+(60000*60*24)),
+                "1",
+                false,
+                "2"
+
+            ),
+            Reservation(
+                "1",
+                listOf(System.currentTimeMillis()+(2*60000*60*24)),
+                "1",
+                true,
+                "3"
+
+            ))
 
         siteList = mutableListOf(testSite)
 
@@ -132,45 +161,55 @@ class campsiteAddUiTest {
             composable("ownerReservationScreen/{CampID}/{Type}/{OwnerID}") {
                 val siteIDString = it.arguments!!.getString("CampID")
                 val type = it.arguments!!.getString("Type")
-                var resList = listOf<Reservation>()
+                var reserveList = mutableListOf<Reservation>()
                 val ownerID = it.arguments!!.getString("OwnerID")
 
                 if (type == "Past") {
-                    resList = listOf(Reservation(
-                        "1",
-                        listOf(System.currentTimeMillis()-(60000*60*24)),
-                        "1",
-                        false,
-                        "1"
-
-                    ))
+                    resList.forEach { res->
+                        if(res.dates!!.last() < System.currentTimeMillis() && res.cancelled == false){
+                            reserveList.add(res)
+                        }
+                    }
                 } else if (type == "Active") {
-                    resList = listOf(Reservation(
-                        "1",
-                        listOf(System.currentTimeMillis()+(60000*60*24)),
-                        "1",
-                        false,
-                        "2"
-
-                    ))
+                    resList.forEach { res->
+                        if(res.dates!!.last() >= System.currentTimeMillis() && res.cancelled == false){
+                            reserveList.add(res)
+                        }
+                    }
                 } else if (type == "Cancelled") {
-                    resList = listOf(Reservation(
-                        "1",
-                        listOf(System.currentTimeMillis()+(2*60000*60*24)),
-                        "1",
-                        true,
-                        "3"
-
-                    ))
+                    resList.forEach { res->
+                        if(res.cancelled == true){
+                            reserveList.add(res)
+                        }
+                    }
                 }
 
                 reservationScreen.OwnerReservationScreen(
                     stubNavController,
-                    resList,
+                    reserveList,
                     ownerID!!,
                     true
                 )
 
+            }
+            composable("reservationDetailScreen/{resID}/{OwnerID}") {
+                val resIDString = it.arguments!!.getString("resID")
+                val res = resList.find { res-> res.resID == resIDString }
+                val ownerID = it.arguments!!.getString("OwnerID")
+
+                reservationDetailScreen.ReservationDetailScreen(
+                    stubNavController,
+                    res!!,
+                    ownerID!!,
+                    onCancel = {
+                        val oldRes = resList.find { res -> res.resID == resIDString }
+                        val newRes = oldRes
+                        newRes!!.cancelled = true
+                        resList.remove(oldRes)
+                        resList.add(newRes)
+                    },
+                    onGetEntrant = { Entrant (userID = "1")},
+                    onGetCampsite = {siteList.find { camp-> camp.ID == it }})
             }
         }
     }
@@ -287,7 +326,67 @@ class campsiteAddUiTest {
         composeTestRule
             .onNodeWithTag("updateSiteButton")
             .performClick()
+
+        composeTestRule
+            .onNodeWithTag("campsiteName")
+            .assertTextEquals("Test1Update")
     }
 
+    @Test
+    fun checkSiteDetails_CheckActivePastAndCancelledReservations(){
+        composeTestRule
+            .setContent { ComposableSetup() }
+
+        composeTestRule
+            .onNodeWithTag("Test1")
+            .assertExists()
+
+        composeTestRule
+            .onNodeWithTag("Test1")
+            .performClick()
+
+        composeTestRule
+            .onNodeWithTag("viewActiveReservationsButton")
+            .assertExists()
+
+        composeTestRule
+            .onNodeWithTag("viewActiveReservationsButton")
+            .performClick()
+
+        composeTestRule
+            .onNodeWithTag("Reservation1")
+            .assertExists()
+
+        composeTestRule
+            .onNodeWithTag("back")
+            .performClick()
+
+        composeTestRule
+            .onNodeWithTag("viewPastReservationsButton")
+            .assertExists()
+        composeTestRule
+            .onNodeWithTag("viewPastReservationsButton")
+            .performClick()
+
+        composeTestRule
+            .onNodeWithTag("Reservation2")
+            .assertExists()
+
+        composeTestRule
+            .onNodeWithTag("back")
+            .performClick()
+
+        composeTestRule
+            .onNodeWithTag("viewCancelledReservationsButton")
+            .assertExists()
+
+        composeTestRule
+            .onNodeWithTag("viewCancelledReservationsButton")
+            .performClick()
+
+        composeTestRule
+            .onNodeWithTag("Reservation3")
+            .assertExists()
+    }
 
 }

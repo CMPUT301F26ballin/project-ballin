@@ -13,14 +13,17 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.project_ballin.entrant.Entrant
 import com.example.project_ballin.entrant.Reservation
+import com.example.project_ballin.entrant.entantui.ConfirmActionDialog
 import com.example.project_ballin.reusableui.GeneralReportButton
 import com.example.project_ballin.reusableui.TopAppBar
 import java.text.DateFormat
@@ -58,8 +61,8 @@ class ReservationDetailScreen {
                                 onGetEntrant:(String)-> Entrant?, onGetCampsite:(String?)-> Campsite?) {
         val site = onGetCampsite(res.campsiteID)
         val entrant = onGetEntrant(res.userID!!)
-        val confirmDeleteDialog = ConfirmDeleteDialog()
-        var confirming = remember { false }
+        val confirmActionDialog = remember { ConfirmActionDialog() }
+        var confirming by remember { mutableStateOf(false) }
 
         val startDate = res.dates?.get(0)?.toDateString()
         val endDate = res.dates?.get(1)?.toDateString()
@@ -68,20 +71,24 @@ class ReservationDetailScreen {
             navController = navController,
             screenTitle = "Reservation Details"){
             Column(modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)) {
+                .fillMaxSize()
+                .padding(16.dp)) {
 
                 if(confirming){
-                    confirmDeleteDialog.ConfirmDeleteDialog("${entrant!!.firstName}'s Reservation",
-                        onConfirm = {
-                            onCancel()
-                            confirming = false
-                            navController.popBackStack()
-                        },
-                        onCancel = {
-                            confirming = false
-                        }
-                    )
+                    Row(){
+                        confirmActionDialog.ConfirmAction(
+                            confirm = {
+                                if (it) {
+                                    onCancel()
+                                    confirming = false
+                                    navController.popBackStack()
+                                } else {
+                                    confirming = false
+                                }
+                            },
+                            message = "Are you sure you want to reject this reservation?",
+                        )
+                    }
                 }
 
                 Row(modifier = Modifier.padding(8.dp)) {
@@ -102,10 +109,14 @@ class ReservationDetailScreen {
                         Text("Message User")
                     }
                 }
-                Row(modifier = Modifier.padding(16.dp),
-                    horizontalArrangement = Arrangement.Center){
-                    Button(onClick = {confirming = true}){
-                        Text("Cancel Reservation")
+                if(res.dates!!.last() >= System.currentTimeMillis() && !res.cancelled){
+                    Row(
+                        modifier = Modifier.padding(16.dp),
+                        horizontalArrangement = Arrangement.Center
+                    ) {
+                        Button(onClick = { confirming = true }) {
+                            Text("Reject Reservation")
+                        }
                     }
                 }
                 // Lets the owner report the entrant who made this reservation
