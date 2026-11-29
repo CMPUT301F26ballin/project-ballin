@@ -71,7 +71,7 @@ class EntrantSiteBooker {
 
                     }
 
-                    CancelBookButtons(navController, chosenDates, getCampsite()?.ID, lottery)
+                    CancelBookButtons(navController, chosenDates, campsiteID, lottery)
                 }
             }
         }
