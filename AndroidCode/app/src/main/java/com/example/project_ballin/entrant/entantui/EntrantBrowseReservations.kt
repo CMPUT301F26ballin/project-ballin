@@ -22,6 +22,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.window.Dialog
 import androidx.navigation.*
+import com.example.project_ballin.Campsite
 import com.example.project_ballin.CampsiteList
 import com.example.project_ballin.reusableui.TopAppBar
 import com.example.project_ballin.entrant.Entrant
@@ -39,7 +40,14 @@ class EntrantBrowseReservations{
      * @param navController the navigation controller for the app
      */
     @Composable
-    fun BrowseReservations (navController: NavController, campsiteList: CampsiteList ,entrant: Entrant, lotteryList: LotteryList) {
+    fun BrowseReservations (
+        navController: NavController,
+        getCampsite: (String) -> Campsite?,
+        entrant: Entrant,
+        getLotteries: () -> List<Lottery>,
+        onLeaveLottery: (String, String) -> Unit,
+        onDeclineWinning: (String, String) -> Unit,
+    ) {
 
         var lotteryToLeave by remember { mutableStateOf<Lottery?>(null) }
         var refresh by remember { mutableIntStateOf(0) }
@@ -61,18 +69,24 @@ class EntrantBrowseReservations{
 
                     ActivePastReservationButtons(navController)
 
-                    val lotteriesToShow = lotteryList.getEntrantLotteries(entrant.userID).filter {
-                        entrant.userID in it.winners || entrant.userID in it.losers
+                    val lotteriesToShow = remember(refresh) {
+                        getLotteries().filter {
+                            entrant.userID in it.winners || entrant.userID in it.losers
+                        }
                     }
 
                     LazyColumn{
-                        items(lotteriesToShow) { lottery ->
+                        items(lotteriesToShow, key = { it.lotteryID }) { lottery ->
 
                             Spacer(modifier = Modifier.height(16.dp))
 
-                            LotteryCard(lottery, entrant, campsiteList, navController, { lotteryToLeave = lottery },
+                            LotteryCard(lottery,
+                                entrant,
+                                getCampsite,
+                                navController,
+                                { lotteryToLeave = lottery },
                                 {
-                                    lotteryList.leaveWaitingList(lottery.lotteryID, entrant.userID)
+                                    onLeaveLottery(lottery.lotteryID, entrant.userID)
                                     refresh++
                                 }
                             )
@@ -91,8 +105,8 @@ class EntrantBrowseReservations{
                 "Are you sure you want to decline booking this site??",
                 confirm = { confirmed ->
                     if (confirmed) {
-                        lotteryList.leaveWaitingList(lottery.lotteryID, entrant.userID)
-                        lotteryList.remWinner(lottery.lotteryID, entrant.userID)
+                        onLeaveLottery(lottery.lotteryID, entrant.userID)
+                        onDeclineWinning(lottery.lotteryID, entrant.userID)
                         refresh++
                     }
                     lotteryToLeave = null
@@ -160,7 +174,7 @@ class EntrantBrowseReservations{
      * @param onDeclineClick the function to run when the decline button is clicked
      */
     @Composable
-    fun LotteryCard(lottery: Lottery, entrant: Entrant, campsiteList: CampsiteList, navController: NavController, onDeclineClick: () -> Unit, onDismissClick: () -> Unit){
+    fun LotteryCard(lottery: Lottery, entrant: Entrant, getCampsite: (String) -> Campsite?, navController: NavController, onDeclineClick: () -> Unit, onDismissClick: () -> Unit){
         Card(
             modifier = Modifier
                 .fillMaxWidth()
@@ -181,7 +195,7 @@ class EntrantBrowseReservations{
 
                     for(campsite in lottery.associatedSites){
                         Text(
-                            text = "- ${campsiteList.getCampsite(campsite)?.name}",
+                            text = "- ${getCampsite(campsite)?.name}",
                             style = MaterialTheme.typography.bodyLarge
                         )
                     }
@@ -247,7 +261,7 @@ class EntrantBrowseReservations{
 
                     for(campsite in lottery.associatedSites){
                         Text(
-                            text = "- ${campsiteList.getCampsite(campsite)?.name}",
+                            text = "- ${getCampsite(campsite)?.name}",
                             style = MaterialTheme.typography.bodyLarge
                         )
                     }

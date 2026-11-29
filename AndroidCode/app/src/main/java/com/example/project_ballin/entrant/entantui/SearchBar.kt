@@ -90,9 +90,9 @@ class SearchBar(){
     fun LocationFilter(
         modifier: Modifier = Modifier,
         viewModel: SearchViewModel = viewModel(),
-        campsiteList: CampsiteList
+        getCampsites: () -> List<Campsite>
     ) {
-        val locationOptions = campsiteList.campsites.map { it.locationName }.distinct()
+        val locationOptions = getCampsites().map { it.locationName }.distinct()
         val selectedLocation by viewModel.locationFilter.collectAsState()
 
         Text("Filter by Location:")
@@ -132,13 +132,14 @@ class SearchBar(){
     fun DateFilter(
         modifier: Modifier = Modifier,
         viewModel: SearchViewModel,
-        campsiteList: CampsiteList
+        getCampsites: () -> List<Campsite>
     ) {
 
         var showDatePicker by remember { mutableStateOf(false) }
 
-        val dateOptions = remember(campsiteList.campsites) {
-            campsiteList.campsites
+        val campsites = getCampsites()
+        val dateOptions = remember(campsites) {
+            campsites
                 .flatMap { it.availability }
                 .distinct()
                 .sorted()
@@ -146,7 +147,8 @@ class SearchBar(){
         Button(
             onClick = {
                 showDatePicker = true
-            }
+            },
+            modifier = modifier.testTag("Date Filter")
         ){
             Text("Filter by Availability")
         }
@@ -231,12 +233,12 @@ class SearchBar(){
         navController: NavController,
         viewModel: SearchViewModel = viewModel(),
         entrantID: String,
-        campsiteList: CampsiteList
+        getCampsites: () -> List<Campsite>
     ) {
         val queryText by viewModel.query.collectAsState()
         val campsites by viewModel.campsites.collectAsState()
 
-        val allSites = campsiteList.campsites.toList()
+        val allSites = getCampsites().toList()
         LaunchedEffect(allSites) {
             viewModel.updateCampsites(allSites)
         }
@@ -247,7 +249,7 @@ class SearchBar(){
             campsites = campsites,
             navController = navController,
             entrantID = entrantID,
-            campsiteList = campsiteList,
+            getCampsites = getCampsites,
             viewModel = viewModel
         )
     }
@@ -259,7 +261,7 @@ class SearchBar(){
         campsites: List<Campsite>,
         navController: NavController,
         entrantID: String,
-        campsiteList: CampsiteList,
+        getCampsites: () -> List<Campsite>,
         viewModel: SearchViewModel = viewModel()
     ) {
         var showFilters by remember { mutableStateOf(false) }
@@ -300,7 +302,7 @@ class SearchBar(){
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                LocationFilter(viewModel = viewModel, campsiteList = campsiteList)
+                LocationFilter(viewModel = viewModel, getCampsites = getCampsites)
 
                 Spacer(modifier = Modifier.height(8.dp))
 
@@ -308,7 +310,7 @@ class SearchBar(){
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    DateFilter(viewModel = viewModel, campsiteList = campsiteList)
+                    DateFilter(viewModel = viewModel, getCampsites = getCampsites)
                     ClearFilters(viewModel = viewModel)
                 }
             }
