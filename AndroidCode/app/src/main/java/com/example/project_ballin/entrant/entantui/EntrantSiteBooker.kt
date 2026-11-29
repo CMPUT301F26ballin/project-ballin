@@ -20,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.example.project_ballin.Campsite
 import com.example.project_ballin.CampsiteList
 import com.example.project_ballin.entrant.Entrant
 import com.example.project_ballin.lottery.Lottery
@@ -37,7 +38,7 @@ class EntrantSiteBooker {
      * @param lottery the lottery
      */
     @Composable
-    fun SiteBooker (navController: NavController, campsiteID: String, entrant: Entrant, lottery: Lottery) {
+    fun SiteBooker (navController: NavController, getCampsite: () -> Campsite?, entrant: Entrant, lottery: Lottery) {
 
 
         var chosenDates by remember { mutableStateOf<List<Long>?>(null) }
@@ -60,14 +61,14 @@ class EntrantSiteBooker {
                             .padding(16.dp, 16.dp, 16.dp, 0.dp)
                     ) {
                         DateRangePicker().BookingDateRangePicker(
-                            availableDates = CampsiteList().getCampsite(campsiteID)!!.availability,
+                            availableDates = getCampsite()!!.availability,
                             modifier = Modifier.weight(1f),
                             chosenDates = { chosenDates = it }
                         )
 
                     }
 
-                    CancelBookButtons(navController, chosenDates, campsiteID, lottery)
+                    CancelBookButtons(navController, chosenDates, getCampsite()?.ID, lottery)
                 }
             }
         }

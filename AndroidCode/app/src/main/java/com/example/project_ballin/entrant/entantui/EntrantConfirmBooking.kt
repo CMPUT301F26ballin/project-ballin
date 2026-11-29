@@ -160,18 +160,17 @@ class EntrantConfirmBooking {
 
                         Spacer(modifier = Modifier.padding(8.dp))
 
-                        for (rule in campsite.rules) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(16.dp, 0.dp),
-                            ) {
-                                Text(
-                                    text = "- $rule",
-                                    style = MaterialTheme.typography.bodyMedium
-                                )
-                            }
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp, 0.dp),
+                        ) {
+                            Text(
+                                text = campsite.rules,
+                                style = MaterialTheme.typography.bodyMedium
+                            )
                         }
+
 
                         Spacer(modifier = Modifier.padding(8.dp))
 
