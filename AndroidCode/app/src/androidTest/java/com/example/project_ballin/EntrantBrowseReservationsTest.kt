@@ -1,18 +1,12 @@
 package com.example.project_ballin
 
-import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.navigation.compose.rememberNavController
-import com.example.project_ballin.Campsite
 import com.example.project_ballin.entrant.Entrant
-import com.example.project_ballin.entrant.Reservation
-import com.example.project_ballin.entrant.entantui.ActiveReservationScreen
 import com.example.project_ballin.entrant.entantui.EntrantBrowseReservations
-import com.example.project_ballin.entrant.entantui.PastReservationScreen
 import com.example.project_ballin.lottery.Lottery
 import org.junit.Before
 import org.junit.Rule
