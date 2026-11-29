@@ -47,6 +47,7 @@ import androidx.navigation.compose.*
  * @param screenTitle appropiate title for screen user, auto capitalizes.
  * @param backButton  show or don't show the back button.
  * @param profileButton show or don't show the profile button.
+ * @param extraActions more buttons to show in the bar, left of the profile button (e.g. a report button).
  * @param content to place UI content below the app bar.
  *
  */
@@ -57,6 +58,7 @@ fun TopAppBar(navController: NavController,
               screenTitle: String,
               backButton: Boolean = true,
               profileButton: Boolean = true,
+              extraActions: @Composable RowScope.() -> Unit = {},
               content: @Composable BoxScope.() -> Unit = {}
 ) {
 
@@ -93,6 +95,7 @@ fun TopAppBar(navController: NavController,
                     }
                 },
                 actions = {
+                    extraActions() // nothing unless a screen passes some in
                     if (profileButton) { //make false on profile screens
                         Button(
                             onClick = {
