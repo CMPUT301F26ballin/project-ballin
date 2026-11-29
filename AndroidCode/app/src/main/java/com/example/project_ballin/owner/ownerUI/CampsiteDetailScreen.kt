@@ -255,7 +255,7 @@ class CampsiteDetailScreen(){
                         Button(onClick = {navController.navigate("OwnerReservationScreen/${site.ID}/Cancelled/${site.ownerID}")},
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .testTag("viewPastReservationsButton")) {
+                                .testTag("viewCancelledReservationsButton")) {
                             Text("View cancelled reservations")
                         }
                     }

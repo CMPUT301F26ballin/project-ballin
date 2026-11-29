@@ -59,7 +59,11 @@ class DateRangePicker {
                     .all { it in available }
 
         chosenDates(
-            if (rangeIsAvailable) listOf(start, end)
+            if (rangeIsAvailable){
+                generateSequence(start) { it + 24 * 60 * 60 * 1000 }
+                    .takeWhile { it <= end }
+                    .toList()
+            }
             else null
         )
 

@@ -365,8 +365,8 @@ class ActiveReservationScreen {
     @Composable
     fun CurrentReservationCard(entrant: Entrant, reservation: Reservation, getCampsite: (String) -> Campsite?, navController: NavController, onCancelClick: () -> Unit){
         val campsite = getCampsite(reservation.campsiteID!!)
-        val startDate = reservation.dates?.get(0)?.toDateString()
-        val endDate = reservation.dates?.get(1)?.toDateString()
+        val startDate = reservation.dates?.firstOrNull()?.toDateString()
+        val endDate = reservation.dates?.lastOrNull()?.toDateString()
 
         Card(
             modifier = Modifier

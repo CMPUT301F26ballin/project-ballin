@@ -74,6 +74,7 @@ class PastReservationScreen {
                     if(getPastReservations().isNotEmpty()){
                         item{
 
+                            Spacer(modifier = Modifier.padding(top = 16.dp))
 
                             Text(
                                 text = "Your past reservations:",
@@ -81,30 +82,37 @@ class PastReservationScreen {
 
                                 )
 
-                            HorizontalDivider(modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 16.dp))
+                            HorizontalDivider(modifier = Modifier.padding(0.dp))
                         }
                         items(getPastReservations()){ reservation ->
+                            Spacer(modifier = Modifier.height(16.dp))
+
                             PastReservationCard(entrant, reservation, getCampsite, navController)
 
-                            Spacer(modifier = Modifier.height(16.dp))
+
                         }
                     }
 
                     if(getCancelledReservations().isNotEmpty()){
 
                         item{
+
+                            Spacer(modifier = Modifier.padding(top = 16.dp))
+
                             Text(
                                 text = "Your cancelled reservations:",
                                 style = MaterialTheme.typography.titleLarge
                             )
 
-                            HorizontalDivider(modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 16.dp))
+                            HorizontalDivider(modifier = Modifier.padding(0.dp))
                         }
 
                         items(getCancelledReservations()){ reservation ->
+                            Spacer(modifier = Modifier.height(16.dp))
+
                             CancelledReservationCard(entrant, reservation, getCampsite, navController)
 
-                            Spacer(modifier = Modifier.height(16.dp))
+
                         }
                     }
 
@@ -128,8 +136,8 @@ class PastReservationScreen {
     @Composable
     fun PastReservationCard(entrant: Entrant, reservation: Reservation, getCampsite: (String) -> Campsite?, navController: NavController) {
         val campsite = getCampsite(reservation.campsiteID!!)
-        val startDate = reservation.dates?.get(0)?.toDateString()
-        val endDate = reservation.dates?.get(1)?.toDateString()
+        val startDate = reservation.dates?.firstOrNull()?.toDateString()
+        val endDate = reservation.dates?.lastOrNull()?.toDateString()
 
 
         Card(

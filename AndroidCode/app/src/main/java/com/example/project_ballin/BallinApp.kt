@@ -168,8 +168,11 @@ class BallinApp() {
                 campsiteDetailScreen.CampsiteDetailScreen(navController, campsite!!, userID!!, onGetBookedDates = {
                     val resList = reservationList.getReservationsAfter(siteIDString, System.currentTimeMillis())
                     val returnList = mutableListOf<Long>()
-                    resList.forEach { res-> res.dates!!.forEach { date-> returnList.add(date) } }
-                    returnList
+                    resList.forEach { res->
+                        res.dates!!.forEach { date-> returnList.add(date) }
+
+                    }
+                        returnList
 
                 })
             }
@@ -280,10 +283,10 @@ class BallinApp() {
 
 
                 messagingScreen.MessagingScreen(navController, senderID!!, receiverID!!, recipientName,
-                    onAddMessage = {userID, ownerID, messageContent -> messageList.addMessage(
+                    onAddMessage = {senderID, receiverID, messageContent -> messageList.addMessage(
                         Message(
-                            senderID = ownerID,
-                            recipientID = userID,
+                            senderID = senderID,
+                            recipientID = receiverID,
                             content = messageContent,
                             dateSent = System.currentTimeMillis()
                         ))},
@@ -366,7 +369,13 @@ class BallinApp() {
                     ownerSites = campsiteList.getOwnerSites(ownerID),
                     getCampsite = { campsiteList.getCampsite(it) },
                     addLottery = { lotteryList.addLottery(it) },
-                    updateLottery = { old, new -> lotteryList.updateLottery(old, new) })
+                    updateLottery = { old, new -> lotteryList.updateLottery(old, new) },
+                    drawLottery = { lotto ->
+                        LotteryDrawer().draw(lotto) { msg, id, ids ->
+                            notificationList.sendToEntrants(msg, id, ids)
+                        }
+                        lotteryList.updateLottery(lotto, lotto)
+                    })
             }
 
             composable("NotificationSendScreen/{OwnerID}/{LotteryID}") {
@@ -612,7 +621,11 @@ class BallinApp() {
                         entrant,
                         getCampsite = { campsiteList.getCampsite(it) },
                         getCurrentReservations = { reservationList.getCurrentReservationsForEntrant(entrant.userID) },
-                        getActiveLotteries = { lotteryList.getEntrantLotteries(entrant.userID) },
+                        getActiveLotteries = {
+                            lotteryList.getEntrantLotteries(entrant.userID).filter {
+                                entrant.userID !in it.winners && entrant.userID !in it.losers
+                            }
+                        },
                         onLeaveLottery = { lottery, entrant ->
                             lotteryList.leaveWaitingList(lottery.lotteryID, entrant.userID)
                         },
@@ -691,7 +704,8 @@ class BallinApp() {
                             entrant!!,
                             chosenDatesList,
                             reservationList,
-                            lottery!!
+                            lottery!!,
+                            onBooked = { lotteryID, entrantID -> lotteryList.markWinnerBooked(lotteryID, entrantID) }
                         )
                     }
                 }
@@ -718,8 +732,10 @@ class BallinApp() {
                         campsiteID,
                         getReview = { reviewList.getCampsiteReviewFromEntrant( entrant.userID, campsiteID) },
                         getRating = { ratingList.getCampsiteRatingFromEntrant( entrant.userID, campsiteID) },
+                        getCampsiteRatings = { ratingList.getRatingsFromCampsite(campsiteID) },
                         onAddRating = { ratingList.addRating(it) },
-                        onAddReview = { reviewList.addReview(it) }
+                        onAddReview = { reviewList.addReview(it) },
+                        onUpdateRating = { campsiteID, rating -> campsiteList.updateCampsiteRating(campsiteID, rating) }
                     )
                 }
             }
@@ -731,7 +747,11 @@ class BallinApp() {
                 val entrant = currentEntrant
 
 
-                EntrantBookingConfirmation().BookingConfirmation(navController, reservation, campsite, entrant)
+                EntrantBookingConfirmation().BookingConfirmation(
+                    navController,
+                    reservation,
+                    campsite,
+                    entrant,)
             }
         }
     }

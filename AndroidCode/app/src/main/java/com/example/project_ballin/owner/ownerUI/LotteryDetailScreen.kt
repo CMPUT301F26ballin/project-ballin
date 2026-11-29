@@ -1,6 +1,9 @@
 package com.example.project_ballin.owner.ownerUI
 
 import android.annotation.SuppressLint
+import android.graphics.BitmapFactory
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import com.example.project_ballin.lottery.Lottery
@@ -15,17 +18,23 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DateRangePicker
 import androidx.compose.material3.DateRangePickerState
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -38,7 +47,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.modifier.modifierLocalConsumer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.KeyboardType
@@ -61,6 +73,7 @@ class LotteryDetailScreen() {
      * @param getCampsite the function to get a campsite by ID
      * @param addLottery the function to add a new lottery
      * @param updateLottery the function to update an existing lottery
+     * @param drawLottery the function to draw for a lottery and mark it completed
      */
     @SuppressLint("NotConstructor")
     @OptIn(ExperimentalMaterial3Api::class)
@@ -72,7 +85,8 @@ class LotteryDetailScreen() {
         ownerSites: List<Campsite>,
         getCampsite: (String) -> Campsite?,
         addLottery: (Lottery) -> Unit,
-        updateLottery: (oldLottery: Lottery, newLottery: Lottery) -> Unit
+        updateLottery: (oldLottery: Lottery, newLottery: Lottery) -> Unit,
+        drawLottery: (Lottery) -> Unit = {}
     ) {
         val registrationDateState = rememberDateRangePickerState(
             initialSelectedStartDateMillis = lottery?.registrationStart,
@@ -86,6 +100,8 @@ class LotteryDetailScreen() {
         var numWinners by remember { mutableStateOf(lottery?.numWinners?.toString() ?: "") }
         var selectedSiteIDs by remember { mutableStateOf(lottery?.associatedSites ?: listOf()) }
         var groupLottery by remember { mutableStateOf(lottery?.multipleOwnerLottery ?: false) }
+
+        var drawLotteryClicks by remember {mutableStateOf(0)}
 
         val isNew = lottery == null
         // need to know if we are the primary owner of this lottery so we have full edit permission
@@ -106,10 +122,29 @@ class LotteryDetailScreen() {
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.Center
+                    horizontalArrangement = Arrangement.SpaceEvenly
                 ) {
                     Button(
+                        modifier = Modifier.testTag("drawLotteryNowButton"),
+                        onClick = {
+                            if (lottery != null && isPrimaryOwner && !lottery.bWinnersDrawn)
+                            drawLotteryClicks++
+                            if (drawLotteryClicks >= 3) {
+                                drawLottery(lottery!!)
+                                drawLotteryClicks = 0
+                            }
+                        },
+                        enabled = lottery != null && isPrimaryOwner && !lottery.bWinnersDrawn
+                    ) {
+                        Text(
+                            if (drawLotteryClicks == 0) { "Draw lottery early" }
+                            else { "Tap ${3 - drawLotteryClicks} more times to confirm" }
+                        )
+                    }
+
+                    Button(
                         modifier = Modifier.testTag("confirmLotteryButton"),
+                        enabled = lottery?.bWinnersDrawn != true,
                         onClick = {
                             // confirms the lottery details are valid
                             // and either creates a new lottery or updates an existing one
@@ -156,9 +191,7 @@ class LotteryDetailScreen() {
                             ) {
                                 return@Button
                                 // invalid lottery details
-                        }
-
-                        // TODO book the availability of the campsites selected
+                            }
 
                         // start with the existing lottery or make a new one
                         val baseLottery = lottery ?: Lottery(
@@ -185,7 +218,7 @@ class LotteryDetailScreen() {
                         navController.popBackStack()
                             return@Button
                     }) {
-                        Text("Confirm Lottery")
+                        Text("Save Lottery")
                     }
 
                 }
@@ -338,21 +371,56 @@ class LotteryDetailScreen() {
         isSelected: Boolean,
         onClick: () -> Unit
     ) {
-        Row(
+        val image = remember(campsite.images) {
+            campsite.images.firstOrNull()?.let {
+                val bytes = it.toBytes()
+                BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap()
+            }
+        }
+        Card(
+            onClick = onClick,
             modifier = Modifier
                 .fillMaxWidth()
-                .border(2.dp, if (isSelected) Color.Blue else Color.Black)
-                .clickable { onClick() }
-                .padding(16.dp)
-                .testTag("campsiteSelectable_${campsite.ID}")
-        ) {
-            Column {
-                Text(campsite.name)
-                Text(campsite.description)
-
-                // TODO actually check if the campsite is available
-                Text("\nCampsite available for this booking window✅")
+                .testTag("campsiteSelectable_${campsite.ID}"),
+            colors = if(isSelected) {
+                CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+            } else {
+                CardDefaults.cardColors()
+            },
+            border = if (isSelected) {
+                BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
+            } else {
+                null
             }
+        ) {
+            Row (
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ){
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                ) {
+                    Text(campsite.locationName)
+                    Text(campsite.name)
+                    Text(campsite.description)
+                }
+
+                if (image != null) {
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Image(
+                        bitmap = image,
+                        contentDescription = "site image",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .size(80.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                    )
+                }
+            }
+
         }
     }
 

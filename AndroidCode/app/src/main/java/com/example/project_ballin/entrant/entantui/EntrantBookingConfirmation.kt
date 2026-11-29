@@ -30,6 +30,7 @@ import nl.dionsegijn.konfetti.core.Position
 import nl.dionsegijn.konfetti.core.emitter.Emitter
 import java.text.DateFormat
 import java.util.Locale
+import java.util.TimeZone
 import java.util.concurrent.TimeUnit
 
 class EntrantBookingConfirmation {
@@ -39,6 +40,7 @@ class EntrantBookingConfirmation {
     // Retrieved 2026-11-21, License - CC BY-SA 3.0
     fun Long.toDateString(dateFormat: Int =  DateFormat.MEDIUM): String {
         val df = DateFormat.getDateInstance(dateFormat, Locale.getDefault())
+        df.timeZone = TimeZone.getTimeZone("UTC")
         return df.format(this)
     }
 
@@ -138,7 +140,7 @@ class EntrantBookingConfirmation {
                                 .fillMaxWidth()
                         ){
                             Text(
-                                text = "Check in: ${reservation?.dates?.get(0)?.toDateString()}",
+                                text = "Check in: ${reservation?.dates?.firstOrNull()?.toDateString()}",
                                 style = MaterialTheme.typography.bodyLarge
 
                             )
@@ -149,7 +151,7 @@ class EntrantBookingConfirmation {
                                 .fillMaxWidth()
                         ){
                             Text(
-                                text = "Check out: ${reservation?.dates?.get(1)?.toDateString()}",
+                                text = "Check out: ${reservation?.dates?.lastOrNull()?.toDateString()}",
                                 style = MaterialTheme.typography.bodyLarge
                             )
 

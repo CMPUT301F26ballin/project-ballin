@@ -71,7 +71,8 @@ class EntrantBrowseReservations{
 
                     val lotteriesToShow = remember(refresh) {
                         getLotteries().filter {
-                            entrant.userID in it.winners || entrant.userID in it.losers
+                            (entrant.userID in it.winners && entrant.userID !in it.bookedWinners) ||
+                                    entrant.userID in it.losers
                         }
                     }
 
@@ -179,7 +180,7 @@ class EntrantBrowseReservations{
             modifier = Modifier
                 .fillMaxWidth()
         ) {
-            if (entrant.userID in lottery.winners) {
+            if (entrant.userID in lottery.winners && entrant.userID !in lottery.bookedWinners) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()

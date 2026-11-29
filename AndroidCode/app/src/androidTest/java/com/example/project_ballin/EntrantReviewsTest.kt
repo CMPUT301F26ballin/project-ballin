@@ -3,14 +3,12 @@ package com.example.project_ballin
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.navigation.compose.rememberNavController
 import com.example.project_ballin.entrant.Entrant
 import com.example.project_ballin.entrant.Reservation
 import com.example.project_ballin.entrant.entantui.EntrantLeaveCampsiteReview
-import com.example.project_ballin.entrant.entantui.PastReservationScreen
 import junit.framework.TestCase.assertEquals
 import org.junit.Before
 import org.junit.Rule
@@ -42,7 +40,7 @@ class EntrantReviewsTest {
             1.0,
             1.0,
             "OnePlace",
-            mutableListOf("One", "1")
+            mutableListOf("One", "1"),
         )
         campsite2 = Campsite(
             "Waterton Campground 2",
@@ -68,11 +66,17 @@ class EntrantReviewsTest {
                 getRating = {
                     ratings.find { it.campsiteID == campsite1.ID }
                 },
+                getCampsiteRatings = {
+                    ratings.filter { it.campsiteID == campsite1.ID }
+                },
                 onAddRating = {
                     ratings.add(it)
                 },
                 onAddReview = {
                     reviews.add(it)
+                },
+                onUpdateRating = {
+                    campsiteID, rating -> campsite1.rating = rating
                 }
             )
         }
