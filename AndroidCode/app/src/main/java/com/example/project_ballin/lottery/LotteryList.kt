@@ -53,6 +53,9 @@ class LotteryList {
         lotteriesRef.document(lottery.lotteryID).set(lottery)
     }
 
+    fun getAllLotteries(): List<Lottery> {
+        return _lotteries
+    }
     fun updateLottery(oldLottery: Lottery, updatedLottery: Lottery) {
         lotteriesRef.document(oldLottery.lotteryID).set(updatedLottery)
     }
