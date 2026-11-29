@@ -73,7 +73,7 @@ class SignUp() {
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "Please sign up to continue:",
+                text = "Please sign in to continue:",
                 fontSize = 16.sp
             )
             Spacer(modifier = Modifier.height(16.dp))
@@ -107,7 +107,7 @@ class SignUp() {
                     if (isUser) {
                         Text("Continue as ${uiState.firstName}")
                     } else
-                        Text("Continue") //this will be the only valid button soon
+                        Text("Sign Up") //this will be the only valid button soon
                 }
             }
 

@@ -21,7 +21,7 @@ class UserProfile(){
     fun CreateProfile(navController: NavController) {
         TopAppBar(
             navController,
-            "Sign-In Details",
+            "Create Account",
             profileButton = false
         ) {
             val mode = "create"

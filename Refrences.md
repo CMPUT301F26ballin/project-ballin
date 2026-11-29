@@ -19,9 +19,9 @@ https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.js/-date/
 https://towardsdev.com/date-picker-in-material-3-jetpack-compose-with-examples-ed0a939c8b80
  
 **Debugging:**  
-Title: How to Print to the Console in Android Studio?
-Last Updated: Jul 23, 2025
-Poster: Shivam Jha https://www.geeksforgeeks.org/profile/encrypter09
+Title: How to Print to the Console in Android Studio?  
+Last Updated: Jul 23, 2025  
+Poster: Shivam Jha https://www.geeksforgeeks.org/profile/encrypter09  
 https://www.geeksforgeeks.org/android/how-to-print-to-the-console-in-android-studio/  
 
 **Image Uploads:**  
@@ -40,4 +40,7 @@ https://stackoverflow.com/questions/67223734/how-to-convert-byte-array-to-image-
 https://stackoverflow.com/questions/69689168/how-can-i-display-a-bitmap-in-compose-image  
 
 **Scrolling:**  
+Title: Scroll modifiers  
+By: Android  
+Last Updated: 2026-11-10  
 https://developer.android.com/develop/ui/compose/touch-input/scroll/scroll-modifiers  
