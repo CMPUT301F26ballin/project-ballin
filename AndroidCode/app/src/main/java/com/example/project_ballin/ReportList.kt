@@ -1,6 +1,7 @@
 package com.example.project_ballin
 
 import androidx.compose.runtime.mutableStateListOf
+import com.example.project_ballin.lottery.LotteryList
 import com.google.firebase.Firebase
 import com.google.firebase.firestore.firestore
 
@@ -94,7 +95,9 @@ open class ReportList {
      */
     fun deleteReportInSubjectRating(report: Report) {
         deleteReport(report)
-        RatingList().deleteRating(report.ID)
+        RatingList().getRating(report.idBeingReported)?.let {
+            RatingList().deleteRating(report.idBeingReported)
+        }
     }
 
     /**
@@ -103,7 +106,9 @@ open class ReportList {
      */
     fun deleteReportInSubjectReview(report: Report) {
         deleteReport(report)
-        ReviewList().deleteReview(report.ID)
+        ReviewList().getReview(report.idBeingReported)?.let {
+            ReviewList().deleteReview(report.idBeingReported)
+        }
     }
 
     /**
@@ -111,13 +116,50 @@ open class ReportList {
      * that is in subject campsite owner
      */
     fun deleteReportInSubjectOwner(report: Report) {
-        deleteReport(report)
-        // CASCADE THE DELETION IN CAMPSITE LIST - for the ownerID
-       // CampsiteList().get
-        // CASCADE THE DELETION IN LOTTERY LIST
-        // CASCADE THE DELETION IN OWNER LIST
-      //  OwnerList().
-        // CASCADE THE DELETION IN OTHER LISTS WHICH DEALS WITH OWNER IN ANYWAY
-    }
+        val ownerID = report.idBeingReported
 
+        // CASCADE THE DELTION IN REPORT LIST
+        for (report in getAllReports()) {
+            if (report.idBeingReported == ownerID) {
+                ReportList().deleteReport(report)
+            }
+        }
+
+        // CASCADE THE DELETION IN CAMPSITE LIST
+        val ownerCampsiteList = CampsiteList().getOwnerSites(ownerID)
+        for (campsite in ownerCampsiteList) {
+            CampsiteList().deleteCampsite(campsite)
+            // CASCADE THE DELETION IN RATING LIST
+            for (rating in RatingList().getRatingsFromCampsite(campsite.ID)) {
+                RatingList().deleteRating(rating.ID)
+            }
+            // CASCADE THE DELETION IN REVIEW LIST
+            for (review in ReviewList().getReviewsFromCampsite(campsite.ID)) {
+                ReviewList().deleteReview(review.ID)
+            }
+        }
+
+        // CASCADE THE DELETION IN MESSAGE LIST
+        for (message in MessageList().getAllMessages()) {
+            if (message.senderID == ownerID || message.recipientID == ownerID) {
+                MessageList().deleteMessage(message)
+            }
+        }
+
+        // CASCADE THE DELETION IN NOTIFICATION LIST
+        for (notification in NotificationList().getAllNotifications()) {
+            if (notification.recipientID == ownerID) {
+                NotificationList().deleteNotification(notification)
+            }
+        }
+
+        // CASCADE THE DELETION IN LOTTERY LIST
+        val ownerLotteries = LotteryList().getOwnerLotteries(ownerID)
+        for (lottery in ownerLotteries) {
+            LotteryList().deleteLottery(lottery)
+        }
+
+        // CASCADE THE DELETION IN OWNER LIST
+        OwnerList().getOwner(ownerID)?.let { OwnerList().deleteOwner(it) }
+    }
 }
