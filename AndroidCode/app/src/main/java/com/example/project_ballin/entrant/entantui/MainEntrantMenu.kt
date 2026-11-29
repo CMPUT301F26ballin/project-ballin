@@ -16,6 +16,8 @@ import androidx.navigation.*
 import androidx.navigation.compose.*
 import com.example.project_ballin.EntrantList
 import com.example.project_ballin.reusableui.TopAppBar
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.messaging.FirebaseMessaging
 
 /**
  * The main menu for entrants logging into the app.
@@ -40,6 +42,20 @@ class MainEntrantMenu(){
         val entrantList = remember { EntrantList() }
         val entrant = entrantList.getEntrant(entrantID)
         val firstName = entrant?.firstName ?: ""
+
+        LaunchedEffect(entrantID) {
+            if (entrantID.isNotBlank()) {
+                FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+                    if (task.isSuccessful) {
+                        val token = task.result
+                        FirebaseFirestore.getInstance()
+                            .collection("Entrants")
+                            .document(entrantID)
+                            .update("fcmToken", token)
+                    }
+                }
+            }
+        }
 
         TopAppBar(
             navController,

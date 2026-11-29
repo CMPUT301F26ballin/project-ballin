@@ -15,6 +15,7 @@ data class Owner(
     override val deviceId: String = "",
     override var profilePic: String = "",
     override val userID: String = Uuid.random().toString(),
+    override val fcmToken: String = "",
     val campsitesOwned: MutableList<String> = mutableListOf(),
 ) : User{
     override fun updateDetails(
@@ -23,14 +24,17 @@ data class Owner(
         phoneNum: String,
         email: String,
         profilePic: String,
-        deviceId: String
+        deviceId: String,
+        fcmToken: String
+
     ): Owner = copy(
         firstName = firstName,
         lastName = lastName,
         phoneNum = phoneNum,
         email = email,
         profilePic = profilePic,
-        deviceId = deviceId
+        deviceId = deviceId,
+        fcmToken = fcmToken
     )
     override fun deleteProfile() {
         OwnerList().deleteOwner(this)

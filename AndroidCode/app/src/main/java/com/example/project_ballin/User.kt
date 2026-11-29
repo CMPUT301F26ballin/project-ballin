@@ -17,6 +17,8 @@ interface User {
     val deviceId: String
     val profilePic: String
     val userID: String
+    val fcmToken: String
+
 
     /**
      * The function that updates the details entered by the user
@@ -35,7 +37,8 @@ interface User {
         phoneNum: String = this.phoneNum,
         email: String = this.email,
         profilePic: String = this.profilePic,
-        deviceId: String = this.deviceId
+        deviceId: String = this.deviceId,
+        fcmToken: String = this.fcmToken
     ): User
 
     /**

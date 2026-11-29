@@ -17,6 +17,7 @@ import com.example.project_ballin.owner.Owner
 import com.google.android.gms.auth.api.signin.internal.Storage
 import com.google.firebase.Firebase
 import com.google.firebase.firestore.firestore
+import com.google.firebase.messaging.FirebaseMessaging
 import com.google.firebase.storage.storage
 import java.util.UUID
 import kotlin.toString
@@ -60,6 +61,22 @@ class UserDetailModel: ViewModel() {
             else -> current
         }
     }
+
+    fun setFcmToken(fcmToken: String) {
+        _uiState.update { current ->
+            current.updateDetails(fcmToken = fcmToken)
+        }
+    }
+
+    fun fetchFcmToken() {
+        FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+            if (task.isSuccessful && task.result != null) {
+                setFcmToken(task.result)
+            }
+        }
+    }
+
+
     /**
      * loads an existing user from firebase based on their device ID
      */
@@ -171,7 +188,8 @@ class UserDetailModel: ViewModel() {
                 email = current.email,
                 profilePic = current.profilePic,
                 deviceId = current.deviceId,
-                userID = current.userID
+                userID = current.userID,
+                fcmToken = current.fcmToken
             )
             UserRole.OWNER -> Owner(
                 firstName = current.firstName,
@@ -180,7 +198,8 @@ class UserDetailModel: ViewModel() {
                 email = current.email,
                 profilePic = current.profilePic,
                 deviceId = current.deviceId,
-                userID = current.userID
+                userID = current.userID,
+                fcmToken = current.fcmToken
             )
             UserRole.ADMIN -> Admin(
                 firstName = current.firstName,
@@ -189,7 +208,8 @@ class UserDetailModel: ViewModel() {
                 email = current.email,
                 profilePic = current.profilePic,
                 deviceId = current.deviceId,
-                userID = current.userID
+                userID = current.userID,
+                fcmToken = current.fcmToken
             )
         }
     }
@@ -215,7 +235,8 @@ class UserDetailModel: ViewModel() {
                 email = _uiState.value.email,
                 profilePic = _uiState.value.profilePic,
                 userID = userID,
-                deviceId = _uiState.value.deviceId
+                deviceId = _uiState.value.deviceId,
+                fcmToken = _uiState.value.fcmToken
             )
             entrantList.addEntrant(newEntrantObj)
             _uiState.value = newEntrantObj
@@ -244,7 +265,8 @@ class UserDetailModel: ViewModel() {
                 email = _uiState.value.email,
                 profilePic = _uiState.value.profilePic,
                 userID = userID,
-                deviceId = _uiState.value.deviceId
+                deviceId = _uiState.value.deviceId,
+                fcmToken = _uiState.value.fcmToken,
             )
             ownerList.addOwner(newOwner)
             _uiState.value = newOwner
@@ -273,7 +295,8 @@ class UserDetailModel: ViewModel() {
                 email = _uiState.value.email,
                 profilePic = _uiState.value.profilePic,
                 userID = userID,
-                deviceId = _uiState.value.deviceId
+                deviceId = _uiState.value.deviceId,
+                fcmToken = _uiState.value.fcmToken
             )
             adminList.addAdmin(newAdminObj)
             _uiState.value = newAdminObj
@@ -317,7 +340,6 @@ class UserDetailModel: ViewModel() {
         _uiState.update { current ->
             current.updateDetails(profilePic = "")
         }
-
     }
 
     fun onNotificationlist(){
@@ -328,14 +350,22 @@ class UserDetailModel: ViewModel() {
      * edit the details of the user
      */
     fun onEdit() {
-        _uiState.value.editProfile()
+        FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+            val token = if (task.isSuccessful) task.result ?: "" else ""
+            setFcmToken(token)
+            _uiState.value.editProfile()
+        }
     }
 
     /**
      * create the profile of the user
      */
     fun onCreate(){
-        _uiState.value.createProfile()
+        FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+            val token = if (task.isSuccessful) task.result ?: "" else ""
+            setFcmToken(token)
+            _uiState.value.createProfile()
+        }
     }
 
     /**

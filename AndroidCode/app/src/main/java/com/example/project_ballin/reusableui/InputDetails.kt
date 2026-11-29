@@ -191,6 +191,7 @@ fun InputDetails(
         } else {
             viewModel.loadExistingUser(deviceId)
         }
+        viewModel.fetchFcmToken()
     }
 
     Column(
