@@ -145,7 +145,7 @@ class BallinApp() {
                     hasAdminPrivileges,
                     checkOverdueLotteries = {
                         val drawn = LotteryDrawer().checkOverdueLotteries(
-                            lotteryList.getOwnerLotteries(ownerIDString)
+                            lotteryList.getAllLotteries()
                         ) { msg, lotteryID, ids ->
                             notificationList.sendToEntrants(msg, lotteryID, ids) }
                         drawn.forEach { lotteryList.updateLottery(it, it)}
@@ -642,15 +642,22 @@ class BallinApp() {
 
             composable("EntrantSiteBooker/{campID}/{lotteryID}") { siteToBook ->
                 val entrant = currentEntrant
-                val campID = siteToBook.arguments?.getString("campID")
-                val lotteryID = siteToBook.arguments?.getString("lotteryID")
+                val campID = siteToBook.arguments?.getString("campID")!!
+                val lotteryID = siteToBook.arguments?.getString("lotteryID")!!
                 val lottery = lotteryList.getLottery(lotteryID!!)
+                val campsite = campsiteList.getCampsite(campID)
 
-                if (entrant != null) {
-                    EntrantSiteBooker().SiteBooker(navController,
-                        { campsiteList.getCampsite(campID!!) }
-                        , entrant,
-                        lottery!!)
+                if (entrant != null && lottery != null && campsite != null) {
+                    val bookedDates = reservationList.getBookedDates(campID)
+                    val freeDates = campsite.availability.filter {
+                        it !in bookedDates && it >= lottery.bookingStart!! && it <= lottery.bookingEnd!! }
+
+                    EntrantSiteBooker().SiteBooker(
+                        navController,
+                        campID!!,
+                        entrant,
+                        lottery!!,
+                        freeDates)
                 }
             }
 
