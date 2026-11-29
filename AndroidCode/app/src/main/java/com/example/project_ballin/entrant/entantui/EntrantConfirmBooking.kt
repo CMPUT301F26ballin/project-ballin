@@ -59,7 +59,15 @@ class EntrantConfirmBooking {
      * @param lottery the lottery associated with the site
      */
     @Composable
-    fun ConfirmBooking(navController: NavController, campsite: Campsite, entrant: Entrant, chosenDates: List<Long>, reservationList: ReservationList, lottery: Lottery) {
+    fun ConfirmBooking(
+        navController: NavController,
+        campsite: Campsite,
+        entrant: Entrant,
+        chosenDates: List<Long>,
+        reservationList: ReservationList,
+        lottery: Lottery,
+        onBooked: (lotteryID: String, entrantID: String) -> Unit
+    ) {
 
         var rulesChecked by remember { mutableStateOf(false) }
 
@@ -229,6 +237,9 @@ class EntrantConfirmBooking {
                                     )
 
                                     reservationList.addReservation(newRes)
+                                    onBooked(lottery.lotteryID, entrant.userID)
+
+
                                     navController.navigate("bookingConfirmationScreen/${newRes.resID}")
                                 },
                                 enabled = rulesChecked,
