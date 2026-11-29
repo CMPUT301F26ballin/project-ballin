@@ -718,8 +718,10 @@ class BallinApp() {
                         campsiteID,
                         getReview = { reviewList.getCampsiteReviewFromEntrant( entrant.userID, campsiteID) },
                         getRating = { ratingList.getCampsiteRatingFromEntrant( entrant.userID, campsiteID) },
+                        getCampsiteRatings = { ratingList.getRatingsFromCampsite(campsiteID) },
                         onAddRating = { ratingList.addRating(it) },
-                        onAddReview = { reviewList.addReview(it) }
+                        onAddReview = { reviewList.addReview(it) },
+                        onUpdateRating = { campsiteID, rating -> campsiteList.updateCampsiteRating(campsiteID, rating) }
                     )
                 }
             }

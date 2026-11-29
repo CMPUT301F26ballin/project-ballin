@@ -20,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.example.project_ballin.Campsite
 import com.example.project_ballin.CampsiteList
 import com.example.project_ballin.entrant.Entrant
 import com.example.project_ballin.lottery.Lottery
@@ -70,7 +71,7 @@ class EntrantSiteBooker {
 
                     }
 
-                    CancelBookButtons(navController, chosenDates, campsiteID, lottery)
+                    CancelBookButtons(navController, chosenDates, getCampsite()?.ID, lottery)
                 }
             }
         }
