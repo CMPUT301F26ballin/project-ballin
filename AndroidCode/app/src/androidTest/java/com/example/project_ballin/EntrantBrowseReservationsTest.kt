@@ -1,150 +1,189 @@
 package com.example.project_ballin
 
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.navigation.compose.rememberNavController
 import com.example.project_ballin.entrant.Entrant
+import com.example.project_ballin.entrant.entantui.EntrantBrowseReservations
 import com.example.project_ballin.lottery.Lottery
-import com.example.project_ballin.lottery.LotteryList
-import org.junit.After
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
-/**
-//Test for checking what shows up in the browse reservations screen
+
 class EntrantBrowseReservationsTest {
-    private lateinit var campsiteList: CampsiteList
-    private lateinit var entrant: Entrant
-    private lateinit var campsite: Campsite
-    private lateinit var lottery: Lottery
-    private lateinit var lottery2: Lottery
-    private lateinit var lottery3: Lottery
-    private lateinit var lotteryList: LotteryList
 
     @get:Rule
-    val composeTestRule = createAndroidComposeRule<MainActivity>()
+    val composeTestRule = createComposeRule()
+
+    private val day = 24L * 60 * 60 * 1000
+    private val now = System.currentTimeMillis()
+    private val campsites = mutableListOf<Campsite>()
+
+    private val lotteries = mutableListOf<Lottery>()
+
+
+    private lateinit var entrant: Entrant
+    private lateinit var campsite1: Campsite
+    private lateinit var campsite2: Campsite
 
     @Before
-    fun createEntrant(){
+    fun setUp() {
         entrant = Entrant()
-    }
-
-    @Before
-    fun createCampsite(){
-        campsite = Campsite(
+        campsite1 = Campsite(
             "Waterton Campground 1",
             "1",
-            1.toDouble(),
-            1.toDouble(),
+            1.0,
+            1.0,
             "OnePlace",
-            mutableListOf("One", "1"),
-            1.toFloat(),
-            1.toFloat(),
-            "only 1",
-            "one and only",
-            1,
+            mutableListOf("One", "1")
+        )
+        campsite2 = Campsite(
+            "Waterton Campground 2",
+            "2",
+            1.0,
+            1.0,
+            "OnePlace",
+            mutableListOf("One", "1")
+        )
+        campsites.add(campsite1)
+        campsites.add(campsite2)
+    }
+
+    private val declined = mutableListOf<Pair<String, String>>()
+
+    private fun showScreen() {
+        composeTestRule.setContent {
+            EntrantBrowseReservations().BrowseReservations(
+                rememberNavController(),
+                getCampsite = { id -> campsites.find { it.ID == id } },
+                entrant = entrant,
+                getLotteries = { lotteries.toList() },
+                onLeaveLottery = { lotteryID, userID ->
+                    lotteries.find { it.lotteryID == lotteryID }?.let {
+                        it.winners.remove(userID)
+                        it.losers.remove(userID)
+                    }
+                },
+                onDeclineWinning = { lotteryID, userID -> declined.add(lotteryID to userID) }
+            )
+        }
+    }
+
+    private fun addWonLottery() {
+        lotteries.add(
+            Lottery(
+                mutableListOf(entrant.userID),
+                1,
+                1,
+                now - 10 * day,
+                now -2 * day,
+                now - 1 * day,
+                now + 1 * day,
+                mutableListOf(campsite1.ID),
+                "1",
+                "1",
+                false,
+                mutableListOf(),
+                mutableListOf(entrant.userID),
+                mutableListOf(),
+                true
+            )
         )
     }
 
-    @Before
-    fun createCampsiteList(){
-        campsiteList = CampsiteList()
-        campsiteList.addCampsite(campsite)
-    }
-
-    @Before
-    fun createLotteries(){
-        lottery = Lottery(
-            mutableListOf(campsite.ID),
-            1,
-            1,
-            12343,
-            12345,
-            123456,
-            1234567,
-            mutableListOf(campsite.ID),
-            "12",
-            "1234567890",
-            mutableListOf(),
-            mutableListOf()
-        )
-        lottery2 = Lottery(mutableListOf(campsite.ID),
-            1,
-            1,
-            12343,
-            12345,
-            123456,
-            1234567,
-            mutableListOf(campsite.ID),
-            "123",
-            "1234567890",
-            mutableListOf(entrant.userID),
-            mutableListOf()
-        )
-        lottery3 = Lottery(mutableListOf(campsite.ID),
-            1,
-            1,
-            12343,
-            12345,
-            123456,
-            1234567,
-            mutableListOf(campsite.ID),
-            "1234",
-            "1234567890",
-            mutableListOf(),
-            mutableListOf(entrant.userID)
+    private fun addLostLottery(){
+        lotteries.add(
+            Lottery(
+                mutableListOf(entrant.userID),
+                1,
+                1,
+                now - 10 * day,
+                now -2 * day,
+                now - 1 * day,
+                now + 1 * day,
+                mutableListOf(campsite2.ID),
+                "2",
+                "1",
+                false,
+                mutableListOf(),
+                mutableListOf(),
+                mutableListOf(entrant.userID),
+                true
+            )
         )
     }
 
-    @Before
-    fun createLotteryList(){
-        lotteryList = LotteryList()
-        lotteryList.addLottery(lottery)
-        lotteryList.addLottery(lottery2)
-        lotteryList.addLottery(lottery3)
-
-        entrant.activeLotteries.add(lottery)
-        entrant.wonLotteries.add(lottery2)
-        entrant.lostLotteries.add(lottery3)
-    }
-
+    //won lotteries are shown on screen
     @Test
-    fun NavigateToBrowseReservations_BrowseReservationsScreenIsDisplayed_WonAndLostLotteriesShow() {
-        composeTestRule
-            .onNodeWithTag("entrantSignin")
-            .performClick()
-
-        composeTestRule
-            .onNodeWithTag("MY RESERVATIONS")
-            .assertExists()
-            .performClick()
-
-        composeTestRule
-            .onNodeWithText("Browse Reservations")
-            .assertExists()
+    fun wonLotteryIsShown() {
+        addWonLottery()
+        showScreen()
 
         composeTestRule
             .onNodeWithTag("Won Lottery Card")
             .assertExists()
 
         composeTestRule
+            .onNodeWithText("Waterton Campground 1", substring = true)
+            .assertExists()
+    }
+
+    //lost lotteries are shown on screen
+    @Test
+    fun lostLotteryIsShown() {
+        addLostLottery()
+        showScreen()
+
+        composeTestRule
             .onNodeWithTag("Lost Lottery Card")
             .assertExists()
 
         composeTestRule
-            .onNodeWithTag("Active Lottery Card")
+            .onNodeWithText("Waterton Campground 2", substring = true)
+            .assertExists()
+    }
+
+    //lost lotteries can be dismissed from screen
+    @Test
+    fun dismissLostLottery(){
+        addLostLottery()
+        showScreen()
+
+        composeTestRule
+            .onNodeWithTag("Dismiss Button")
+            .assertExists()
+            .performClick()
+
+        composeTestRule
+            .onNodeWithTag("Lost Lottery Card")
             .assertDoesNotExist()
     }
 
+    @Test
+    fun declineWonLottery(){
+        addWonLottery()
+        showScreen()
 
-    @After
-    fun cleanUp() {
-        campsiteList.deleteCampsite(campsite)
-        lotteryList.deleteLottery(lottery)
-        lotteryList.deleteLottery(lottery2)
-        lotteryList.deleteLottery(lottery3)
+        composeTestRule
+            .onNodeWithTag("Decline Button")
+            .assertExists()
+            .performClick()
+
+        composeTestRule
+            .onNodeWithTag("Confirm Action Dialog")
+            .assertExists()
+
+        composeTestRule
+            .onNodeWithTag("Confirm Button")
+            .assertExists()
+            .performClick()
+
+        composeTestRule
+            .onNodeWithTag("Won Lottery Card")
+            .assertDoesNotExist()
+
+        assert(declined.contains("1" to entrant.userID))
     }
-
 }
-        **/

@@ -582,9 +582,15 @@ class BallinApp() {
                 if (entrant != null) {
                     EntrantBrowseReservations().BrowseReservations(
                         navController,
-                        campsiteList,
+                        getCampsite = { campsiteList.getCampsite(it) },
                         entrant,
-                        lotteryList
+                        getLotteries = { lotteryList.getEntrantLotteries(entrant.userID) },
+                        onLeaveLottery = { lottery, entrant ->
+                            lotteryList.leaveWaitingList(lottery, entrant)
+                        },
+                        onDeclineWinning = { lottery, entrant ->
+                            lotteryList.remWinner(lottery, entrant)
+                        }
                     )
                 }
             }
@@ -595,9 +601,9 @@ class BallinApp() {
                     ActiveReservationScreen().ActiveReservations(
                         navController,
                         entrant,
-                        campsiteList,
-                        reservationList,
-                        lotteryList,
+                        getCampsite = { campsiteList.getCampsite(it) },
+                        getCurrentReservations = { reservationList.getCurrentReservationsForEntrant(entrant.userID) },
+                        getActiveLotteries = { lotteryList.getEntrantLotteries(entrant.userID) },
                         onLeaveLottery = { lottery, entrant ->
                             lotteryList.leaveWaitingList(lottery.lotteryID, entrant.userID)
                         },
@@ -614,8 +620,9 @@ class BallinApp() {
                     PastReservationScreen().PastReservations(
                         navController,
                         entrant,
-                        campsiteList,
-                        reservationList
+                        getCampsite = { campsiteList.getCampsite(it) },
+                        getPastReservations = { reservationList.getPastReservationsForEntrant(entrant.userID) },
+                        getCancelledReservations = { reservationList.getCancelledReservationsForEntrant(entrant.userID) }
                     )
                 }
             }
@@ -634,7 +641,7 @@ class BallinApp() {
             composable("Browse Campsites") {
                 entrantBrowseCampsites.EntrantBrowseCampsites(
                     navController,
-                    campsiteList,
+                    getCampsites = { campsiteList.campsites },
                     currentEntrant!!.userID
                 )
             }
@@ -690,8 +697,10 @@ class BallinApp() {
                         navController,
                         entrant,
                         campsiteID,
-                        reviewList,
-                        ratingList
+                        getReview = { reviewList.getCampsiteReviewFromEntrant( entrant.userID, campsiteID) },
+                        getRating = { ratingList.getCampsiteRatingFromEntrant( entrant.userID, campsiteID) },
+                        onAddRating = { ratingList.addRating(it) },
+                        onAddReview = { reviewList.addReview(it) }
                     )
                 }
             }
