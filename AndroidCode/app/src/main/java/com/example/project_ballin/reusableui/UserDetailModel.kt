@@ -19,6 +19,7 @@ import com.google.firebase.Firebase
 import com.google.firebase.firestore.firestore
 import com.google.firebase.storage.storage
 import java.util.UUID
+import kotlin.toString
 
 /**
  *
@@ -90,7 +91,6 @@ class UserDetailModel: ViewModel() {
                                 _uiState.value = owner
                                 _isloading.value = false
                                 _selectedRole.value = UserRole.OWNER
-
                                 return@addOnSuccessListener
                             }
                         }
@@ -197,12 +197,13 @@ class UserDetailModel: ViewModel() {
     /**
      * When wanting to change role to entrant, (admin privilege only)
      *
+     * @param admin the admin
+     * @param userID the user ID of the admin
      * @param entrantList the list of entrants
      */
-    fun onRoleChangeToEntrant(entrantList: EntrantList) {
-      //  _uiState.value = admin // LEIGHAN  - FOR DEBUGGING AND TESTING, REMOVE LATER ON
-
-        val entrant = entrantList.getEntrant(uiState.value.userID)
+    fun onRoleChangeToEntrant(admin: Admin, userID: String, entrantList: EntrantList) {
+        _uiState.value = admin
+        val entrant = entrantList.getEntrant(userID)
 
         if (entrant != null) {
             _uiState.value = entrant
@@ -213,7 +214,7 @@ class UserDetailModel: ViewModel() {
                 phoneNum = _uiState.value.phoneNum,
                 email = _uiState.value.email,
                 profilePic = _uiState.value.profilePic,
-                userID = _uiState.value.userID,
+                userID = userID,
                 deviceId = _uiState.value.deviceId
             )
             entrantList.addEntrant(newEntrantObj)
@@ -225,11 +226,13 @@ class UserDetailModel: ViewModel() {
     /**
      * When wanting to change role to owner, (admin privilege)
      *
+     * @param admin the admin
+     * @param userID the user ID of the admin
      * @param ownerList the list of owners
      */
-    fun onRoleChangeToOwner(ownerList: OwnerList) {
-       // _uiState.value = admin // LEIGHAN  - FOR DEBUGGING AND TESTING, REMOVE LATER ON
-        val owner = ownerList.getOwner(uiState.value.userID)
+    fun onRoleChangeToOwner(admin: Admin, userID: String, ownerList: OwnerList) {
+        _uiState.value = admin
+        val owner = ownerList.getOwner(userID)
 
         if (owner != null) {
             _uiState.value = owner
@@ -240,23 +243,25 @@ class UserDetailModel: ViewModel() {
                 phoneNum = _uiState.value.phoneNum,
                 email = _uiState.value.email,
                 profilePic = _uiState.value.profilePic,
-                userID = _uiState.value.userID,
+                userID = userID,
                 deviceId = _uiState.value.deviceId
             )
             ownerList.addOwner(newOwner)
             _uiState.value = newOwner
         }
-
         _selectedRole.value = UserRole.OWNER
     }
 
     /**
      * When wanting to change role back to admin, (admin privilege)
      *
+     * @param admin the admin
+     * @param userID the user ID of the admin
      * @param adminList the list of admin
      */
-    fun onRoleChangeToAdmin(adminList: AdminList) {
-        val admin: User? = adminList.getAdmin(uiState.value.userID)
+    fun onRoleChangeToAdmin(admin: Admin, userID: String, adminList: AdminList) {
+        _uiState.value = admin
+        val admin: User? = adminList.getAdmin(userID)
 
         if (admin != null) {
             _uiState.value = admin
@@ -267,7 +272,7 @@ class UserDetailModel: ViewModel() {
                 phoneNum = _uiState.value.phoneNum,
                 email = _uiState.value.email,
                 profilePic = _uiState.value.profilePic,
-                userID = _uiState.value.userID,
+                userID = userID,
                 deviceId = _uiState.value.deviceId
             )
             adminList.addAdmin(newAdminObj)
@@ -275,8 +280,6 @@ class UserDetailModel: ViewModel() {
         }
         _selectedRole.value = UserRole.ADMIN
     }
-
-
 
 
     /**

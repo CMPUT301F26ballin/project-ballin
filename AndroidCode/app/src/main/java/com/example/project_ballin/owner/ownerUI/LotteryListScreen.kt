@@ -42,8 +42,9 @@ class LotteryListScreen() {
      *
      * @param navController the navController of the app
      * @param ownerID the ID of the owner user accessing the list
-     * @param getOwnerLotteries the function to get the lotteries of the owner
-     * @param getGroupLotteries the function to get openly acessable group lotteries
+     * @param ownerLotteries the lotteries created by the owner
+     * @param groupLotteries openly acessable group lotteries
+     * @param enrolledGroupLotteries the group lotteries this owner belongs to
      * @param getCampsite the function to get a campsite by ID
      * */
     @SuppressLint("NotConstructor")

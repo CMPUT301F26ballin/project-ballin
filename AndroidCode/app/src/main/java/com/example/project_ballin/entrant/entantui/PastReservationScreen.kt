@@ -23,6 +23,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.example.project_ballin.Campsite
 import com.example.project_ballin.CampsiteList
 import com.example.project_ballin.ReservationList
 import com.example.project_ballin.entrant.Entrant
@@ -52,7 +53,13 @@ class PastReservationScreen {
      * @param entrant the entrant
      */
     @Composable
-    fun PastReservations(navController: NavController, entrant: Entrant, campsiteList: CampsiteList, reservationList: ReservationList){
+    fun PastReservations(
+        navController: NavController,
+        entrant: Entrant,
+        getCampsite: (String) -> Campsite?,
+        getPastReservations: () -> List<Reservation>,
+        getCancelledReservations: () -> List<Reservation>
+    ){
         Column(
             modifier = Modifier.fillMaxSize()
         ) {
@@ -64,7 +71,7 @@ class PastReservationScreen {
                 LazyColumn(
                     modifier = Modifier.padding(16.dp, 0.dp)
                 ){
-                    if(reservationList.getPastReservationsForEntrant(entrant.userID).isNotEmpty()){
+                    if(getPastReservations().isNotEmpty()){
                         item{
 
 
@@ -76,14 +83,14 @@ class PastReservationScreen {
 
                             HorizontalDivider(modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 16.dp))
                         }
-                        items(reservationList.getPastReservationsForEntrant(entrant.userID)){ reservation ->
-                            PastReservationCard(entrant, reservation, campsiteList, navController)
+                        items(getPastReservations()){ reservation ->
+                            PastReservationCard(entrant, reservation, getCampsite, navController)
 
                             Spacer(modifier = Modifier.height(16.dp))
                         }
                     }
 
-                    if(reservationList.getCancelledReservationsForEntrant(entrant.userID).isNotEmpty()){
+                    if(getCancelledReservations().isNotEmpty()){
 
                         item{
                             Text(
@@ -94,8 +101,8 @@ class PastReservationScreen {
                             HorizontalDivider(modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 16.dp))
                         }
 
-                        items(reservationList.getCancelledReservationsForEntrant(entrant.userID)){ reservation ->
-                            PastReservationCard(entrant, reservation, campsiteList, navController)
+                        items(getCancelledReservations()){ reservation ->
+                            CancelledReservationCard(entrant, reservation, getCampsite, navController)
 
                             Spacer(modifier = Modifier.height(16.dp))
                         }
@@ -114,13 +121,13 @@ class PastReservationScreen {
      *
      * @param entrant the entrant
      * @param reservation the reservation
-     * @param campsiteList the list of campsites
+     * @param getCampsite a function that takes a campsite ID and returns the list of campsites
      * @param navController the navigation controller for the app
      *
      */
     @Composable
-    fun PastReservationCard(entrant: Entrant, reservation: Reservation, campsiteList: CampsiteList, navController: NavController) {
-        val campsite = campsiteList.getCampsite(reservation.campsiteID)
+    fun PastReservationCard(entrant: Entrant, reservation: Reservation, getCampsite: (String) -> Campsite?, navController: NavController) {
+        val campsite = getCampsite(reservation.campsiteID!!)
         val startDate = reservation.dates?.get(0)?.toDateString()
         val endDate = reservation.dates?.get(1)?.toDateString()
 
@@ -135,23 +142,13 @@ class PastReservationScreen {
                     .fillMaxWidth()
                     .padding(16.dp),
             ){
-                if(!reservation.cancelled){
-                    Row {
-                        Text(
-                            text = "Past Reservation: ${campsite?.name}",
-                            style = MaterialTheme.typography.titleLarge
-                        )
-                    }
-                }
-                else{
-                    Row {
-                        Text(
-                            text = "Cancelled Reservation: ${campsite?.name}",
-                            style = MaterialTheme.typography.titleLarge
-                        )
-                    }
-                }
 
+                Row {
+                    Text(
+                        text = "Past Reservation: ${campsite?.name}",
+                        style = MaterialTheme.typography.titleLarge
+                    )
+                }
 
                 HorizontalDivider(modifier = Modifier.padding(0.dp, 16.dp))
 
@@ -178,6 +175,16 @@ class PastReservationScreen {
                             )
                         }
 
+
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        Text(
+                            text = "Check-in: $startDate\nCheck-out: $endDate",
+                            style = MaterialTheme.typography.titleMedium
+                        )
+
+
+
                     }
                 }
 
@@ -196,20 +203,89 @@ class PastReservationScreen {
                     Text("More details")
                 }
 
-                if(!reservation.cancelled){
-                    Button(
-                        onClick = {
-                            navController.navigate("entrantReviewScreen/${campsite?.ID}")
-                        },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("Review Button")
 
-                    ) {
-                        Text("Leave a review")
+                Button(
+                    onClick = {
+                        navController.navigate("entrantReviewScreen/${campsite?.ID}")
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("Review Button")
+
+                ) {
+                    Text("Leave a review")
+                }
+
+
+            }
+        }
+    }
+
+    @Composable
+    fun CancelledReservationCard(entrant: Entrant, reservation: Reservation, getCampsite: (String) -> Campsite?, navController: NavController) {
+        val campsite = getCampsite(reservation.campsiteID!!)
+
+
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("Cancelled Reservation Card")
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+            ){
+                Row {
+                    Text(
+                        text = "Cancelled Reservation: ${campsite?.name}",
+                        style = MaterialTheme.typography.titleLarge
+                    )
+                }
+
+
+
+                HorizontalDivider(modifier = Modifier.padding(0.dp, 16.dp))
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Column {
+                        Row {
+                            Text(
+                                text = "Details:",
+                                style = MaterialTheme.typography.titleMedium
+                            )
+                        }
+                        Row(
+                            modifier = Modifier.padding(16.dp, 0.dp)
+                        ) {
+                            Text(
+                                text = "- Location: ${campsite?.locationName}\n" +
+                                        "- Occupancy: ${campsite?.occupancy}\n" +
+                                        "- Price: $${"%.2f".format(campsite?.price)}/night",
+                                style = MaterialTheme.typography.bodyLarge
+                            )
+                        }
                     }
                 }
 
+                HorizontalDivider(modifier = Modifier.padding(0.dp, 16.dp))
+
+                Button(
+                    onClick = {
+                        navController.navigate("CampsiteDetailScreen/${campsite?.ID}/${entrant.userID}")
+
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("More Details Button")
+
+                ) {
+                    Text("More details")
+                }
             }
         }
     }
