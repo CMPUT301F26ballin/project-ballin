@@ -1,6 +1,7 @@
 package com.example.project_ballin
 
 import android.provider.Settings
+import android.util.Log
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.ui.*
@@ -119,15 +120,6 @@ class SignUp() {
 //                modifier = Modifier.testTag("ownerSignin") // for testing
 //            ) {
 //                Text("Sign-up as Campsite Owner")
-//            }
-
-//            Button(
-//                onClick = {
-//                    navController.navigate("Admin Menu Screen")
-//                },
-//                modifier = Modifier.testTag("adminSignin") // for testing
-//            ) {
-//                Text("Sign-up as Admin")
 //            }
         }
     }
