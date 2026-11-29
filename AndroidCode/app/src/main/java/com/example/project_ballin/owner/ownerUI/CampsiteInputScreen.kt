@@ -665,12 +665,14 @@ class CampsiteInputScreen(){
      * */
 
     fun resizePhoto(bitmap: Bitmap): Bitmap {
-        val w = bitmap.width
-        val h = bitmap.height
-        val ratio = w / h
+        val w = bitmap.width.toFloat()
+        Log.d("Bitmap W", w.toString())
+        val h = bitmap.height.toFloat()
+        Log.d("Bitmap H", h.toString())
+        val ratio: Float = w / h
         val W = 400 //HARDCODE VALUE THAT WORKS
         val H = W * ratio
-        return bitmap.scale(W, H, false)
+        return bitmap.scale(W, H.toInt(), false)
     }
 
 

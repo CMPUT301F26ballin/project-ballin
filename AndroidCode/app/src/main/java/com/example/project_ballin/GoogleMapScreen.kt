@@ -94,7 +94,6 @@ class GoogleMapScreen {
                     },
                     cameraPositionState = cameraPositionState
                 ) {
-                    if(cameraPositionState.isMoving)
                     Marker(
                         state = markerState,
 
