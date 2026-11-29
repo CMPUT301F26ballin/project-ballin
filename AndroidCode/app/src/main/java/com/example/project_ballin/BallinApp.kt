@@ -3,7 +3,6 @@ package com.example.project_ballin
 import android.annotation.SuppressLint
 import android.util.Log
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -31,8 +30,8 @@ import com.example.project_ballin.entrant.entantui.EntrantSiteSelector
 import com.example.project_ballin.entrant.entantui.MainEntrantMenu
 import com.example.project_ballin.entrant.entantui.PastReservationScreen
 import com.example.project_ballin.lottery.Lottery
+import com.example.project_ballin.lottery.LotteryDrawer
 import com.example.project_ballin.lottery.LotteryList
-import com.example.project_ballin.owner.Owner
 //import com.example.project_ballin.owner.ownerUI.CampsiteDetailScreen commented out cuz its giving me an error -Nick
 import com.example.project_ballin.owner.ownerUI.CampsiteInputScreen
 import com.example.project_ballin.owner.ownerUI.CampsiteListScreen
@@ -43,8 +42,6 @@ import com.example.project_ballin.owner.ownerUI.OwnerReservationScreen
 import com.example.project_ballin.reusableui.PolicyGuidelinesScreen
 import com.example.project_ballin.reusableui.UserProfile
 import com.example.project_ballin.reusableui.UserReportScreen
-import com.google.firebase.firestore.Blob
-import kotlin.uuid.Uuid
 import com.example.project_ballin.owner.ownerUI.NotificationSendScreen
 import com.example.project_ballin.owner.ownerUI.OwnerNotificationListScreen
 import com.example.project_ballin.owner.ownerUI.WaitlistListScreen
@@ -126,12 +123,13 @@ class BallinApp() {
 
         //MessagingScreen
         val messagingScreen = MessagingScreen()
-        val messageListScreen = com.example.project_ballin.reusableui.MessageListScreen()
+        val conversationListScreen = com.example.project_ballin.reusableui.ConversationListScreen()
 
         //Reporting/Violation Screens
         val adminViolationChoiceScreen = AdminViolationChoiceScreen()
         val adminViolationListScreen = AdminViolationListScreen()
         val adminViolationDetailScreen = AdminViolationDetailScreen()
+
 
         NavHost(navController = navController, startDestination = "signup") {
             composable("signup") { signUpScreen.Signup(navController) }
@@ -140,9 +138,19 @@ class BallinApp() {
 
 
             composable("OwnerMenu/{OwnerID}") {
-                val ownerIDString = it.arguments!!.getString("OwnerID")
+                val ownerIDString = it.arguments!!.getString("OwnerID")!!
                 val hasAdminPrivileges = (adminList.getAdmin(ownerIDString!!) != null)
-                mainOwnerMenu.OwnerMenuScreen(navController, ownerIDString!!, hasAdminPrivileges)
+                mainOwnerMenu.OwnerMenuScreen(
+                    navController, ownerIDString,
+                    hasAdminPrivileges,
+                    checkOverdueLotteries = {
+                        val drawn = LotteryDrawer().checkOverdueLotteries(
+                            lotteryList.getOwnerLotteries(ownerIDString)
+                        ) { msg, lotteryID, ids ->
+                            notificationList.sendToEntrants(msg, lotteryID, ids) }
+                        drawn.forEach { lotteryList.updateLottery(it, it)}
+                    }
+                )
             }
 
             composable("CampsiteListScreen/{OwnerID}") {
@@ -157,7 +165,13 @@ class BallinApp() {
                 val siteIDString = it.arguments!!.getString("CampID")
                 val campsite = campsiteList.getCampsite(siteIDString!!)
                 val userID = it.arguments!!.getString("userID")
-                campsiteDetailScreen.CampsiteDetailScreen(navController, campsite!!, userID!!)
+                campsiteDetailScreen.CampsiteDetailScreen(navController, campsite!!, userID!!, onGetBookedDates = {
+                    val resList = reservationList.getReservationsAfter(siteIDString, System.currentTimeMillis())
+                    val returnList = mutableListOf<Long>()
+                    resList.forEach { res-> res.dates!!.forEach { date-> returnList.add(date) } }
+                    returnList
+
+                })
             }
 
             composable("ownerReservationScreen/{CampID}/{Type}/{OwnerID}") {
@@ -165,6 +179,8 @@ class BallinApp() {
                 val type = it.arguments!!.getString("Type")
                 var resList = listOf<Reservation>()
                 val ownerID = it.arguments!!.getString("OwnerID")
+
+
 
                 if (type == "Past") {
                     resList = reservationList.getReservationsBefore(
@@ -184,7 +200,7 @@ class BallinApp() {
                     navController,
                     resList,
                     ownerID!!,
-                    false
+                    true,
                 )
 
             }
@@ -218,7 +234,9 @@ class BallinApp() {
                     navController,
                     res!!,
                     ownerID!!,
-                    onCancel = { reservationList.cancelReservation(res) })
+                    onCancel = { reservationList.cancelReservation(res) },
+                    onGetEntrant = {entrantList.getEntrant(it)},
+                    onGetCampsite = {campsiteList.getCampsite(it)})
             }
 
             composable("messageListScreen/{senderID}") {
@@ -226,7 +244,7 @@ class BallinApp() {
 
                 val conversations = messageList.getConversations(senderID!!)
 
-                messageListScreen.MessageListScreen(
+                conversationListScreen.MessageListScreen(
                     navController,
                     senderID,
                     conversations,
@@ -540,7 +558,6 @@ class BallinApp() {
                 )
             }
 
-
             composable("EntrantMenu/{EntrantID}") {
                 val entrantIDString = it.arguments!!.getString("EntrantID")
                 currentEntrant = entrantList.getEntrant(entrantIDString!!)
@@ -553,7 +570,6 @@ class BallinApp() {
                 val AdminID = it.arguments!!.getString("AdminID")
                 AdminSwitchModesScreen().AdminSwitchModes(AdminID!!, navController, entrantList, ownerList, adminList)
             }
-
 
             composable("UserReportScreen/{subjectReport}/{clickedID}") {
                 val subjectReport = it.arguments!!.getString("subjectReport")
@@ -634,7 +650,7 @@ class BallinApp() {
                 }
             }
 
-            composable("Browse Campsites") {
+            composable("Browse Campsites"){
                 entrantBrowseCampsites.EntrantBrowseCampsites(
                     navController,
                     getCampsites = { campsiteList.campsites },

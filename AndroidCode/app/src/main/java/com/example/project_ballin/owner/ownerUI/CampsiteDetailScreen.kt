@@ -56,13 +56,14 @@ class CampsiteDetailScreen(){
      * The screen that shows the details of a selected campsite. Used by both owners and entrants.
      * Owners get extra button options related to the campsite (allowing them to update the site's details or look at reservations.)
      *
+ * @param navController The navController for the app
      * @param site The campsite being viewed.
      * @param userID the id of the user accessing the view (useful when determining whether it deserves access to the site.)
      *
      * */
     @SuppressLint("NotConstructor")
     @Composable
-    fun CampsiteDetailScreen(navController: NavController, site: Campsite, userID: String) {
+    fun CampsiteDetailScreen(navController: NavController, site: Campsite, userID: String, onGetBookedDates:()->List<Long>) {
 
         val datePicker = GeneralDatePicker()
         val map = GoogleMapScreen()
@@ -70,6 +71,7 @@ class CampsiteDetailScreen(){
 
         TopAppBar(navController, "Campsite Details") {
             var showAvailability by remember { mutableStateOf(false) }
+            var showBookedDates by remember { mutableStateOf(false) }
 
             Column(
                 modifier = Modifier
@@ -81,7 +83,7 @@ class CampsiteDetailScreen(){
                 Spacer(modifier = Modifier.padding(8.dp))
 
                 //NAME
-                Row{
+                Row(modifier = Modifier.testTag("campsiteName")){
                     Text(
                         text = site.name,
                         style = MaterialTheme.typography.headlineLarge
@@ -195,6 +197,16 @@ class CampsiteDetailScreen(){
                     )
                 }
 
+                if (showBookedDates) {
+
+                    datePicker.DatePick(
+                        onGetBookedDates(),
+                        onDismiss = { showBookedDates = false },
+                        onSelect = { showBookedDates = false },
+                        adding = false
+                    )
+                }
+
 
                 Button(
                     onClick = { showAvailability = true },
@@ -202,6 +214,14 @@ class CampsiteDetailScreen(){
                         .fillMaxWidth()
                 ) {
                     Text("Show available dates")
+                }
+
+                Button(
+                    onClick = { showBookedDates = true },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                ) {
+                    Text("Show booked dates")
                 }
 
                 if (site.ownerID == userID) {

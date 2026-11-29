@@ -127,6 +127,11 @@ class CampsiteInputScreen(){
      * Responder: Haythem BEN AICHA (Nov 30, 2016)
      * https://stackoverflow.com/questions/40885860/how-to-save-bitmap-to-firebase
      *
+     * Title: Android Studio | Side Rotation Problem and Solution of Photo Taken from the Camera | Image Rotation
+     * Poster: Sercan CETIN
+     * Date: Mar 7, 2024
+     * https://www.youtube.com/watch?v=h0W8xIgOXSE
+     *
      * Maps:
      *
      * Title: Getting started with Google Maps Platform
@@ -665,12 +670,14 @@ class CampsiteInputScreen(){
      * */
 
     fun resizePhoto(bitmap: Bitmap): Bitmap {
-        val w = bitmap.width
-        val h = bitmap.height
-        val ratio = w / h
+        val w = bitmap.width.toFloat()
+        Log.d("Bitmap W", w.toString())
+        val h = bitmap.height.toFloat()
+        Log.d("Bitmap H", h.toString())
+        val ratio: Float = w / h
         val W = 400 //HARDCODE VALUE THAT WORKS
         val H = W * ratio
-        return bitmap.scale(W, H, false)
+        return bitmap.scale(W, H.toInt(), false)
     }
 
 

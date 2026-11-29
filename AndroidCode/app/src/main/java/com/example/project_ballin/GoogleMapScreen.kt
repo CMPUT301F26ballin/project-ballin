@@ -39,9 +39,6 @@ import com.google.maps.android.compose.rememberMarkerState
  * A general composable screen that can be inserted into any place that needs a Google Maps view.
  * The screen can take in a campsite object and display its location on the screen.
  *
- *
- *
- *
  * */
 
 class GoogleMapScreen {
@@ -94,7 +91,6 @@ class GoogleMapScreen {
                     },
                     cameraPositionState = cameraPositionState
                 ) {
-                    if(cameraPositionState.isMoving)
                     Marker(
                         state = markerState,
 

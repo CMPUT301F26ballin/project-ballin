@@ -28,8 +28,6 @@ class QRCodeGenerator {
      * Author: Andres Cruz
      * https://www.desarrollolibre.net/blog/android/how-to-create-a-qr-code-reader-on-android-with-android-studio
      *
-     *
-     *
      */
 
     fun encodeQRBlobFromString(input: String): Blob {

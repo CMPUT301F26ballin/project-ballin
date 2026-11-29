@@ -17,6 +17,11 @@ import androidx.navigation.compose.*
 
 class UserProfile(){
 
+    /**
+     * The composable function that allows for the creation of a user
+     *
+     * @param navController the navController of the app.
+     * */
     @Composable
     fun CreateProfile(navController: NavController) {
         TopAppBar(
@@ -29,7 +34,11 @@ class UserProfile(){
         }
 
     }
-
+    /**
+     * The composable function that allows for the creation of a user
+     *
+     * @param navController the navController of the app.
+     * */
     @Composable
     fun EditProfile(navController: NavController) {
         TopAppBar(

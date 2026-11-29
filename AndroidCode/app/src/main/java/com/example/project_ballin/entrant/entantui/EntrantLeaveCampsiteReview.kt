@@ -140,6 +140,7 @@ class EntrantLeaveCampsiteReview {
                                 onClick = {
                                     confirmReview = true
                                     confirmRating = true
+
                                 },
                                 enabled = reviewContents.isNotBlank() && rating > 0,
                                 modifier = Modifier.fillMaxWidth()
@@ -162,6 +163,17 @@ class EntrantLeaveCampsiteReview {
                             message = "Are you sure you want to leave this review?\n",
                             confirm = { confirmed ->
                                 if (confirmed) {
+                                    val ratings = ratingList.getRatingsFromCampsite(campsiteID)
+                                    var updateRating = 0f
+                                    var ratingCount = 0
+                                    ratings.forEach { rating ->
+                                        updateRating = updateRating + rating.ratingNumber
+                                        ratingCount += 1
+                                    }
+
+                                    updateRating = updateRating / ratingCount.toFloat()
+                                    onUpdateRating(campsiteID, updateRating)
+
                                     val newRating = Rating(entrant.userID, rating, campsiteID)
                                     onAddRating(newRating)
                                     navController.popBackStack()
@@ -169,6 +181,10 @@ class EntrantLeaveCampsiteReview {
                                     val newReview = Review(entrant.userID, reviewContents, campsiteID)
                                     onAddReview(newReview)
                                     navController.popBackStack()
+
+
+
+
                                 }
                                 rating = 0
                                 confirmRating = false

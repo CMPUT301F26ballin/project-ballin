@@ -130,66 +130,15 @@ class ReservationList {
         return returnList
     }
 
+
     /**
      * A method that takes a user's ID and a specific date and returns all non-cancelled reservations
      * that fall after that date (a reservation that is being used will be on that list)
      *
      * @param userID a string of the Uuid of the campsite
-     * @param date A long date of the millis that serves as the date
-     * we are looking for reservations relative to.
-     * */
-
-    fun getUserReservationsAfter(userID: String, date: Long): List<Reservation>{
-        val returnList = mutableStateListOf<Reservation>()
-        reservations.forEach { reservation ->
-            if(reservation.userID == userID &&
-                reservation.dates!!.last() >= date&&
-                !reservation.cancelled){
-                returnList.add(reservation)
-            }
-        }
-
-        return returnList
-    }
-
-    /**
-     * A method that takes a user's ID and a specific date and returns all non-cancelled reservations
-     * that fall before that date.
+     * @return the list of active reservations
      *
-     * @param userID a string of the Uuid of the campsite
-     * @param date A long date of the millis that serves as the date
-     * we are looking for reservations relative to.
      * */
-
-    fun getUserReservationsBefore(userID: String, date: Long): List<Reservation>{
-        val returnList = mutableStateListOf<Reservation>()
-        reservations.forEach { reservation ->
-            if(reservation.userID == userID &&
-                reservation.dates!!.last() < date&&
-                !reservation.cancelled){
-                returnList.add(reservation)
-            }
-        }
-        return returnList
-    }
-
-    /**
-     * A method that takes a campsite's ID and a specific date and returns all cancelled reservations on that site
-     *
-     * @param userID a string of the Uuid of the campsite
-     * */
-
-    fun getUserCancelledReservations(userID: String): List<Reservation>{
-        val returnList = mutableStateListOf<Reservation>()
-        reservations.forEach { reservation ->
-            if(reservation.userID == userID &&
-                reservation.cancelled){
-                returnList.add(reservation)
-            }
-        }
-        return returnList
-    }
-
     fun getCurrentReservationsForEntrant(userID: String): List<Reservation> {
         val returnList = mutableStateListOf<Reservation>()
         reservations.forEach { reservation ->
@@ -200,6 +149,13 @@ class ReservationList {
         return returnList
     }
 
+    /**
+     * A method that takes a user's ID and a specific date and returns all non-cancelled reservations
+     * that fall before that date.
+     *
+     * @param userID a string of the Uuid of the campsite
+     * @return a list of past reservations
+     * */
     fun getPastReservationsForEntrant(userID: String): List<Reservation> {
         val returnList = mutableStateListOf<Reservation>()
 
@@ -210,7 +166,12 @@ class ReservationList {
         }
         return returnList
     }
-
+    /**
+     * A method that takes a campsite's ID and a specific date and returns all cancelled reservations on that site
+     *
+     * @param userID a string of the Uuid of the campsite
+     * @return a list of cancelled reservations for the given entrant
+     * */
     fun getCancelledReservationsForEntrant(userID: String): List<Reservation> {
         val returnList = mutableStateListOf<Reservation>()
         reservations.forEach { reservation ->

@@ -24,7 +24,7 @@ import com.example.project_ballin.Message
  *
  * */
 
-class MessageListScreen {
+class ConversationListScreen {
 
 
 
