@@ -718,23 +718,10 @@ class BallinApp() {
                         campsiteID,
                         getReview = { reviewList.getCampsiteReviewFromEntrant( entrant.userID, campsiteID) },
                         getRating = { ratingList.getCampsiteRatingFromEntrant( entrant.userID, campsiteID) },
-                        onAddRating = { ratingList.addRating(it)
-                            val ratings = ratingList.getRatingsFromCampsite(campsiteID)
-                            var updateRating = 0f
-                            var ratingCount = 0
-                            ratings.forEach { rating ->
-                                updateRating = updateRating + rating.ratingNumber
-                                ratingCount += 1
-                            }
-
-                            updateRating = updateRating / ratingCount.toFloat()
-                            val oldsite = campsiteList.getCampsite(campsiteID)
-                            val newsite = oldsite
-                            newsite!!.rating = updateRating
-                            campsiteList.updateCampsite(oldsite, newsite)
-
-                            },
-                        onAddReview = { reviewList.addReview(it) }
+                        getCampsiteRatings = { ratingList.getRatingsFromCampsite(campsiteID) },
+                        onAddRating = { ratingList.addRating(it) },
+                        onAddReview = { reviewList.addReview(it) },
+                        onUpdateRating = { campsiteID, rating -> campsiteList.updateCampsiteRating(campsiteID, rating) }
                     )
                 }
             }
