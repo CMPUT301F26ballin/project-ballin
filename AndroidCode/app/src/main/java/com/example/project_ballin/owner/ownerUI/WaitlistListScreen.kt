@@ -34,7 +34,9 @@ import androidx.compose.foundation.lazy.items
 import com.example.project_ballin.ReservationList
 import com.example.project_ballin.entrant.Entrant
 import com.example.project_ballin.lottery.LotteryList
-
+/**
+ * The screen that shows what users are in the waitlist for a lottery
+ * */
 class WaitlistListScreen() {
 
     /**
@@ -75,6 +77,13 @@ class WaitlistListScreen() {
             }
         }
     }
+
+    /**
+     * A composable item that gives the base details of an entrant in a lottery
+     *
+     * @param entrant: the entrant in the lottery
+     * @param reservationList the list of reservations (used to see how many reservations the user has had.)
+     * */
 
     @SuppressLint("NotConstructor")
     @Composable

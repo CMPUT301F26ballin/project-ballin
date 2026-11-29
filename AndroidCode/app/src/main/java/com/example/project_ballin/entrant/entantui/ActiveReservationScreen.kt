@@ -41,7 +41,9 @@ import com.example.project_ballin.reusableui.TopAppBar
 import java.text.DateFormat
 import java.util.Locale
 
-
+/**
+ * A screen class that allows users to view their active reservations
+ * */
 class ActiveReservationScreen {
 
 
@@ -453,7 +455,7 @@ class ActiveReservationScreen {
 
                 Button(
                     onClick = {
-                        navController.navigate("messageScreen/${entrant.userID}/${campsite!!.ownerID}")
+                        navController.navigate("messagingScreen/${entrant.userID}/${campsite!!.ownerID}")
                     },
                     modifier = Modifier
                         .fillMaxWidth()

@@ -164,7 +164,13 @@ class BallinApp() {
                 val siteIDString = it.arguments!!.getString("CampID")
                 val campsite = campsiteList.getCampsite(siteIDString!!)
                 val userID = it.arguments!!.getString("userID")
-                campsiteDetailScreen.CampsiteDetailScreen(navController, campsite!!, userID!!)
+                campsiteDetailScreen.CampsiteDetailScreen(navController, campsite!!, userID!!, onGetBookedDates = {
+                    val resList = reservationList.getReservationsAfter(siteIDString, System.currentTimeMillis())
+                    val returnList = mutableListOf<Long>()
+                    resList.forEach { res-> res.dates!!.forEach { date-> returnList.add(date) } }
+                    returnList
+
+                })
             }
 
             composable("ownerReservationScreen/{CampID}/{Type}/{OwnerID}") {
@@ -172,6 +178,8 @@ class BallinApp() {
                 val type = it.arguments!!.getString("Type")
                 var resList = listOf<Reservation>()
                 val ownerID = it.arguments!!.getString("OwnerID")
+
+
 
                 if (type == "Past") {
                     resList = reservationList.getReservationsBefore(
@@ -191,7 +199,7 @@ class BallinApp() {
                     navController,
                     resList,
                     ownerID!!,
-                    false
+                    true,
                 )
 
             }
@@ -225,7 +233,9 @@ class BallinApp() {
                     navController,
                     res!!,
                     ownerID!!,
-                    onCancel = { reservationList.cancelReservation(res) })
+                    onCancel = { reservationList.cancelReservation(res) },
+                    onGetEntrant = {entrantList.getEntrant(it)},
+                    onGetCampsite = {campsiteList.getCampsite(it)})
             }
 
             composable("messageListScreen/{senderID}") {
@@ -691,7 +701,13 @@ class BallinApp() {
                         entrant,
                         campsiteID,
                         reviewList,
-                        ratingList
+                        ratingList,
+                        onUpdateRating = {siteID, rating ->
+                            val site = campsiteList.getCampsite(siteID)
+                            val newsite = site
+                            newsite!!.rating = rating
+                            campsiteList.updateCampsite(site, newsite)
+                        }
                     )
                 }
             }

@@ -66,7 +66,7 @@ class OwnerReservationScreen {
                 }
                 itemsIndexed(reservations) { index, reservation ->
                     ReservationRow(reservation, onClick = {if(clickable){
-                     navController.navigate("reservationDetailScreen/$reservation/$ownerID")
+                     navController.navigate("reservationDetailScreen/${reservation.resID}/$ownerID")
                     }})
                     if (index < reservations.lastIndex) {
                         HorizontalDivider()

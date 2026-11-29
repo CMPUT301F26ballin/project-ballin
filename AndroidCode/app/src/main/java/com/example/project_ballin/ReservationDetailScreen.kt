@@ -2,11 +2,13 @@ package com.example.project_ballin
 
 import android.annotation.SuppressLint
 import android.widget.Button
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
@@ -17,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.example.project_ballin.entrant.Entrant
 import com.example.project_ballin.entrant.Reservation
 import com.example.project_ballin.reusableui.GeneralReportButton
 import com.example.project_ballin.reusableui.TopAppBar
@@ -51,11 +54,10 @@ class ReservationDetailScreen {
 
     @SuppressLint("NotConstructor")
     @Composable
-    fun ReservationDetailScreen(navController: NavController, res: Reservation, ownerID: String, onCancel: () -> Unit) {
-        val entrantList = EntrantList()
-        val campsiteList = CampsiteList()
-        val site = campsiteList.getCampsite(res.campsiteID)
-        val entrant = entrantList.getEntrant(res.userID!!)
+    fun ReservationDetailScreen(navController: NavController, res: Reservation, ownerID: String, onCancel: () -> Unit,
+                                onGetEntrant:(String)-> Entrant?, onGetCampsite:(String?)-> Campsite?) {
+        val site = onGetCampsite(res.campsiteID)
+        val entrant = onGetEntrant(res.userID!!)
         val confirmDeleteDialog = ConfirmDeleteDialog()
         var confirming = remember { false }
 
@@ -82,15 +84,17 @@ class ReservationDetailScreen {
                     )
                 }
 
-                Row(modifier = Modifier.padding(16.dp)) {
+                Row(modifier = Modifier.padding(8.dp)) {
                     Text("Site Name: ${site!!.name}")
-                    Spacer(modifier = Modifier.padding(12.dp))
+                }
+                Row(modifier = Modifier.padding(8.dp)){
                     Text("Start Date: $startDate")
                 }
-                Row(){
-                    Text("Name: ${entrant!!.firstName} ${entrant.lastName}")
-                    Spacer(modifier = Modifier.padding(12.dp))
+                Row(modifier = Modifier.padding(8.dp)) {
                     Text("End Date: $endDate")
+                }
+                Row(modifier = Modifier.padding(8.dp)){
+                    Text("Name: ${entrant!!.firstName} ${entrant.lastName}")
                 }
                 Row(modifier = Modifier.padding(16.dp)){
                     Button(onClick = {navController.navigate("messagingScreen/${ownerID}/${res.userID}")},
@@ -98,13 +102,15 @@ class ReservationDetailScreen {
                         Text("Message User")
                     }
                 }
-                Row(modifier = Modifier.padding(16.dp)){
+                Row(modifier = Modifier.padding(16.dp),
+                    horizontalArrangement = Arrangement.Center){
                     Button(onClick = {confirming = true}){
                         Text("Cancel Reservation")
                     }
                 }
                 // Lets the owner report the entrant who made this reservation
-                Row(modifier = Modifier.padding(16.dp)){
+                Row(modifier = Modifier.padding(16.dp),
+                    horizontalArrangement = Arrangement.Center){
                     GeneralReportButton().ReportButton(
                         subjectReport = "Entrant",
                         clickedID = res.userID ?: "",

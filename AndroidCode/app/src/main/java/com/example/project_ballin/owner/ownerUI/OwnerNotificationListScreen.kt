@@ -32,6 +32,7 @@ import com.example.project_ballin.Notification
 import com.example.project_ballin.reusableui.TopAppBar
 import androidx.compose.foundation.lazy.items
 
+
 class OwnerNotificationListScreen() {
 
     @SuppressLint("NotConstructor")

@@ -58,7 +58,8 @@ class EntrantLeaveCampsiteReview {
         entrant: Entrant,
         campsiteID: String,
         reviewList: ReviewList,
-        ratingList: RatingList
+        ratingList: RatingList,
+        onUpdateRating:(String, Float)-> Unit
     ){
         var reviewContents by remember { mutableStateOf("") }
         var confirmReview  by remember { mutableStateOf(false) }
@@ -135,6 +136,7 @@ class EntrantLeaveCampsiteReview {
                                 onClick = {
                                     confirmReview = true
                                     confirmRating = true
+
                                 },
                                 enabled = reviewContents.isNotBlank() && rating > 0,
                                 modifier = Modifier.fillMaxWidth()
@@ -156,6 +158,17 @@ class EntrantLeaveCampsiteReview {
                             message = "Are you sure you want to leave this review?\n",
                             confirm = { confirmed ->
                                 if (confirmed) {
+                                    val ratings = ratingList.getRatingsFromCampsite(campsiteID)
+                                    var updateRating = 0f
+                                    var ratingCount = 0
+                                    ratings.forEach { rating ->
+                                        updateRating = updateRating + rating.ratingNumber
+                                        ratingCount += 1
+                                    }
+
+                                    updateRating = updateRating / ratingCount.toFloat()
+                                    onUpdateRating(campsiteID, updateRating)
+
                                     val newRating = Rating(entrant.userID, rating, campsiteID)
                                     ratingList.addRating(newRating)
                                     navController.popBackStack()
@@ -163,6 +176,10 @@ class EntrantLeaveCampsiteReview {
                                     val newReview = Review(entrant.userID, reviewContents, campsiteID)
                                     reviewList.addReview(newReview)
                                     navController.popBackStack()
+
+
+
+
                                 }
                                 rating = 0
                                 confirmRating = false

@@ -127,6 +127,11 @@ class CampsiteInputScreen(){
      * Responder: Haythem BEN AICHA (Nov 30, 2016)
      * https://stackoverflow.com/questions/40885860/how-to-save-bitmap-to-firebase
      *
+     * Title: Android Studio | Side Rotation Problem and Solution of Photo Taken from the Camera | Image Rotation
+     * Poster: Sercan CETIN
+     * Date: Mar 7, 2024
+     * https://www.youtube.com/watch?v=h0W8xIgOXSE
+     *
      * Maps:
      *
      * Title: Getting started with Google Maps Platform

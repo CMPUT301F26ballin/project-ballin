@@ -1,11 +1,32 @@
 package com.example.project_ballin
 
+import android.os.Bundle
+import android.util.Log
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.navigation.NavController
+import androidx.navigation.NavHost
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.example.project_ballin.entrant.Reservation
+import com.example.project_ballin.owner.ownerUI.CampsiteInputScreen
+import com.example.project_ballin.owner.ownerUI.CampsiteListScreen
+import com.example.project_ballin.owner.ownerUI.OwnerReservationScreen
+import com.example.project_ballin.ui.theme.ProjectBallinTheme
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -14,23 +35,151 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class campsiteAddUiTest {
 
+    private lateinit var campsiteListScreen: CampsiteListScreen
+    private lateinit var campsiteDetailScreen: CampsiteDetailScreen
+    private lateinit var campsiteInputScreen: CampsiteInputScreen
+    private lateinit var reservationScreen: OwnerReservationScreen
+    private lateinit var testSite: Campsite
+    private lateinit var siteList: MutableList<Campsite>
+    private lateinit var stubNavController: NavHostController
+    private lateinit var stubOwnerID: String
+
+    
+
     @get:Rule
     val composeTestRule = createAndroidComposeRule<MainActivity>()
+
+
+    @Before
+    fun varSetup(){
+
+        stubOwnerID = "1"
+        campsiteListScreen = CampsiteListScreen()
+        campsiteInputScreen = CampsiteInputScreen()
+        campsiteDetailScreen = CampsiteDetailScreen()
+        reservationScreen = OwnerReservationScreen()
+        testSite = Campsite(
+            name = "Test1",
+            ID = "1",
+            lat = 1.0,
+            lon = 1.0,
+            locationName = "nowhere",
+            tags = mutableListOf("Tents"),
+            price = 1f,
+            rating = 5f,
+            rules = "none",
+            description = "none",
+            occupancy = 2,
+            images = mutableListOf(),
+            ownerID = "1",
+            availability = mutableListOf(12345),
+
+
+        )
+
+        siteList = mutableListOf(testSite)
+
+
+    }
+
+
+
+    @Composable
+    fun ComposableSetup(){
+        stubNavController = rememberNavController()
+        NavHost(navController = stubNavController, startDestination = "CampsiteListScreen/$stubOwnerID"){
+            composable(route = "CampsiteListScreen/{ownerID}"){
+                val ownerIDString = it.arguments!!.getString("OwnerID")!!
+
+                campsiteListScreen.CampsiteListScreen(
+                    navController = stubNavController,
+                    ownerID = ownerIDString,
+                    getOwnerSites = {siteList}
+                )
+            }
+
+            composable("CampsiteInputScreen/{CampID}/{OwnerID}") {
+                val siteIDString = it.arguments?.getString("CampID")
+                var campsite: Campsite?
+                if (siteIDString == null || siteIDString == "none") {
+                    Log.d("navigation", "no campsite")
+                    campsite = null
+                } else {
+                    campsite = siteList.find { campsite -> campsite.ID == siteIDString }
+                }
+                val ownerID = it.arguments!!.getString("OwnerID")
+
+                campsiteInputScreen.CampsiteInputScreen(
+                    stubNavController, campsite, ownerID!!,
+                    addSite = {
+                        siteList.add(it)
+                    },
+                    updateSite = { oldSite, newSite ->
+                        siteList.remove(oldSite)
+                        siteList.add(newSite)
+                    })
+            }
+
+            composable("CampsiteDetailScreen/{CampID}/{userID}") {
+                val siteIDString = it.arguments!!.getString("CampID")
+                val campsite = siteList.find { campsite -> campsite.ID == siteIDString }
+                val userID = it.arguments!!.getString("userID")
+                campsiteDetailScreen.CampsiteDetailScreen(stubNavController, campsite!!, userID!!, onGetBookedDates = {
+                    mutableListOf(System.currentTimeMillis(), System.currentTimeMillis()+(60000*60*24))
+                })
+            }
+
+            composable("ownerReservationScreen/{CampID}/{Type}/{OwnerID}") {
+                val siteIDString = it.arguments!!.getString("CampID")
+                val type = it.arguments!!.getString("Type")
+                var resList = listOf<Reservation>()
+                val ownerID = it.arguments!!.getString("OwnerID")
+
+                if (type == "Past") {
+                    resList = listOf(Reservation(
+                        "1",
+                        listOf(System.currentTimeMillis()-(60000*60*24)),
+                        "1",
+                        false,
+                        "1"
+
+                    ))
+                } else if (type == "Active") {
+                    resList = listOf(Reservation(
+                        "1",
+                        listOf(System.currentTimeMillis()+(60000*60*24)),
+                        "1",
+                        false,
+                        "2"
+
+                    ))
+                } else if (type == "Cancelled") {
+                    resList = listOf(Reservation(
+                        "1",
+                        listOf(System.currentTimeMillis()+(2*60000*60*24)),
+                        "1",
+                        true,
+                        "3"
+
+                    ))
+                }
+
+                reservationScreen.OwnerReservationScreen(
+                    stubNavController,
+                    resList,
+                    ownerID!!,
+                    true
+                )
+
+            }
+        }
+    }
 
     @Test
     fun addCampsite_inputAllFields_ConfirmCampsiteIsSeen(){
 
         composeTestRule
-            .onNodeWithTag("ownerSignin")
-            .performClick()
-
-        composeTestRule
-            .onNodeWithTag("toCampsiteList")
-            .assertExists()
-
-        composeTestRule
-            .onNodeWithTag("toCampsiteList")
-            .performClick()
+            .setContent { ComposableSetup() }
 
         composeTestRule
             .onNodeWithTag("newCampsiteButton")
@@ -93,14 +242,6 @@ class campsiteAddUiTest {
             .performTextInput("15")
 
         composeTestRule
-            .onNodeWithTag("campLat")
-            .performTextInput("12")
-
-        composeTestRule
-            .onNodeWithTag("campLon")
-            .performTextInput("12")
-
-        composeTestRule
             .onNodeWithTag("campLocName")
             .performTextInput("Waterton")
 
@@ -109,11 +250,43 @@ class campsiteAddUiTest {
             .performClick()
 
         composeTestRule
-            .onNodeWithText("Hello")
+            .onNodeWithTag("Hello")
             .assertExists()
 
+    }
 
+    @Test
+    fun setCampsiteScreenWithCampsite_CheckDetails_UpdateCampsite_ConfirmUpdates(){
+        composeTestRule
+            .setContent { ComposableSetup() }
 
+        composeTestRule
+            .onNodeWithTag("Test1")
+            .assertExists()
+
+        composeTestRule
+            .onNodeWithTag("Test1")
+            .performClick()
+
+        composeTestRule
+            .onNodeWithTag("updateCampsite")
+            .assertExists()
+
+        composeTestRule
+            .onNodeWithTag("updateCampsite")
+            .performClick()
+
+        composeTestRule
+            .onNodeWithTag("campName")
+            .assertExists()
+
+        composeTestRule
+            .onNodeWithTag("campName")
+            .performTextInput("Test1Update")
+
+        composeTestRule
+            .onNodeWithTag("updateSiteButton")
+            .performClick()
     }
 
 

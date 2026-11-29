@@ -63,18 +63,21 @@ class MessagingScreen {
                 .fillMaxWidth()
                 .padding(16.dp)) {
                 // Lets the owner report the entrant they are messaging
-                GeneralReportButton().ReportButton(
-                    subjectReport = "Entrant",
-                    clickedID = senderID,
-                    navController = navController,
-                    label = "Report Entrant",
-                    testTag = "reportEntrantButton",
-                    modifier = Modifier
-                )
+                Row(modifier = Modifier.padding(16.dp),
+                    horizontalArrangement = Arrangement.Center){
+                    GeneralReportButton().ReportButton(
+                        subjectReport = "Entrant",
+                        clickedID = senderID,
+                        navController = navController,
+                        label = "Report Entrant",
+                        testTag = "reportEntrantButton",
+                        modifier = Modifier
+                    )
+                }
 
                 Row(modifier = Modifier.padding(16.dp)){
                     LazyColumn(modifier = Modifier
-                        .fillMaxSize()
+                        .fillMaxWidth()
                         .padding(16.dp)) {
                         itemsIndexed(messages){index, message ->
                             if(message.senderID == senderID){
