@@ -256,7 +256,7 @@ class CampsiteDetailScreen(){
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .testTag("viewPastReservationsButton")) {
-                            Text("View past reservations")
+                            Text("View cancelled reservations")
                         }
                     }
                 } else {

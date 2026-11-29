@@ -1,5 +1,6 @@
 package com.example.project_ballin.lottery
 
+import android.util.Log
 import kotlin.String
 
 /**
@@ -12,7 +13,7 @@ class LotteryDrawer {
     fun checkOverdueLotteries(
         lotteries: List<Lottery>,
         notify: (message: String, lotteryID: String, entrantIDs: List<String>) -> Boolean): List<Lottery> {
-        var now: Long = System.currentTimeMillis()
+        val now: Long = System.currentTimeMillis()
         val overdue = mutableListOf<Lottery>()
         lotteries.forEach { lottery ->
             lottery.registrationEnd?.let {
@@ -23,6 +24,7 @@ class LotteryDrawer {
                 }
             }
         }
+
         return overdue
     }
 
@@ -33,7 +35,7 @@ class LotteryDrawer {
         lottery.bWinnersDrawn = true
         val winners = lottery.waitList.shuffled().take(lottery.numWinners)
         winners.forEach {
-            lottery.waitList.remove(it)
+            //lottery.waitList.remove(it)
             lottery.addWinner(it)
         }
         notify("Congratulation! You won a lottery!",
@@ -42,8 +44,10 @@ class LotteryDrawer {
 
         // Everyone still on the waitlist lost
         lottery.waitList.toList().forEach {
-            lottery.waitList.remove(it)
-            lottery.addLoser(it)
+            //lottery.waitList.remove(it)
+            if (it !in winners) {
+                lottery.addLoser(it)
+            }
         }
         notify("Sorry! You didn't win the lottery.",
             lottery.lotteryID,
