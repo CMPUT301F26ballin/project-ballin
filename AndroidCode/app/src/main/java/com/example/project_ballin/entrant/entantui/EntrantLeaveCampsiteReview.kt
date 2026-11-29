@@ -57,15 +57,17 @@ class EntrantLeaveCampsiteReview {
         campsiteID: String,
         getReview: () -> Review?,
         getRating: () -> Rating?,
+        getCampsiteRatings: () -> List<Rating>,
         onAddRating: (Rating) -> Unit,
         onAddReview: (Review) -> Unit,
+        onUpdateRating: (String, Float) -> Unit
     ){
         var reviewContents by remember { mutableStateOf("") }
         var confirmReview  by remember { mutableStateOf(false) }
 
         val pastReview = getReview()
         val pastRating = getRating()
-        var noPreviousReviewGiven by remember { mutableStateOf(true) }
+        val noPreviousReviewGiven = pastReview == null || pastRating == null
 
         var rating by remember { mutableStateOf(0) }
         var confirmRating by remember { mutableStateOf(false) }
@@ -92,8 +94,8 @@ class EntrantLeaveCampsiteReview {
                     ){
                         if (pastRating != null && pastReview != null) {
                             PastReviewCard(
-                                getRating(),
-                                getReview()
+                                pastRating,
+                                pastReview
                             )
                         } else {
 
@@ -163,29 +165,16 @@ class EntrantLeaveCampsiteReview {
                             message = "Are you sure you want to leave this review?\n",
                             confirm = { confirmed ->
                                 if (confirmed) {
-                                    val ratings = ratingList.getRatingsFromCampsite(campsiteID)
-                                    var updateRating = 0f
-                                    var ratingCount = 0
-                                    ratings.forEach { rating ->
-                                        updateRating = updateRating + rating.ratingNumber
-                                        ratingCount += 1
-                                    }
+                                    val oldAvgRating = getCampsiteRatings()
+                                    val newAvgRating = (oldAvgRating.sumOf { it.ratingNumber } + rating) / (oldAvgRating.size + 1f)
 
-                                    updateRating = updateRating / ratingCount.toFloat()
-                                    onUpdateRating(campsiteID, updateRating)
+                                    onAddRating(Rating(entrant.userID, rating, campsiteID))
+                                    onAddReview(Review(entrant.userID, reviewContents, campsiteID))
+                                    onUpdateRating(campsiteID, newAvgRating)
 
-                                    val newRating = Rating(entrant.userID, rating, campsiteID)
-                                    onAddRating(newRating)
                                     navController.popBackStack()
-
-                                    val newReview = Review(entrant.userID, reviewContents, campsiteID)
-                                    onAddReview(newReview)
-                                    navController.popBackStack()
-
-
-
-
                                 }
+
                                 rating = 0
                                 confirmRating = false
 
