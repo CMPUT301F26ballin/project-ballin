@@ -45,6 +45,7 @@ class WaitlistListScreen() {
      *
      * @param navController the navcontroller of the app
      * @param entrants the list of entrants enrolled in this lottery
+     * @param reservationList the list of reservations
      */
 
     @SuppressLint("NotConstructor")
