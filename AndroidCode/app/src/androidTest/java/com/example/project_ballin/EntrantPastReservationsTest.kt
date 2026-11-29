@@ -6,6 +6,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import androidx.navigation.compose.rememberNavController
 import com.example.project_ballin.Campsite
 import com.example.project_ballin.entrant.Entrant
@@ -117,6 +118,4 @@ class EntrantPastReservationsTest {
             .onNodeWithText("Waterton Campground 2", substring = true)
             .assertExists()
     }
-
-
 }

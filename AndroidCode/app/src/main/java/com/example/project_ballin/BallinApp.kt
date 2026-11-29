@@ -690,8 +690,10 @@ class BallinApp() {
                         navController,
                         entrant,
                         campsiteID,
-                        reviewList,
-                        ratingList
+                        getReview = { reviewList.getCampsiteReviewFromEntrant( entrant.userID, campsiteID) },
+                        getRating = { ratingList.getCampsiteRatingFromEntrant( entrant.userID, campsiteID) },
+                        onAddRating = { ratingList.addRating(it) },
+                        onAddReview = { reviewList.addReview(it) }
                     )
                 }
             }
