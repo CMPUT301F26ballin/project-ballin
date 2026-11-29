@@ -13,11 +13,7 @@
         </DropdownSelection>
         <DialogSelection />
       </SelectionState>
-      <SelectionState runConfigName="EntrantReservationsTest">
-        <option name="selectionMode" value="DROPDOWN" />
-        <DialogSelection />
-      </SelectionState>
-      <SelectionState runConfigName="EntrantReservationsTest (1)">
+      <SelectionState runConfigName="searchForCampsites()">
         <option name="selectionMode" value="DROPDOWN" />
         <DropdownSelection timestamp="2026-11-28T05:57:41.043625Z">
           <Target type="DEFAULT_BOOT">
@@ -28,7 +24,7 @@
         </DropdownSelection>
         <DialogSelection />
       </SelectionState>
-      <SelectionState runConfigName="EntrantPastReservationsTest">
+      <SelectionState runConfigName="EntrantSearchCampsites">
         <option name="selectionMode" value="DROPDOWN" />
         <DropdownSelection timestamp="2026-11-28T05:57:41.043625Z">
           <Target type="DEFAULT_BOOT">
@@ -39,7 +35,7 @@
         </DropdownSelection>
         <DialogSelection />
       </SelectionState>
-      <SelectionState runConfigName="EntrantBrowseReservationsTest">
+      <SelectionState runConfigName="useLocationFilters()">
         <option name="selectionMode" value="DROPDOWN" />
         <DropdownSelection timestamp="2026-11-28T05:57:41.043625Z">
           <Target type="DEFAULT_BOOT">
@@ -50,7 +46,18 @@
         </DropdownSelection>
         <DialogSelection />
       </SelectionState>
-      <SelectionState runConfigName="EntrantReviewsTest">
+      <SelectionState runConfigName="useDateFilters()">
+        <option name="selectionMode" value="DROPDOWN" />
+        <DropdownSelection timestamp="2026-11-28T05:57:41.043625Z">
+          <Target type="DEFAULT_BOOT">
+            <handle>
+              <DeviceId pluginId="PhysicalDevice" identifier="serial=R5CTA2CNNAN" />
+            </handle>
+          </Target>
+        </DropdownSelection>
+        <DialogSelection />
+      </SelectionState>
+      <SelectionState runConfigName="clearFilters()">
         <option name="selectionMode" value="DROPDOWN" />
         <DropdownSelection timestamp="2026-11-28T05:57:41.043625Z">
           <Target type="DEFAULT_BOOT">

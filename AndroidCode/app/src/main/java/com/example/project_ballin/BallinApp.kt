@@ -634,7 +634,7 @@ class BallinApp() {
             composable("Browse Campsites") {
                 entrantBrowseCampsites.EntrantBrowseCampsites(
                     navController,
-                    campsiteList,
+                    getCampsites = { campsiteList.campsites },
                     currentEntrant!!.userID
                 )
             }

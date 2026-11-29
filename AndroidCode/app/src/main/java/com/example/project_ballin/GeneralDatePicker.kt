@@ -10,6 +10,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDateRangePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 
 /**
  * The generalized Date Picker Class continging a datePicker Composable used to select dates to add or remove from camp's availability
@@ -106,6 +107,7 @@ class GeneralDatePicker(){
                 state = dateState,
                 showModeToggle = false,
                 modifier = Modifier
+                    .testTag("Date Picker")
             )
 
         }
