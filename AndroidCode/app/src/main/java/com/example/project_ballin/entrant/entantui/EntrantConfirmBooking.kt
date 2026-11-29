@@ -34,6 +34,7 @@ import com.example.project_ballin.lottery.LotteryList
 import com.example.project_ballin.reusableui.TopAppBar
 import java.text.DateFormat
 import java.util.Locale
+import java.util.TimeZone
 import kotlin.uuid.Uuid
 
 class EntrantConfirmBooking {
@@ -44,6 +45,7 @@ class EntrantConfirmBooking {
     // Retrieved 2026-11-21, License - CC BY-SA 3.0
     fun Long.toDateString(dateFormat: Int =  DateFormat.MEDIUM): String {
         val df = DateFormat.getDateInstance(dateFormat, Locale.getDefault())
+        df.timeZone = TimeZone.getTimeZone("UTC")
         return df.format(this)
     }
 
@@ -59,7 +61,15 @@ class EntrantConfirmBooking {
      * @param lottery the lottery associated with the site
      */
     @Composable
-    fun ConfirmBooking(navController: NavController, campsite: Campsite, entrant: Entrant, chosenDates: List<Long>, reservationList: ReservationList, lottery: Lottery) {
+    fun ConfirmBooking(
+        navController: NavController,
+        campsite: Campsite,
+        entrant: Entrant,
+        chosenDates: List<Long>,
+        reservationList: ReservationList,
+        lottery: Lottery,
+        onBooked: (lotteryID: String, entrantID: String) -> Unit
+    ) {
 
         var rulesChecked by remember { mutableStateOf(false) }
 
@@ -138,7 +148,7 @@ class EntrantConfirmBooking {
                                 .fillMaxWidth()
                         ){
                             Text(
-                                text = "Booking from: ${chosenDates[0].toDateString()} to: ${chosenDates[1].toDateString()}",
+                                text = "Booking from: ${chosenDates.first().toDateString()} to: ${chosenDates.last().toDateString()}",
                                 style = MaterialTheme.typography.bodyLarge
                             )
                         }
@@ -229,6 +239,9 @@ class EntrantConfirmBooking {
                                     )
 
                                     reservationList.addReservation(newRes)
+                                    onBooked(lottery.lotteryID, entrant.userID)
+
+
                                     navController.navigate("bookingConfirmationScreen/${newRes.resID}")
                                 },
                                 enabled = rulesChecked,

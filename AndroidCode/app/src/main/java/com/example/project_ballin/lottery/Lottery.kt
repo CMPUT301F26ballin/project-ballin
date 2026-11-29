@@ -46,7 +46,8 @@ data class Lottery(
     var additionalLotteryOwners: MutableList<String> = mutableListOf(),
     var winners: MutableList<String> = mutableListOf(),
     var losers: MutableList<String> = mutableListOf(),
-    var bWinnersDrawn: Boolean = false
+    var bWinnersDrawn: Boolean = false,
+    var bookedWinners: MutableList<String> = mutableListOf()
 ){
 
     /**

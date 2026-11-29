@@ -612,7 +612,11 @@ class BallinApp() {
                         entrant,
                         getCampsite = { campsiteList.getCampsite(it) },
                         getCurrentReservations = { reservationList.getCurrentReservationsForEntrant(entrant.userID) },
-                        getActiveLotteries = { lotteryList.getEntrantLotteries(entrant.userID) },
+                        getActiveLotteries = {
+                            lotteryList.getEntrantLotteries(entrant.userID).filter {
+                                entrant.userID !in it.winners && entrant.userID !in it.losers
+                            }
+                        },
                         onLeaveLottery = { lottery, entrant ->
                             lotteryList.leaveWaitingList(lottery.lotteryID, entrant.userID)
                         },
@@ -691,7 +695,8 @@ class BallinApp() {
                             entrant!!,
                             chosenDatesList,
                             reservationList,
-                            lottery!!
+                            lottery!!,
+                            onBooked = { lotteryID, entrantID -> lotteryList.markWinnerBooked(lotteryID, entrantID) }
                         )
                     }
                 }
@@ -733,7 +738,11 @@ class BallinApp() {
                 val entrant = currentEntrant
 
 
-                EntrantBookingConfirmation().BookingConfirmation(navController, reservation, campsite, entrant)
+                EntrantBookingConfirmation().BookingConfirmation(
+                    navController,
+                    reservation,
+                    campsite,
+                    entrant,)
             }
         }
     }
