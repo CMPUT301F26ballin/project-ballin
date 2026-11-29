@@ -280,10 +280,10 @@ class BallinApp() {
 
 
                 messagingScreen.MessagingScreen(navController, senderID!!, receiverID!!, recipientName,
-                    onAddMessage = {userID, ownerID, messageContent -> messageList.addMessage(
+                    onAddMessage = {senderID, receiverID, messageContent -> messageList.addMessage(
                         Message(
-                            senderID = ownerID,
-                            recipientID = userID,
+                            senderID = senderID,
+                            recipientID = receiverID,
                             content = messageContent,
                             dateSent = System.currentTimeMillis()
                         ))},
@@ -718,7 +718,22 @@ class BallinApp() {
                         campsiteID,
                         getReview = { reviewList.getCampsiteReviewFromEntrant( entrant.userID, campsiteID) },
                         getRating = { ratingList.getCampsiteRatingFromEntrant( entrant.userID, campsiteID) },
-                        onAddRating = { ratingList.addRating(it) },
+                        onAddRating = { ratingList.addRating(it)
+                            val ratings = ratingList.getRatingsFromCampsite(campsiteID)
+                            var updateRating = 0f
+                            var ratingCount = 0
+                            ratings.forEach { rating ->
+                                updateRating = updateRating + rating.ratingNumber
+                                ratingCount += 1
+                            }
+
+                            updateRating = updateRating / ratingCount.toFloat()
+                            val oldsite = campsiteList.getCampsite(campsiteID)
+                            val newsite = oldsite
+                            newsite!!.rating = updateRating
+                            campsiteList.updateCampsite(oldsite, newsite)
+
+                            },
                         onAddReview = { reviewList.addReview(it) }
                     )
                 }
