@@ -47,6 +47,7 @@ class ConversationListScreen {
                 horizontalArrangement = Arrangement.Center){
                 Text("Click on a conversation to continue")
             }
+            Spacer(modifier = Modifier.height(16.dp))
             LazyColumn(modifier = Modifier.padding(16.dp).fillMaxSize()) {
                 itemsIndexed(conversations){ index, message->
                     val otherUserID: String
