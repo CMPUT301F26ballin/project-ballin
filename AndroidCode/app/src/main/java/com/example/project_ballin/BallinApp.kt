@@ -575,9 +575,15 @@ class BallinApp() {
                 if (entrant != null) {
                     EntrantBrowseReservations().BrowseReservations(
                         navController,
-                        campsiteList,
+                        getCampsite = { campsiteList.getCampsite(it) },
                         entrant,
-                        lotteryList
+                        getLotteries = { lotteryList.getEntrantLotteries(entrant.userID) },
+                        onLeaveLottery = { lottery, entrant ->
+                            lotteryList.leaveWaitingList(lottery, entrant)
+                        },
+                        onDeclineWinning = { lottery, entrant ->
+                            lotteryList.remWinner(lottery, entrant)
+                        }
                     )
                 }
             }
