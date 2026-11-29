@@ -168,8 +168,11 @@ class BallinApp() {
                 campsiteDetailScreen.CampsiteDetailScreen(navController, campsite!!, userID!!, onGetBookedDates = {
                     val resList = reservationList.getReservationsAfter(siteIDString, System.currentTimeMillis())
                     val returnList = mutableListOf<Long>()
-                    resList.forEach { res-> res.dates!!.forEach { date-> returnList.add(date) } }
-                    returnList
+                    resList.forEach { res->
+                        res.dates!!.forEach { date-> returnList.add(date) }
+
+                    }
+                        returnList
 
                 })
             }

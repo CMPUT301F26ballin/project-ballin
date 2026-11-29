@@ -68,8 +68,8 @@ class ReservationDetailScreen {
             navController = navController,
             screenTitle = "Reservation Details"){
             Column(modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)) {
+                .fillMaxSize()
+                .padding(16.dp)) {
 
                 if(confirming){
                     confirmDeleteDialog.ConfirmDeleteDialog("${entrant!!.firstName}'s Reservation",
@@ -102,10 +102,14 @@ class ReservationDetailScreen {
                         Text("Message User")
                     }
                 }
-                Row(modifier = Modifier.padding(16.dp),
-                    horizontalArrangement = Arrangement.Center){
-                    Button(onClick = {confirming = true}){
-                        Text("Cancel Reservation")
+                if(res.dates!!.last() >= System.currentTimeMillis()){
+                    Row(
+                        modifier = Modifier.padding(16.dp),
+                        horizontalArrangement = Arrangement.Center
+                    ) {
+                        Button(onClick = { confirming = true }) {
+                            Text("Cancel Reservation")
+                        }
                     }
                 }
                 // Lets the owner report the entrant who made this reservation
