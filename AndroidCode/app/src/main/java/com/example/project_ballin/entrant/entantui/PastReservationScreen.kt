@@ -136,8 +136,8 @@ class PastReservationScreen {
     @Composable
     fun PastReservationCard(entrant: Entrant, reservation: Reservation, getCampsite: (String) -> Campsite?, navController: NavController) {
         val campsite = getCampsite(reservation.campsiteID!!)
-        val startDate = reservation.dates?.get(0)?.toDateString()
-        val endDate = reservation.dates?.get(1)?.toDateString()
+        val startDate = reservation.dates?.firstOrNull()?.toDateString()
+        val endDate = reservation.dates?.lastOrNull()?.toDateString()
 
 
         Card(
