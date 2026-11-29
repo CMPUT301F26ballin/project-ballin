@@ -588,9 +588,9 @@ class BallinApp() {
                     ActiveReservationScreen().ActiveReservations(
                         navController,
                         entrant,
-                        campsiteList,
-                        reservationList,
-                        lotteryList,
+                        getCampsite = { campsiteList.getCampsite(it) },
+                        getCurrentReservations = { reservationList.getCurrentReservationsForEntrant(entrant.userID) },
+                        getActiveLotteries = { lotteryList.getEntrantLotteries(entrant.userID) },
                         onLeaveLottery = { lottery, entrant ->
                             lotteryList.leaveWaitingList(lottery.lotteryID, entrant.userID)
                         },
@@ -607,8 +607,9 @@ class BallinApp() {
                     PastReservationScreen().PastReservations(
                         navController,
                         entrant,
-                        campsiteList,
-                        reservationList
+                        getCampsite = { campsiteList.getCampsite(it) },
+                        getPastReservations = { reservationList.getPastReservationsForEntrant(entrant.userID) },
+                        getCancelledReservations = { reservationList.getCancelledReservationsForEntrant(entrant.userID) }
                     )
                 }
             }
