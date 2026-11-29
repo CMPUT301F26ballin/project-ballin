@@ -16,10 +16,10 @@ import com.google.mlkit.vision.common.InputImage
  * when a qr code is seen
  *
  * Sources:
- *      * Title: Android QR Code Generator and Scanner with Kotlin and Jetpack Compose — Step-by-Step Guide
- *      * Date: 18/08/2026
- *      * Author: Andres Cruz
- *      * https://www.desarrollolibre.net/blog/android/how-to-create-a-qr-code-reader-on-android-with-android-studio
+ * Title: Android QR Code Generator and Scanner with Kotlin and Jetpack Compose — Step-by-Step Guide
+ * Date: 18/08/2026
+ * Author: Andres Cruz
+ * https://www.desarrollolibre.net/blog/android/how-to-create-a-qr-code-reader-on-android-with-android-studio
  * */
 
 class QRAnalyzer(private val onQRDetected: (String) -> Unit): ImageAnalysis.Analyzer {
