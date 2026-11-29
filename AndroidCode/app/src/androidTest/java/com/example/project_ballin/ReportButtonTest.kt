@@ -1,5 +1,6 @@
 package com.example.project_ballin
 
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -36,9 +37,9 @@ class ReportButtonTest {
             CampsiteDetailScreen().CampsiteDetailScreen(rememberNavController(), site, userID = "entrant1")
         }
         composeRule.onNodeWithTag("reportCampsiteButton").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Report Campsite").assertIsDisplayed()
+        composeRule.onNodeWithText("Report campsite").assertIsDisplayed()
         composeRule.onNodeWithTag("reportOwnerButton").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Report Owner").assertIsDisplayed()
+        composeRule.onNodeWithText("Report owner").assertIsDisplayed()
     }
 
     @Test
@@ -56,7 +57,8 @@ class ReportButtonTest {
             GeneralReportButton().ReportButton(
                 subjectReport = "Owner",
                 clickedID = "owner1",
-                navController = rememberNavController()
+                navController = rememberNavController(),
+                modifier = Modifier // the report button needs a modifier
             )
         }
         composeRule.onNodeWithTag("reportButton").assertIsDisplayed()
