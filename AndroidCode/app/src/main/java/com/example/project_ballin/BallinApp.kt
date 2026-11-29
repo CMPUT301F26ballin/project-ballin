@@ -366,7 +366,13 @@ class BallinApp() {
                     ownerSites = campsiteList.getOwnerSites(ownerID),
                     getCampsite = { campsiteList.getCampsite(it) },
                     addLottery = { lotteryList.addLottery(it) },
-                    updateLottery = { old, new -> lotteryList.updateLottery(old, new) })
+                    updateLottery = { old, new -> lotteryList.updateLottery(old, new) },
+                    drawLottery = { lotto ->
+                        LotteryDrawer().draw(lotto) { msg, id, ids ->
+                            notificationList.sendToEntrants(msg, id, ids)
+                        }
+                        lotteryList.updateLottery(lotto, lotto)
+                    })
             }
 
             composable("NotificationSendScreen/{OwnerID}/{LotteryID}") {
