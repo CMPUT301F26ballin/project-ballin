@@ -156,7 +156,7 @@ class BallinApp() {
                         val drawn = LotteryDrawer().checkOverdueLotteries(
                             lotteryList.getAllLotteries()
                         ) { msg, lotteryID, ids ->
-                            notificationList.sendToEntrants(msg, lotteryID, ids
+                            notificationList.sendToEntrants(msg, "", ids
                             ) }
                         drawn.forEach { lotteryList.updateLottery(it, it)}
                     }
@@ -258,7 +258,15 @@ class BallinApp() {
                     navController,
                     res!!,
                     ownerID!!,
-                    onCancel = { reservationList.cancelReservation(res) },
+                    onCancel = {
+                        reservationList.cancelReservation(res)
+                        val siteName = campsiteList.getCampsite(res.campsiteID ?: "")?.name ?: "your campsite"
+                        notificationList.sendToEntrants(
+                            "Your reservation at ${siteName} has been cancelled",
+                            "",
+                            listOfNotNull(res.userID)
+                        )
+                    },
                     onGetEntrant = {entrantList.getEntrant(it)},
                     onGetCampsite = {campsiteList.getCampsite(it)})
             }
@@ -395,7 +403,7 @@ class BallinApp() {
                     updateLottery = { old, new -> lotteryList.updateLottery(old, new) },
                     drawLottery = { lotto ->
                         LotteryDrawer().draw(lotto) { msg, id, ids ->
-                            notificationList.sendToEntrants(msg, id, ids)
+                            notificationList.sendToEntrants(msg, "", ids)
                         }
                         lotteryList.updateLottery(lotto, lotto)
                     })
@@ -732,7 +740,14 @@ class BallinApp() {
                             chosenDatesList,
                             reservationList,
                             lottery!!,
-                            onBooked = { lotteryID, entrantID -> lotteryList.markWinnerBooked(lotteryID, entrantID) }
+                            onBooked = { lotteryID, entrantID ->
+                                lotteryList.markWinnerBooked(lotteryID, entrantID)
+                                notificationList.sendToEntrants(
+                                    "Your booking at ${campsite!!.name} is confirmed",
+                                    lotteryID,
+                                    listOf(entrantID)
+                                )
+                            }
                         )
                     }
                 }
