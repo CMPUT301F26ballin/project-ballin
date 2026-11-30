@@ -15,7 +15,7 @@ data class Owner(
     override val deviceId: String = "",
     override var profilePic: String = "",
     override val userID: String = Uuid.random().toString(),
-    override var enableNotifications: Boolean = true,
+    override var enableNotifications: Boolean = false,
     val campsitesOwned: MutableList<String> = mutableListOf(),
 ) : User{
     override fun updateDetails(

@@ -28,7 +28,7 @@ data class Admin(
     override val deviceId: String = "",
     override var profilePic: String = "",
     override val userID: String = Uuid.random().toString(),
-    override var enableNotifications: Boolean = true,
+    override var enableNotifications: Boolean = false,
     ): User{
     override fun updateDetails(
         firstName: String,

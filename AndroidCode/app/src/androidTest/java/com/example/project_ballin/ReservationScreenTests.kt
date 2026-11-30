@@ -11,6 +11,7 @@ import com.example.project_ballin.owner.ownerUI.OwnerReservationScreen
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import java.lang.Thread.sleep
 
 class ReservationScreenTests {
 
@@ -51,11 +52,12 @@ class ReservationScreenTests {
 
     @Test
     fun testActiveReservations(){
+        var reservation = reservationTest1
         composeTestRule.setContent { reservationScreen.ReservationDetailScreen(
             navController = rememberNavController(),
-            res = reservationTest1,
+            res = reservation,
             ownerID = "1",
-            onCancel = {reservationTest1.cancelled = true},
+            onCancel = {reservation.cancelled = true},
             onGetEntrant = { Entrant("John", "Ballin", userID = it)},
             onGetCampsite = { Campsite ("Test1", ID = it!!)}
         ) }
@@ -82,7 +84,9 @@ class ReservationScreenTests {
             .assertExists()
             .performClick()
 
-        assert(reservationTest1.cancelled == true)
+        sleep(5000)
+
+        assert(reservation.cancelled == true)
     }
 
     @Test
