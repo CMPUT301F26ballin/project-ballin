@@ -3,6 +3,7 @@ package com.example.project_ballin
 import android.annotation.SuppressLint
 import android.util.Log
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -100,6 +101,10 @@ class BallinApp() {
             }
         }
 
+        val notifBell = { id: String ->
+            notificationList.hasUnseenNotifs(id, entrantList.getEntrant(id)?.lastNotifsSeen ?: 0L)
+        }
+
 
         var currentEntrant by remember {
             mutableStateOf<Entrant?>(null)
@@ -138,6 +143,7 @@ class BallinApp() {
         val adminViolationChoiceScreen = AdminViolationChoiceScreen()
         val adminViolationListScreen = AdminViolationListScreen()
         val adminViolationDetailScreen = AdminViolationDetailScreen()
+
 
 
         NavHost(navController = navController, startDestination = "signup") {
@@ -242,6 +248,12 @@ class BallinApp() {
                 val entrantID = it.arguments!!.getString("entrantID")
                 val entrantNotifs = notificationList.getAllNotifications()
                     .filter { it.recipientID == entrantID }
+
+                val newest = entrantNotifs.maxOfOrNull { n -> n.dateSent }
+                LaunchedEffect(newest) {
+                    if (newest != null) entrantList.markNotifsSeen(entrantID!!, newest)
+                }
+
                 entrantNotificationListScreen.EntrantNotificationListScreen(
                     navController = navController,
                     entrantNotifs
@@ -604,13 +616,17 @@ class BallinApp() {
                 mainEntrantMenu.EntrantMenuScreen(
                     navController,
                     entrantIDString,
-                    needsNotif = notif(entrantIDString))
+                    needsNotif = notif(entrantIDString),
+                    hasUnseenNotifs = notifBell(entrantIDString)
+                )
                 val hasAdminPrivileges = (adminList.getAdmin(entrantIDString) != null)
                 mainEntrantMenu.EntrantMenuScreen(
                     navController,
                     entrantIDString,
                     hasAdminPrivileges,
-                    needsNotif = notif(entrantIDString))
+                    needsNotif = notif(entrantIDString),
+                    hasUnseenNotifs = notifBell(entrantIDString)
+                )
             }
 
             composable("AdminSwitchModes/{AdminID}") {
@@ -642,8 +658,7 @@ class BallinApp() {
                         },
                         onDeclineWinning = { lottery, entrant ->
                             lotteryList.remWinner(lottery, entrant)
-                        },
-                        needsNotifIcon = { needsNotif -> notif }
+                        }
                     )
                 }
             }

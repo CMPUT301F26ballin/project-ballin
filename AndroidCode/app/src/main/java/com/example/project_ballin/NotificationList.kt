@@ -127,4 +127,7 @@ class NotificationList (
     fun getNotificationsByLottery(lotteryID: String) : List<Notification> {
         return _notifications.filter { it.lotteryID == lotteryID }
     }
+
+    fun hasUnseenNotifs(entrantID: String, lastSeen: Long): Boolean =
+        _notifications.any { it.recipientID == entrantID && it.dateSent > lastSeen }
 }
