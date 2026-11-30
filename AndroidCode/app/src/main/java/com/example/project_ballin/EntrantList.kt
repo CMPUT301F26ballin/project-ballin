@@ -84,6 +84,11 @@ class EntrantList{
     fun getEntrant(id: String): Entrant? = _entrants.find {
         it.userID == id
     }
+
+    fun getNotificationPermissions(id: String): Boolean {
+        val entrant = getEntrant(id)
+        return entrant?.notificationPermission ?: false
+    }
 }
 
 
