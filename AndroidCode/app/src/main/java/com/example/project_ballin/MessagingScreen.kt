@@ -59,11 +59,25 @@ class MessagingScreen {
     @Composable
     fun MessagingScreen(navController: NavController, senderID: String, receiverID: String, receiverName: String,
                         onAddMessage:(senderID: String, receiverID: String, messageContent: String) -> Unit,
-                        onGetMessages:(senderID: String, receiverID: String) -> List<Message>){
+                        onGetMessages:(senderID: String, receiverID: String) -> List<Message>,
+                        receiverRole: String = "Entrant"){
         var messageContent by remember { mutableStateOf("") }
         var messages = onGetMessages(senderID, receiverID)
 
-        TopAppBar(navController, "Messaging ${receiverName}"){
+        TopAppBar(
+            navController,
+            "Messaging ${receiverName}",
+            // Lets the owner report the entrant they are messaging
+            // (a flag next to Profile; reports receiverID, the other person in the chat)
+            extraActions = {
+                GeneralReportButton().ReportIconButton(
+                    subjectReport = receiverRole,
+                    clickedID = receiverID,
+                    navController = navController,
+                    testTag = "reportUserButton"
+                )
+            }
+        ){
             Column(modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp)
@@ -71,19 +85,6 @@ class MessagingScreen {
                     rememberScrollState(),
                 ),
             ) {
-                // Lets the owner report the entrant they are messaging
-                Row(modifier = Modifier.padding(8.dp),
-                    horizontalArrangement = Arrangement.Center){
-                    GeneralReportButton().ReportButton(
-                        subjectReport = "Entrant",
-                        clickedID = senderID,
-                        navController = navController,
-                        label = "Report Entrant",
-                        testTag = "reportEntrantButton",
-                        modifier = Modifier
-                    )
-                }
-
                 Row(modifier = Modifier.padding(8.dp)){
                     LazyColumn(modifier = Modifier
                         .fillMaxWidth()

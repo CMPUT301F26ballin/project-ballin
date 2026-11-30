@@ -168,8 +168,11 @@ class BallinApp() {
                 campsiteDetailScreen.CampsiteDetailScreen(navController, campsite!!, userID!!, onGetBookedDates = {
                     val resList = reservationList.getReservationsAfter(siteIDString, System.currentTimeMillis())
                     val returnList = mutableListOf<Long>()
-                    resList.forEach { res-> res.dates!!.forEach { date-> returnList.add(date) } }
-                    returnList
+                    resList.forEach { res->
+                        res.dates!!.forEach { date-> returnList.add(date) }
+
+                    }
+                        returnList
 
                 })
             }
@@ -280,14 +283,16 @@ class BallinApp() {
 
 
                 messagingScreen.MessagingScreen(navController, senderID!!, receiverID!!, recipientName,
-                    onAddMessage = {userID, ownerID, messageContent -> messageList.addMessage(
+                    onAddMessage = {senderID, receiverID, messageContent -> messageList.addMessage(
                         Message(
-                            senderID = ownerID,
-                            recipientID = userID,
+                            senderID = senderID,
+                            recipientID = receiverID,
                             content = messageContent,
                             dateSent = System.currentTimeMillis()
                         ))},
-                    onGetMessages = {senderID, receiverID -> messageList.getMessagesBetween(senderID, receiverID)}
+                    onGetMessages = {senderID, receiverID -> messageList.getMessagesBetween(senderID, receiverID)},
+                    // For the report button: the person being messaged is an entrant unless they're only in the owner list
+                    receiverRole = if (user != null) "Entrant" else "Owner"
                     )
 
 
