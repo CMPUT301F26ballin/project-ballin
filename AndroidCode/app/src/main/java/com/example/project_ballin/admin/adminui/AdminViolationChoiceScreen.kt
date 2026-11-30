@@ -73,7 +73,7 @@ class AdminViolationChoiceScreen {
 
                 ViolationTopicButton(
                     navController,
-                    "Reviews",
+                    "REVIEWS",
                     "AdminViolationList/Review", // So then the screen knows to use the reports related to reviews
                     "reviewViolationsButton"
                 )
@@ -81,7 +81,7 @@ class AdminViolationChoiceScreen {
 
                 ViolationTopicButton(
                     navController,
-                    "Ratings",
+                    "RATINGS",
                     "AdminViolationList/Rating",  // So then the screen knows to use the reports related to ratings
                     "ratingViolationsButton"
                 )
@@ -89,7 +89,7 @@ class AdminViolationChoiceScreen {
 
                 ViolationTopicButton(
                     navController,
-                    "Campsite Owners",
+                    "CAMPSITE OWNERS",
                     "AdminViolationList/Campsite Owner",  // So then the screen knows to use the reports related to owners
                     "campsiteOwnerViolationsButton"
                 )

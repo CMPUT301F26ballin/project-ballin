@@ -79,28 +79,28 @@ class MainOwnerMenu(){
                 Spacer(modifier = Modifier.height(128.dp))
 
                 OwnerOptionsButton(
-                    "My Campsites",
+                    "MY CAMPSITES",
                     "CampsiteListScreen/$ownerID",
                     "toCampsiteList",
                     navController
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 OwnerOptionsButton(
-                    "My Lotteries",
+                    "MY LOTTERIES",
                     "LotteryListScreen/$ownerID",
                     "toOwnerLotteries",
                     navController
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 OwnerOptionsButton(
-                    "My Conversations",
+                    "MY CONVERSATIONS",
                     "messageListScreen/$ownerID",
                     "toOwnerConversations",
                     navController
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 OwnerOptionsButton(
-                    "Past Notifications",
+                    "PAST NOTIFICATIONS",
                     "OwnerNotificationListScreen/$ownerID",
                     "toOwnerPastNotifications",
                     navController

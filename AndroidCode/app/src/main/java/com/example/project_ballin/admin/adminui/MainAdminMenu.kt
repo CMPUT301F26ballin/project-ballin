@@ -73,63 +73,63 @@ class MainAdminMenu(){
                 Spacer(modifier = Modifier.height(128.dp))
 
                 AdminOptionButton(
-                    "All Campsites",
+                    "ALL CAMPSITES",
                     "AdminCampsites",
                     "adminCampsitesButton",
                     navController
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 AdminOptionButton(
-                    "All Profiles",
+                    "ALL PROFILES",
                     "AdminProfiles",
                     "adminProfilesButton",
                     navController
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 AdminOptionButton(
-                    "All Notifications",
+                    "ALL NOTIFICATIONS",
                     "AdminNotifications",
                     "adminNotificationsButton",
                     navController
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 AdminOptionButton(
-                    "All Messages",
+                    "ALL MESSAGES",
                     "AdminMessages",
                     "adminMessagesButton",
                     navController
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 AdminOptionButton(
-                    "All Images",
+                    "ALL IMAGES",
                     "AdminImages",
                     "adminImagesButton",
                     navController
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 AdminOptionButton(
-                    "QR Codes",
+                    "QR CODES",
                     "AdminQRCodes",
                     "adminQRCodesButton",
                     navController
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 AdminOptionButton(
-                    "Reports and Violations",
+                    "REPORTS AND VIOLATIONS",
                     "AdminViolationChoice",
                     "violationsAndReportsButton",
                     navController
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 AdminOptionButton(
-                    "Switch Modes",
+                    "SWITCH MODES",
                     "AdminSwitchModes/$adminID",
                     "switchModesButton",
                     navController
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 AdminOptionButton(
-                    "Policies and Guidelines",
+                    "POLICY AND GUIDELINES",
                     "PoliciesAndGuidelines",
                     "policyGuidelinesButton",
                     navController
