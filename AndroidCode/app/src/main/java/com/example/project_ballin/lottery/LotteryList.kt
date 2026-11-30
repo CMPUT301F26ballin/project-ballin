@@ -89,9 +89,11 @@ class LotteryList {
     fun getAllGroupLotteries(ownerID: String): List<Lottery> =
         _lotteries.filter { it.multipleOwnerLottery && ownerID != it.lotteryOwnerID  && ownerID !in it.additionalLotteryOwners}
 
+    // get all lotteries an entrant is in
     fun getEntrantLotteries(entrantID: String): List<Lottery> =
         _lotteries.filter { entrantID in it.waitList }
 
+    // leave a lottery waiting list for an entrant
     fun leaveWaitingList(lotteryID: String, entrantID: String){
         val lottery = getLottery(lotteryID)
         val newLottery = getLottery(lotteryID)
@@ -99,6 +101,7 @@ class LotteryList {
         updateLottery(lottery!!, newLottery)
     }
 
+    // update a lottery to remove a selected winner
     fun remWinner(lotteryID: String, entrantID: String){
         val lottery = getLottery(lotteryID)
         val newLottery = getLottery(lotteryID)
@@ -106,6 +109,7 @@ class LotteryList {
         updateLottery(lottery!!, newLottery)
     }
 
+    // update a lottery to remove a lottery loser
     fun remLoser(lotteryID: String, entrantID: String){
         val lottery = getLottery(lotteryID)
         val newLottery = getLottery(lotteryID)
@@ -113,6 +117,7 @@ class LotteryList {
         updateLottery(lottery!!, newLottery)
     }
 
+    // mark that a lottery has a booked winner
     fun markWinnerBooked(lotteryID: String, entrantID: String) {
         val lottery = getLottery(lotteryID)
         val newlottery = getLottery(lotteryID)
