@@ -102,7 +102,7 @@ class BallinApp() {
         }
 
         val notifBell = { id: String ->
-            notificationList.hasUnseenNotifs(id, entrantList.getEntrant(id)?.lastNotifsSeen ?: 0L)
+            notificationList.hasUnseenNotifs(id, entrantList.getEntrant(id)?.lastNotifsSeen ?: 0L) && entrantList.getNotificationPermissions(id)
         }
 
 
