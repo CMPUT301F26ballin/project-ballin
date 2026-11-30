@@ -84,7 +84,7 @@ class AdminSwitchModesScreen {
                 SwitchModeButton(
                     "AdminMenu/${adminID}",
                     "adminModeButton",
-                    "Admin Mode",
+                    "ADMIN MODE",
                     navController,
                     onRoleChange = {
                         userDetailModel.onRoleChangeToAdmin(admin!!, adminID, adminList)
@@ -94,7 +94,7 @@ class AdminSwitchModesScreen {
                 SwitchModeButton(
                     "EntrantMenu/${adminID}",
                     "entrantModeButton",
-                    "Entrant Mode",
+                    "ENTRANT MODE",
                     navController,
                     onRoleChange = {
                         userDetailModel.onRoleChangeToEntrant(admin!!, adminID, entrantList)
@@ -106,7 +106,7 @@ class AdminSwitchModesScreen {
                 SwitchModeButton(
                     "OwnerMenu/${adminID}",
                     "ownerModeButton",
-                    "Owner Mode",
+                    "OWNER MODE",
                     navController,
                     onRoleChange = {
                         userDetailModel.onRoleChangeToOwner(admin!!, adminID, ownerList)
