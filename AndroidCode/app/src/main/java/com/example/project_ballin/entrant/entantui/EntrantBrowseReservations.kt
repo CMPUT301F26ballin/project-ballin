@@ -47,6 +47,7 @@ class EntrantBrowseReservations{
         getLotteries: () -> List<Lottery>,
         onLeaveLottery: (String, String) -> Unit,
         onDeclineWinning: (String, String) -> Unit,
+        needsNotifIcon: (Boolean) -> Unit
     ) {
 
         var lotteryToLeave by remember { mutableStateOf<Lottery?>(null) }
@@ -75,6 +76,8 @@ class EntrantBrowseReservations{
                                     entrant.userID in it.losers
                         }
                     }
+
+                    needsNotifIcon(lotteriesToShow.isNotEmpty())
 
                     LazyColumn{
                         items(lotteriesToShow, key = { it.lotteryID }) { lottery ->
