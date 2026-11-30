@@ -1,5 +1,6 @@
 package com.example.project_ballin
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DateRangePicker
 import androidx.compose.material3.DateRangePickerState
@@ -90,14 +91,16 @@ class GeneralDatePicker(){
                         onSelect(dateList)
                         onDismiss()
                     }
-                }
+                },
+                    modifier = Modifier.testTag("confirmDatePick")
                 ) {
                     Text("Confirm")
                 }
 
             },
             dismissButton = {
-                TextButton(onClick = { onDismiss() }) {
+                TextButton(onClick = { onDismiss() },
+                    modifier = Modifier.testTag("cancelDatePick")) {
                     Text("Cancel")
                 }
             }

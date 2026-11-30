@@ -187,6 +187,7 @@ class CampsiteInputScreen(){
             var addDate by remember { mutableStateOf(true) }
 
             var mapMoving by remember { mutableStateOf(false) }
+            var locationInput by remember { mutableStateOf(false) }
 
             val datePicker = GeneralDatePicker()
             val map = GoogleMapScreen()
@@ -250,6 +251,7 @@ class CampsiteInputScreen(){
 
             //the old campsite (if we are updating) null if this is a new site.
             if (oldSite != null && copied == 0) {
+                locationInput = true
                 Log.d("campsite", "There is an old site")
                 campName = oldSite.name
                 campPrice = oldSite.price.toString()
@@ -450,6 +452,7 @@ class CampsiteInputScreen(){
                         campNumLocation, true,
                         onNewLocation = {
                             campNumLocation = it
+                            locationInput = true
                         },
                         onMoving = {mapMoving = it}
                     )
@@ -517,7 +520,7 @@ class CampsiteInputScreen(){
                                     campOccupancy.isNotBlank() &&
                                     campPrice.isNotBlank() &&
                                     campRules.isNotBlank() &&
-                                    campNumLocation != LatLng(0.0, 0.0)
+                                    locationInput
 
                                 ) {
                                     //must assert numbers in price and occupancy
@@ -560,7 +563,7 @@ class CampsiteInputScreen(){
                                     campOccupancy.isNotBlank() &&
                                     campPrice.isNotBlank() &&
                                     campRules.isNotBlank() &&
-                                    campNumLocation != LatLng(0.0, 0.0)
+                                    locationInput
                                 ) {
                                     updateSite(
                                         oldSite, Campsite(

@@ -96,7 +96,7 @@ class MessagingScreen {
                                     horizontalArrangement = Arrangement.End){
                                     Card(colors = CardColors(
                                         containerColor = Color.Green,
-                                        contentColor = Color.White,
+                                        contentColor = Color.Black,
                                         disabledContainerColor = Color.Black,
                                         disabledContentColor = Color.Black
                                     )){

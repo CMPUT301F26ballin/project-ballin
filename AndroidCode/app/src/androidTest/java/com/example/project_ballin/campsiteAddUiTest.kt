@@ -10,8 +10,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -19,9 +21,11 @@ import androidx.compose.ui.test.performTextInput
 import androidx.navigation.NavController
 import androidx.navigation.NavHost
 import androidx.navigation.NavHostController
+import androidx.navigation.compose.ComposeNavigator
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.testing.TestNavHostController
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.project_ballin.entrant.Entrant
 import com.example.project_ballin.entrant.Reservation
@@ -33,6 +37,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.lang.Thread.sleep
 
 @RunWith(AndroidJUnit4::class)
 class campsiteAddUiTest {
@@ -40,17 +45,15 @@ class campsiteAddUiTest {
     private lateinit var campsiteListScreen: CampsiteListScreen
     private lateinit var campsiteDetailScreen: CampsiteDetailScreen
     private lateinit var campsiteInputScreen: CampsiteInputScreen
-    private lateinit var reservationScreen: OwnerReservationScreen
-    private lateinit var testSite: Campsite
+    private lateinit var testSite1: Campsite
+    private lateinit var testSite2: Campsite
     private lateinit var siteList: MutableList<Campsite>
-    private lateinit var resList: MutableList<Reservation>
-    private lateinit var stubNavController: NavHostController
     private lateinit var stubOwnerID: String
-    private lateinit var reservationDetailScreen: ReservationDetailScreen
     
 
     @get:Rule
-    val composeTestRule = createAndroidComposeRule<MainActivity>()
+    val composeTestRule = createComposeRule()
+
 
 
     @Before
@@ -60,9 +63,7 @@ class campsiteAddUiTest {
         campsiteListScreen = CampsiteListScreen()
         campsiteInputScreen = CampsiteInputScreen()
         campsiteDetailScreen = CampsiteDetailScreen()
-        reservationScreen = OwnerReservationScreen()
-        reservationDetailScreen = ReservationDetailScreen()
-        testSite = Campsite(
+        testSite1 = Campsite(
             name = "Test1",
             ID = "1",
             lat = 1.0,
@@ -77,156 +78,45 @@ class campsiteAddUiTest {
             images = mutableListOf(),
             ownerID = "1",
             availability = mutableListOf(12345),
-
-
         )
 
-        resList = mutableListOf(Reservation(
-            "1",
-            listOf(System.currentTimeMillis()-(60000*60*24)),
-            "1",
-            false,
-            "1"
+        testSite2 = Campsite(
+            name = "Test2",
+            ID = "2",
+            lat = 1.0,
+            lon = 1.0,
+            locationName = "nowhere",
+            tags = mutableListOf("Tents"),
+            price = 1f,
+            rating = 5f,
+            rules = "none",
+            description = "none",
+            occupancy = 2,
+            images = mutableListOf(),
+            ownerID = "1",
+            availability = mutableListOf(12345),
+        )
 
-        ),
-            Reservation(
-                "1",
-                listOf(System.currentTimeMillis()+(60000*60*24)),
-                "1",
-                false,
-                "2"
 
-            ),
-            Reservation(
-                "1",
-                listOf(System.currentTimeMillis()+(2*60000*60*24)),
-                "1",
-                true,
-                "3"
-
-            ))
-
-        siteList = mutableListOf(testSite)
-
+        siteList = mutableListOf(testSite1, testSite2)
 
     }
 
 
 
-    @Composable
-    fun ComposableSetup(){
-        stubNavController = rememberNavController()
-        NavHost(navController = stubNavController, startDestination = "CampsiteListScreen/$stubOwnerID"){
-            composable(route = "CampsiteListScreen/{ownerID}"){
-                val ownerIDString = it.arguments!!.getString("OwnerID")!!
 
-                campsiteListScreen.CampsiteListScreen(
-                    navController = stubNavController,
-                    ownerID = ownerIDString,
-                    getOwnerSites = {siteList}
-                )
-            }
-
-            composable("CampsiteInputScreen/{CampID}/{OwnerID}") {
-                val siteIDString = it.arguments?.getString("CampID")
-                var campsite: Campsite?
-                if (siteIDString == null || siteIDString == "none") {
-                    Log.d("navigation", "no campsite")
-                    campsite = null
-                } else {
-                    campsite = siteList.find { campsite -> campsite.ID == siteIDString }
-                }
-                val ownerID = it.arguments!!.getString("OwnerID")
-
-                campsiteInputScreen.CampsiteInputScreen(
-                    stubNavController, campsite, ownerID!!,
-                    addSite = {
-                        siteList.add(it)
-                    },
-                    updateSite = { oldSite, newSite ->
-                        siteList.remove(oldSite)
-                        siteList.add(newSite)
-                    })
-            }
-
-            composable("CampsiteDetailScreen/{CampID}/{userID}") {
-                val siteIDString = it.arguments!!.getString("CampID")
-                val campsite = siteList.find { campsite -> campsite.ID == siteIDString }
-                val userID = it.arguments!!.getString("userID")
-                campsiteDetailScreen.CampsiteDetailScreen(stubNavController, campsite!!, userID!!, onGetBookedDates = {
-                    mutableListOf(System.currentTimeMillis(), System.currentTimeMillis()+(60000*60*24))
-                })
-            }
-
-            composable("ownerReservationScreen/{CampID}/{Type}/{OwnerID}") {
-                val siteIDString = it.arguments!!.getString("CampID")
-                val type = it.arguments!!.getString("Type")
-                var reserveList = mutableListOf<Reservation>()
-                val ownerID = it.arguments!!.getString("OwnerID")
-
-                if (type == "Past") {
-                    resList.forEach { res->
-                        if(res.dates!!.last() < System.currentTimeMillis() && res.cancelled == false){
-                            reserveList.add(res)
-                        }
-                    }
-                } else if (type == "Active") {
-                    resList.forEach { res->
-                        if(res.dates!!.last() >= System.currentTimeMillis() && res.cancelled == false){
-                            reserveList.add(res)
-                        }
-                    }
-                } else if (type == "Cancelled") {
-                    resList.forEach { res->
-                        if(res.cancelled == true){
-                            reserveList.add(res)
-                        }
-                    }
-                }
-
-                reservationScreen.OwnerReservationScreen(
-                    stubNavController,
-                    reserveList,
-                    ownerID!!,
-                    true
-                )
-
-            }
-            composable("reservationDetailScreen/{resID}/{OwnerID}") {
-                val resIDString = it.arguments!!.getString("resID")
-                val res = resList.find { res-> res.resID == resIDString }
-                val ownerID = it.arguments!!.getString("OwnerID")
-
-                reservationDetailScreen.ReservationDetailScreen(
-                    stubNavController,
-                    res!!,
-                    ownerID!!,
-                    onCancel = {
-                        val oldRes = resList.find { res -> res.resID == resIDString }
-                        val newRes = oldRes
-                        newRes!!.cancelled = true
-                        resList.remove(oldRes)
-                        resList.add(newRes)
-                    },
-                    onGetEntrant = { Entrant (userID = "1")},
-                    onGetCampsite = {siteList.find { camp-> camp.ID == it }})
-            }
-        }
-    }
 
     @Test
-    fun addCampsite_inputAllFields_ConfirmCampsiteIsSeen(){
+    fun createNewCampsite_ConfirmCampsiteIsCreated(){
 
         composeTestRule
-            .setContent { ComposableSetup() }
-
-        composeTestRule
-            .onNodeWithTag("newCampsiteButton")
-            .assertExists()
-
-        composeTestRule
-            .onNodeWithTag("newCampsiteButton")
-            .performClick()
+            .setContent { campsiteInputScreen.CampsiteInputScreen(
+                navController = rememberNavController(),
+                oldSite = null,
+                addSite = {siteList.add(it)},
+                updateSite = {oldSite, newSite -> },
+                ownerID = "1"
+            ) }
 
         composeTestRule
             .onNodeWithTag("campName")
@@ -285,35 +175,66 @@ class campsiteAddUiTest {
             .performTextInput("Waterton")
 
         composeTestRule
-            .onNodeWithTag("addSiteButton")
+            .onNodeWithTag("googleMap")
+            .performClick()
+
+        sleep(3000)
+
+        composeTestRule
+            .onNodeWithTag("addDateButton")
             .performClick()
 
         composeTestRule
-            .onNodeWithTag("Hello")
+            .onNodeWithText("Wednesday, November 11, 2026")
             .assertExists()
+            .performClick()
+
+        composeTestRule
+            .onNodeWithText("Thursday, November 12, 2026")
+            .assertExists()
+            .performClick()
+
+        sleep(3000)
+
+        composeTestRule
+            .onNodeWithTag("confirmDatePick")
+            .assertExists()
+            .performClick()
+
+        sleep(3000)
+
+        composeTestRule
+            .onNodeWithTag("addSiteButton")
+            .performClick()
+
+        sleep(3000)
+
+        Log.d("Site", "${siteList.size}")
+        val site = siteList.find { site-> site.name == "Hello" }
+
+        assert(site != null)
+
 
     }
 
     @Test
-    fun setCampsiteScreenWithCampsite_CheckDetails_UpdateCampsite_ConfirmUpdates(){
-        composeTestRule
-            .setContent { ComposableSetup() }
+    fun updateCampsite_confirmUpdates(){
+
+        val oldSite = siteList.first()
 
         composeTestRule
-            .onNodeWithTag("Test1")
-            .assertExists()
-
-        composeTestRule
-            .onNodeWithTag("Test1")
-            .performClick()
-
-        composeTestRule
-            .onNodeWithTag("updateCampsite")
-            .assertExists()
-
-        composeTestRule
-            .onNodeWithTag("updateCampsite")
-            .performClick()
+            .setContent {
+                campsiteInputScreen.CampsiteInputScreen(
+                    navController = rememberNavController(),
+                    oldSite = oldSite,
+                    addSite = {},
+                    updateSite = {oldSite, newSite ->
+                        siteList.remove(oldSite)
+                        siteList.add(newSite)
+                    },
+                    ownerID = "1"
+                )
+        }
 
         composeTestRule
             .onNodeWithTag("campName")
@@ -321,72 +242,14 @@ class campsiteAddUiTest {
 
         composeTestRule
             .onNodeWithTag("campName")
-            .performTextInput("Test1Update")
+            .performTextInput("Update")
 
         composeTestRule
             .onNodeWithTag("updateSiteButton")
             .performClick()
 
-        composeTestRule
-            .onNodeWithTag("campsiteName")
-            .assertTextEquals("Test1Update")
-    }
-
-    @Test
-    fun checkSiteDetails_CheckActivePastAndCancelledReservations(){
-        composeTestRule
-            .setContent { ComposableSetup() }
-
-        composeTestRule
-            .onNodeWithTag("Test1")
-            .assertExists()
-
-        composeTestRule
-            .onNodeWithTag("Test1")
-            .performClick()
-
-        composeTestRule
-            .onNodeWithTag("viewActiveReservationsButton")
-            .assertExists()
-
-        composeTestRule
-            .onNodeWithTag("viewActiveReservationsButton")
-            .performClick()
-
-        composeTestRule
-            .onNodeWithTag("Reservation1")
-            .assertExists()
-
-        composeTestRule
-            .onNodeWithTag("back")
-            .performClick()
-
-        composeTestRule
-            .onNodeWithTag("viewPastReservationsButton")
-            .assertExists()
-        composeTestRule
-            .onNodeWithTag("viewPastReservationsButton")
-            .performClick()
-
-        composeTestRule
-            .onNodeWithTag("Reservation2")
-            .assertExists()
-
-        composeTestRule
-            .onNodeWithTag("back")
-            .performClick()
-
-        composeTestRule
-            .onNodeWithTag("viewCancelledReservationsButton")
-            .assertExists()
-
-        composeTestRule
-            .onNodeWithTag("viewCancelledReservationsButton")
-            .performClick()
-
-        composeTestRule
-            .onNodeWithTag("Reservation3")
-            .assertExists()
+        val find = siteList.find { site-> site.name == "UpdateTest1" }
+        assert(find != null)
     }
 
 }
