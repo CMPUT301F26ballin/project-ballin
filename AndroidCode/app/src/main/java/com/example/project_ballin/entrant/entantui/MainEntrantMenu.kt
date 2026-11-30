@@ -12,6 +12,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -170,7 +171,7 @@ class MainEntrantMenu(){
 
             if (needsNotif) {
                 Icon(
-                    imageVector = Icons.Default.Notifications,
+                    imageVector = Icons.Default.NotificationsActive,
                     contentDescription = "Edit",
                     modifier = Modifier.size(70.dp).padding(20.dp).align(Alignment.CenterEnd),
                     tint = MaterialTheme.colorScheme.error
