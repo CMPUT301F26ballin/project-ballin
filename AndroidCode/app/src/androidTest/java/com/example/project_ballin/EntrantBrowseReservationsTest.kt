@@ -67,7 +67,6 @@ class EntrantBrowseReservationsTest {
                     }
                 },
                 onDeclineWinning = { lotteryID, userID -> declined.add(lotteryID to userID)},
-                needsNotifIcon = { false }
             )
         }
     }

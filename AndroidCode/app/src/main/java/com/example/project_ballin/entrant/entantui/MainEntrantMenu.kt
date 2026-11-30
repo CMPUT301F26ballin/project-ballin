@@ -82,6 +82,8 @@ class MainEntrantMenu(){
                 )
                 notifBuilder.Notify(ID, LocalContext.current, builder)
 
+                ID += 1
+
 
             }
             notifsSent = true
