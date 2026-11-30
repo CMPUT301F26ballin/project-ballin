@@ -220,6 +220,7 @@ class BallinApp() {
                     resList,
                     ownerID!!,
                     true,
+                    onGetReserver = { entrantList.getEntrant(it)!! }
                 )
 
             }
@@ -239,7 +240,8 @@ class BallinApp() {
                     navController,
                     resList,
                     ownerIDString,
-                    true
+                    true,
+                    onGetReserver = {entrantList.getEntrant(it)!!}
                 )
 
             }
@@ -357,12 +359,14 @@ class BallinApp() {
                     addSite = {
                         Log.d("Site Addition", "Adding Site")
                         campsiteList.addCampsite(it)
+                        navController.popBackStack()
                     },
                     updateSite = { oldSite, newSite ->
                         campsiteList.updateCampsite(
                             oldSite = oldSite,
                             newSite
                         )
+                        navController.popBackStack()
                     })
             }
             composable("CampsiteActiveReservations/{SiteID}") {

@@ -187,6 +187,7 @@ class CampsiteInputScreen(){
             var addDate by remember { mutableStateOf(true) }
 
             var mapMoving by remember { mutableStateOf(false) }
+            var locationInput by remember { mutableStateOf(false) }
 
             val datePicker = GeneralDatePicker()
             val map = GoogleMapScreen()
@@ -250,6 +251,7 @@ class CampsiteInputScreen(){
 
             //the old campsite (if we are updating) null if this is a new site.
             if (oldSite != null && copied == 0) {
+                locationInput = true
                 Log.d("campsite", "There is an old site")
                 campName = oldSite.name
                 campPrice = oldSite.price.toString()
@@ -450,6 +452,7 @@ class CampsiteInputScreen(){
                         campNumLocation, true,
                         onNewLocation = {
                             campNumLocation = it
+                            locationInput = true
                         },
                         onMoving = {mapMoving = it}
                     )
@@ -516,8 +519,7 @@ class CampsiteInputScreen(){
                                     campDesc.isNotBlank() &&
                                     campOccupancy.isNotBlank() &&
                                     campPrice.isNotBlank() &&
-                                    campRules.isNotBlank() &&
-                                    campNumLocation != LatLng(0.0, 0.0)
+                                    campRules.isNotBlank()
 
                                 ) {
                                     //must assert numbers in price and occupancy
@@ -539,12 +541,10 @@ class CampsiteInputScreen(){
                                             //Campsite needs other elements based on what is commented out in campsite object
                                             locationName = campLocation,
                                             availability = campAvailableDates,
-                                            lotteries = mutableListOf(),
                                             qrCode = qrGenerator.encodeQRBlobFromString(campID)
                                         )
                                     )
                                     Log.d("Navigation", "Adding campsite and returning to list")
-                                    navController.popBackStack()
                                 }
 
                             },
@@ -559,8 +559,7 @@ class CampsiteInputScreen(){
                                     campDesc.isNotBlank() &&
                                     campOccupancy.isNotBlank() &&
                                     campPrice.isNotBlank() &&
-                                    campRules.isNotBlank() &&
-                                    campNumLocation != LatLng(0.0, 0.0)
+                                    campRules.isNotBlank()
                                 ) {
                                     updateSite(
                                         oldSite, Campsite(
@@ -579,7 +578,6 @@ class CampsiteInputScreen(){
                                             images = campByteArray,
                                             locationName = campLocation,
                                             availability = campAvailableDates,
-                                            lotteries = mutableListOf(),
                                             qrCode = oldSite.qrCode
                                         )
                                     )
@@ -587,7 +585,6 @@ class CampsiteInputScreen(){
                                         "Navigation",
                                         "Updating campsite and returning to campsite details"
                                     )
-                                    navController.popBackStack()
                                 }
 
 
