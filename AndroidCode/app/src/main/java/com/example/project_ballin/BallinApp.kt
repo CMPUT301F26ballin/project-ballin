@@ -379,9 +379,12 @@ class BallinApp() {
                 LotteryListScreen().LotteryListScreen(
                     navController,
                     ownerID!!,
-                    ownerLotteries = lotteryList.getOwnerLotteries(ownerID),
-                    groupLotteries = lotteryList.getAllGroupLotteries(ownerID),
-                    enrolledGroupLotteries = lotteryList.getEnrolledGroupLotteries(ownerID),
+                    ownerLotteries = lotteryList.getOwnerLotteries(ownerID).filter{
+                        !it.bWinnersDrawn },
+                    groupLotteries = lotteryList.getAllGroupLotteries(ownerID).filter{
+                        !it.bWinnersDrawn },
+                    enrolledGroupLotteries = lotteryList.getEnrolledGroupLotteries(ownerID).filter{
+                        !it.bWinnersDrawn },
                     getCampsite = { campsiteList.getCampsite(it) }
                 )
             }
