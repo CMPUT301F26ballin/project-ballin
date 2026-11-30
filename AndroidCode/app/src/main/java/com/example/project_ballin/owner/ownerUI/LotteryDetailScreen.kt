@@ -127,11 +127,12 @@ class LotteryDetailScreen() {
                     Button(
                         modifier = Modifier.testTag("drawLotteryNowButton"),
                         onClick = {
-                            if (lottery != null && isPrimaryOwner && !lottery.bWinnersDrawn)
-                            drawLotteryClicks++
-                            if (drawLotteryClicks >= 3) {
-                                drawLottery(lottery!!)
-                                drawLotteryClicks = 0
+                            if (lottery != null && isPrimaryOwner && !lottery.bWinnersDrawn) {
+                                drawLotteryClicks++
+                                if (drawLotteryClicks >= 3) {
+                                    drawLottery(lottery!!)
+                                    drawLotteryClicks = 0
+                                }
                             }
                         },
                         enabled = lottery != null && isPrimaryOwner && !lottery.bWinnersDrawn

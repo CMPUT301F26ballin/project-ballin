@@ -1,6 +1,5 @@
 package com.example.project_ballin
 
-import android.util.Log
 import androidx.compose.runtime.mutableStateListOf
 import com.example.project_ballin.entrant.Entrant
 import com.google.firebase.Firebase
@@ -83,6 +82,19 @@ class EntrantList{
      */
     fun getEntrant(id: String): Entrant? = _entrants.find {
         it.userID == id
+    }
+
+    fun getNotificationPermissions(id: String): Boolean {
+        val entrant = getEntrant(id)
+        return entrant?.enableNotifications ?: false
+    }
+
+    fun markNotifsSeen(entrantID: String, seenUpTo: Long) {
+        val entrant = getEntrant(entrantID) ?: return
+        if (seenUpTo <= entrant.lastNotifsSeen) return
+
+        entrant.lastNotifsSeen = seenUpTo
+        entrantsRef.document(entrantID).update("lastNotifsSeen", seenUpTo)
     }
 }
 

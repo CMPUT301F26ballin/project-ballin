@@ -21,7 +21,6 @@ class DateRangePicker {
      * Shows a date range picker that only allows the given dates.
      *
      * @param availableDates UTC-midnight millis of the dates that can be booked
-     * @param bookingYear the only year that can be selected
      * @param chosenDates called whenever the selection changes. Receives (start, end) in
      * UTC millis when a range is selected and every day is available, otherwise null.
      *

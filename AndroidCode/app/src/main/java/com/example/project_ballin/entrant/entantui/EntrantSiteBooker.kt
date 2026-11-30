@@ -36,6 +36,7 @@ class EntrantSiteBooker {
      * @param campsiteID the campsite to book
      * @param entrant the entrant
      * @param lottery the lottery
+     * @param availableDates the available dates
      */
     @Composable
     fun SiteBooker (navController: NavController,

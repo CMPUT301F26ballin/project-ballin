@@ -74,11 +74,9 @@ class AdminViolationListScreen {
         ) {
             Column(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .padding(16.dp),
+                    .fillMaxSize(),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Spacer(modifier = Modifier.height(34.dp))
 
                 if (reports.isEmpty()) {
                     Box(
@@ -130,7 +128,7 @@ class AdminViolationListScreen {
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(16.dp),
+                .padding(horizontal = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             itemsIndexed(reports) { index, report ->
@@ -203,11 +201,12 @@ class AdminViolationListScreen {
                 Button(
                     onClick = { onDelete(report) },
                     modifier = Modifier
-                        .testTag("removeReport${report.ID}"), // for UI testing
+                        .testTag("removeReport${report.ID}")// for UI testing
+                        .padding(start = 8.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color.Red
+                        containerColor = MaterialTheme.colorScheme.error,
                     ),
-                    shape = RoundedCornerShape(10.dp)
+                    shape = RoundedCornerShape(10.dp),
                 ) {
                     Text("Remove")
                 }

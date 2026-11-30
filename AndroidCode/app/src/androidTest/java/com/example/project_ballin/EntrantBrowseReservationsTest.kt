@@ -66,7 +66,8 @@ class EntrantBrowseReservationsTest {
                         it.losers.remove(userID)
                     }
                 },
-                onDeclineWinning = { lotteryID, userID -> declined.add(lotteryID to userID) }
+                onDeclineWinning = { lotteryID, userID -> declined.add(lotteryID to userID)},
+                needsNotifIcon = { false }
             )
         }
     }

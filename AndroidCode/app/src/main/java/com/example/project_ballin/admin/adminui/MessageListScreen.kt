@@ -209,7 +209,7 @@ class MessageListScreen {
                     modifier = Modifier
                         .testTag("removeMessage_${message.ID}"), // for UI testing
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color.Red
+                        containerColor = MaterialTheme.colorScheme.error,
                     ),
                     shape = RoundedCornerShape(10.dp)
                 ) {
