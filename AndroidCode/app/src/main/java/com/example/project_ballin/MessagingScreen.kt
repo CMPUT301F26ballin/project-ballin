@@ -22,6 +22,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardColors
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -82,7 +83,7 @@ class MessagingScreen {
         ){
             Column(modifier = Modifier
                 .fillMaxSize()
-                .padding(16.dp)
+                .padding(horizontal = 16.dp)
                 .imePadding()
             ) {
 
@@ -140,6 +141,7 @@ class MessagingScreen {
                     }
                 }
 
+                HorizontalDivider()
 
                 Row(modifier = Modifier
                     .padding(8.dp)
