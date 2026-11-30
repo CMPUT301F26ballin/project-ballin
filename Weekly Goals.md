@@ -13,6 +13,8 @@ Peter: I will add user stories to the product backlog and begin the entrant UI m
 
 Mies: Going to do  entrant backlog/risk management, and start on the entrant CRC cards
 
+Leighan: most of story mockup(admin), part of UML(admin), half of crc cards(admin), half of product backlog(admin)
+
 # Week 2 :
 Yuming: refined admin crc cards
 
@@ -21,6 +23,8 @@ Nick: refined entrant UI mockup
 Peter: I plan to add to further refine the product backlog and UI mockup, work on the user scenario documents, and help with the CRC cards
 
 Mies: Going to finish up entrant CRC cards work on entrant storyboard
+
+Leighan: refined the admin UI mockup/storyboard.
 
 # Week 3 :
 
@@ -31,6 +35,8 @@ yuming: doing admin class, doing profile class, profile list class, admin profil
 Nick: making the topAppbar from the UI mockup (profile and back button)
 
 Mies: Going to work on backend classes such as entrant, lottery, and lotteryList
+
+Leighan: doing the basics for admin - admin class, main menu, etc. Also start message classes implementation.
 
 # Week 4 : 
 
