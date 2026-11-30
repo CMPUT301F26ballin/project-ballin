@@ -83,3 +83,5 @@ yuming: add image test, put in report button
 
 Nick: in-app notifications freshened up the UI for search bar, all filters working and now more compact. 
 
+Mies: made ratings screens, booking confirmation screen, bug fixes with lotteries and reservations showing up in wrong places, and did a bunch of ui fixes/changes throughout the whole app, such as the campsite detail screen. I made tests for the entrant side of the app as well
+
