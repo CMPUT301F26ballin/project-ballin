@@ -102,11 +102,7 @@ class BallinApp() {
         }
 
         val notifBell = { id: String ->
-            hasUnseenNotifications(
-                notificationList.getAllNotifications(),
-                id,
-                entrantList.getEntrant(id)?.lastNotifsSeen ?: 0L
-            )
+            notificationList.hasUnseenNotifs(id, entrantList.getEntrant(id)?.lastNotifsSeen ?: 0L)
         }
 
 
@@ -662,8 +658,7 @@ class BallinApp() {
                         },
                         onDeclineWinning = { lottery, entrant ->
                             lotteryList.remWinner(lottery, entrant)
-                        },
-                        needsNotifIcon = { needsNotif -> notif }
+                        }
                     )
                 }
             }
