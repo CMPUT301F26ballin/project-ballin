@@ -183,7 +183,7 @@ class AdminImageScreens {
                 Button(
                     onClick = onRemoveClick,
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color.Red
+                        containerColor = MaterialTheme.colorScheme.error
                     ),
                     modifier = Modifier.width(150.dp).testTag("removeImage_${image.key}"),
                     shape = RoundedCornerShape(10.dp)

@@ -185,7 +185,7 @@ class AdminCampsiteScreens {
                 Button(
                     onClick = onRemoveClick,
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color.Red
+                        containerColor = MaterialTheme.colorScheme.error
                     ),
                     shape = RoundedCornerShape(10.dp),
                     modifier = Modifier.testTag("removeCampsite_${site.ID}")
@@ -263,7 +263,7 @@ class AdminCampsiteScreens {
             Button(
                 onClick = { showDialog = true },
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color.Red
+                    containerColor = MaterialTheme.colorScheme.error
                 ),
                 shape = RoundedCornerShape(10.dp),
                 modifier = Modifier.fillMaxWidth().testTag("removeCampsiteDetail")
