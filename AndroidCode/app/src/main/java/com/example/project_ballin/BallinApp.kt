@@ -131,8 +131,6 @@ class BallinApp() {
         val adminViolationListScreen = AdminViolationListScreen()
         val adminViolationDetailScreen = AdminViolationDetailScreen()
 
-        val PushNotification = PushNotification()
-
 
         NavHost(navController = navController, startDestination = "signup") {
             composable("signup") { signUpScreen.Signup(navController) }

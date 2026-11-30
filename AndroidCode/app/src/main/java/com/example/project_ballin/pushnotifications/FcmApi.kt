@@ -32,7 +32,7 @@ fun sendPushToEntrants(
     entrantList: EntrantList
 ) {
     val api = Retrofit.Builder()
-        .baseUrl("https://fcm.googleapis.com/fcm")
+        .baseUrl("https://fcm.googleapis.com/fcm/")
         .addConverterFactory(GsonConverterFactory.create())
         .build()
         .create(FcmApi::class.java)
