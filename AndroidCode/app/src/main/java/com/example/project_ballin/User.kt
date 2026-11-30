@@ -17,6 +17,8 @@ interface User {
     val deviceId: String
     val profilePic: String
     val userID: String
+    var enableNotifications: Boolean
+
 
     /**
      * The function that updates the details entered by the user
@@ -36,6 +38,7 @@ interface User {
         email: String = this.email,
         profilePic: String = this.profilePic,
         deviceId: String = this.deviceId,
+        enableNotifications: Boolean = this.enableNotifications
     ): User
 
     /**
