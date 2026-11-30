@@ -1,6 +1,7 @@
 package com.example.project_ballin
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -60,10 +61,12 @@ class LotteryScreenTest {
     @Test
     fun lottery_list_shows_owner_lotteries(){
         composeTestRule.setContent {
-            LotteryListScreen().LotteryListView(
+            LotteryListScreen().LotteryListScreen(
                 navController = rememberNavController(),
                 ownerID = "owner1",
-                lotteries = listOf(lottery),
+                ownerLotteries = listOf(lottery),
+                groupLotteries = emptyList(),
+                enrolledGroupLotteries = emptyList(),
                 getCampsite = { null }
             )
         }
@@ -146,5 +149,71 @@ class LotteryScreenTest {
         assertNotNull(updated)
         assertEquals(5, updated!!.numWinners)
         assertEquals(lottery.lotteryID, updated!!.lotteryID)
+    }
+
+    @Test
+    fun draw_lottery_early_3_clicks() {
+        var draws = 0
+        composeTestRule.setContent {
+            LotteryDetailScreen().LotteryDetailScreen(
+                navController = rememberNavController(),
+                lottery = lottery,
+                ownerID = "owner1",
+                ownerSites = listOf(campsite),
+                getCampsite = { null },
+                addLottery = {},
+                updateLottery = { _, _ -> },
+                drawLottery = { draws++ }
+            )
+        }
+        val button = composeTestRule.onNodeWithTag("drawLotteryNowButton")
+        button.performClick()
+        button.performClick()
+        assertEquals(0, draws) // lottery should npt  be drawn after only 2 clicks
+        button.performClick()
+        assertEquals(1, draws) // now drawn
+    }
+
+    @Test
+    fun group_lottery_shows_for_additional_owner() {
+        val group = lottery.copy(
+            lotteryID = "G1",
+            lotteryOwnerID = "owner2",
+            multipleOwnerLottery = true,
+            additionalLotteryOwners = mutableListOf("owner1")
+        )
+        composeTestRule.setContent {
+            LotteryListScreen().LotteryListScreen(
+                navController = rememberNavController(),
+                ownerID = "owner1",
+                ownerLotteries = emptyList(),
+                groupLotteries = emptyList(),
+                enrolledGroupLotteries = listOf(group),
+                getCampsite = { null }
+            )
+        }
+        composeTestRule.onNodeWithTag("lotteryItem_G1").assertExists()
+        composeTestRule.onNodeWithText("Group Lottery").assertExists()
+    }
+
+    @Test
+    fun additional_owner_cannot_draw_group_lottery() {
+        val group = lottery.copy(
+            lotteryOwnerID = "owner2",
+            multipleOwnerLottery = true,
+            additionalLotteryOwners = mutableListOf("owner1")
+        )
+        composeTestRule.setContent {
+            LotteryDetailScreen().LotteryDetailScreen(
+                navController = rememberNavController(),
+                lottery = group,
+                ownerID = "owner1",
+                ownerSites = listOf(campsite),
+                getCampsite = { null },
+                addLottery = {},
+                updateLottery = { _, _ -> }
+            )
+        }
+        composeTestRule.onNodeWithTag("drawLotteryNowButton").assertIsNotEnabled()
     }
 }
