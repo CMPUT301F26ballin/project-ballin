@@ -32,6 +32,11 @@ import kotlin.collections.sorted
 class SearchBar(){
 
 
+    /**
+     * function to clear filters
+     * @param modifier the modifier to apply to the filter
+     * @param viewModel the view model to use for filtering
+     */
     @Composable
     fun ClearFilters(
         modifier: Modifier = Modifier,
@@ -46,6 +51,7 @@ class SearchBar(){
         }
 
     }
+
     /**
      * function to filter campsites by number of guests
      *
@@ -83,7 +89,7 @@ class SearchBar(){
      *
      * @param modifier for UI
      * @param viewModel the view model to use for filtering
-     * @param campsiteList the list of campsites to filter from
+     * @param getCampsites a lambda function that returns a list of campsites
      *
      */
     @Composable
@@ -125,7 +131,7 @@ class SearchBar(){
      *
      *@param modifier for UI
      *@param viewModel the view model to use for filtering
-     *@param campsiteList the list of campsites to filter from
+     *@param getCampsites a lambda function that returns a list of campsites
      *
      */
     @Composable
@@ -170,6 +176,7 @@ class SearchBar(){
      * @param navController the navigation controller to use for navigation,
      * @param modifier the modifier to apply to the filter
      * @param campsite the campsites to display
+     * @param entrantID the ID of the entrant
      *
      */
     @Composable
@@ -225,6 +232,8 @@ class SearchBar(){
      *
      * @param navController the navigation controller to use for navigation
      * @param viewModel the view model to use for filtering
+     * @param entrantID the ID of the entrant
+     * @param getCampsites a lambda function that returns a list of campsites
      *
      */
     @SuppressLint("NotConstructor")
@@ -254,6 +263,18 @@ class SearchBar(){
         )
     }
 
+
+    /**
+     * The content of the search bar
+     * @param queryText the text in the search bar
+     * @param onSearchTextChange a lambda function that takes a string of the text inputted
+     * @param campsites the list of campsites to display
+     * @param navController the navigation controller to use for navigation
+     * @param entrantID the ID of the entrant
+     * @param getCampsites a lambda function that returns a list of campsites
+     * @param viewModel the view model to use for filtering
+     *
+     */
     @Composable
     fun SearchBarContent(
         queryText: String,

@@ -20,6 +20,8 @@ import kotlin.uuid.Uuid
  * @property email the email of the entrant
  * @property deviceId the device ID of the entrant
  * @property profilePic the profile picture of the entrant
+ * @property userID the user ID of the entrant
+ * @property notificationPermission the notification permission state of the entrant
  *
  */
 

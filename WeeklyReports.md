@@ -5,7 +5,7 @@ yuming7: part of story mockup(admin), most of UML(admin), half of crc card(admin
 
 leighanbaroro12: most of story mockup(admin), parts of UML(admin), half of crc card(admin), half of backlog/risk management(admin).  
 
-Peter: Implemented first drafts of product backlog Story Points and Risk Levels. Implemented mock-ups of Campsites list view and Past Messages view of Campsite Owner version of app. Throughout the next week, I plan to edit the UI mock-up to ensure it is fluid and thorough. I plan to edit backlog elements to better reflect relative difficulties and story points, and I plan to implement some CRC cards.
+Peter: Implemented first drafts of product backlog Story Points and Risk Levels. Implemented mock-ups of Campsites list view and Past Messages view of Campsite Owner version of app. 
 
 Nick: all of the entrant UI storyboard. 
 
@@ -82,4 +82,6 @@ yuming: add image test, put in report button
 # Week 7:
 
 Nick: in-app notifications freshened up the UI for search bar, all filters working and now more compact. 
+
+Mies: made ratings screens, booking confirmation screen, bug fixes with lotteries and reservations showing up in wrong places, and did a bunch of ui fixes/changes throughout the whole app, such as the campsite detail screen. I made tests for the entrant side of the app as well
 

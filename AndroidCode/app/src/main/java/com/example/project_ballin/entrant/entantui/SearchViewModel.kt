@@ -17,7 +17,6 @@ import kotlin.uuid.Uuid
  * or whatever it is
  *
  */
-
 class SearchViewModel: ViewModel() {
     //----------------------------------------------------------------
     private val _query = MutableStateFlow("")

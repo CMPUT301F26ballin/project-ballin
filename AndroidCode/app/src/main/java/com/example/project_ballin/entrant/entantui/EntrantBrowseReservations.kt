@@ -38,6 +38,12 @@ class EntrantBrowseReservations{
      * Entrants can book a campsite if they have won a lottery
      *
      * @param navController the navigation controller for the app
+     * @param getCampsite a lambda function that returns a campsite
+     * @param entrant the entrant
+     * @param getLotteries a lambda function that returns a list of lotteries
+     * @param onLeaveLottery a lambda function that leaves a lottery
+     * @param onDeclineWinning a lambda function that declines a winning lottery
+     * @param needsNotifIcon a lambda function that decides whether notification icon is shown
      */
     @Composable
     fun BrowseReservations (
@@ -173,9 +179,10 @@ class EntrantBrowseReservations{
      *
      * @param lottery the lottery to show
      * @param entrant the entrant
-     * @param campsiteList the list of campsites
+     * @param getCampsite a lambda function that returns a campsite
      * @param navController the navigation controller for the app
      * @param onDeclineClick the function to run when the decline button is clicked
+     * @param onDismissClick the function to run when the dismiss button is clicked
      */
     @Composable
     fun LotteryCard(lottery: Lottery, entrant: Entrant, getCampsite: (String) -> Campsite?, navController: NavController, onDeclineClick: () -> Unit, onDismissClick: () -> Unit){
