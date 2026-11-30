@@ -666,6 +666,12 @@ class BallinApp() {
                         },
                         onLeaveReservation = { reservation ->
                             reservationList.cancelReservation(reservation)
+                            val siteName = campsiteList.getCampsite(reservation.campsiteID ?: "")?.name ?: "your campsite"
+                            notificationList.sendToEntrants(
+                                "You cancelled your reservation at ${siteName}",
+                                "",
+                                listOf(entrant.userID)
+                            )
                         }
                     )
                 }
