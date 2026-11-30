@@ -31,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.toLowerCase
@@ -135,6 +136,7 @@ fun DeleteProfile(
             showConfirmDelete = true
         },
         modifier = Modifier.fillMaxWidth()
+            .testTag("Delete Profile")
     ){
         Text("Delete Profile")
     }
@@ -346,6 +348,7 @@ fun InputDetails(
             onValueChange = {viewModel.onFirstNameChange(it)},
             label = { Text("First Name") },
             modifier = Modifier.fillMaxWidth()
+                .testTag("First Name")
         )
 
         Spacer(modifier = Modifier.height(8.dp))
@@ -355,6 +358,7 @@ fun InputDetails(
             onValueChange = {viewModel.onLastNameChange(it)},
             label = { Text("Last Name") },
             modifier = Modifier.fillMaxWidth()
+                .testTag("Last Name")
         )
 
         Spacer(modifier = Modifier.height(8.dp))
@@ -363,7 +367,8 @@ fun InputDetails(
             value = uiState.email,
             onValueChange = {viewModel.onEmailChange(it)},
             label = { Text("Email") },
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth()
+                .testTag("Email"),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
 
         )
@@ -374,7 +379,8 @@ fun InputDetails(
             value = uiState.phoneNum,
             onValueChange = {viewModel.onPhoneNumChange(it)},
             label = { Text("Phone Number") },
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth()
+                .testTag("Phone Number"),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone)
 
         )
@@ -383,6 +389,7 @@ fun InputDetails(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
             modifier = Modifier.fillMaxWidth()
+                .testTag("Receive Notifications")
         ) {
             Text("Receive Notifications")
 
@@ -432,7 +439,8 @@ fun InputDetails(
 
                 }
             },
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth()
+                .testTag("Save Changes"),
             enabled = viewModel.validateDetails()
         ) {
             if (mode == "create"){
