@@ -178,7 +178,7 @@ class LotteryListScreen() {
             onClick = onClick,
             modifier = Modifier
                 .fillMaxWidth()
-                .testTag("campsiteSelectable_${lottery.lotteryID}"),
+                .testTag("lotteryItem_${lottery.lotteryID}"),
             colors = if(!lottery.bWinnersDrawn) {
                 CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
             } else {
