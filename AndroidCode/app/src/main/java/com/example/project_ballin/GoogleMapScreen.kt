@@ -23,6 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.modifier.modifierLocalOf
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.model.CameraPosition
@@ -78,7 +79,7 @@ class GoogleMapScreen {
         Card(modifier = Modifier.fillMaxSize()){
             Column{
                 GoogleMap(
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier.fillMaxSize().testTag("googleMap"),
                     onMapLoaded = { isMapLoaded = true },
                     onMapClick = {
 
