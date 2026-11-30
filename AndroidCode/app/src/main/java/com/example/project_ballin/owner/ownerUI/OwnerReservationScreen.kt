@@ -19,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
@@ -66,7 +67,7 @@ class OwnerReservationScreen {
                 }
                 itemsIndexed(reservations) { index, reservation ->
                     ReservationRow(reservation, onClick = {if(clickable){
-                     navController.navigate("reservationDetailScreen/$reservation/$ownerID")
+                     navController.navigate("reservationDetailScreen/${reservation.resID}/$ownerID")
                     }})
                     if (index < reservations.lastIndex) {
                         HorizontalDivider()
@@ -87,7 +88,7 @@ class OwnerReservationScreen {
         val endDate = formatDateMillisToDMY(reservation.dates.last())
         val reserverName = entrantList.getEntrant(reservation.userID!!)
 
-        Card(modifier = Modifier.fillMaxWidth().clickable(onClick = {onClick()})) {
+        Card(modifier = Modifier.fillMaxWidth().clickable(onClick = {onClick()}).testTag("Reservation${reservation.resID}")) {
             Row(modifier = Modifier.padding(8.dp)) {
                 Text("Start Date: $startDate")
                 Spacer(modifier = Modifier.width(12.dp))

@@ -8,6 +8,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.*
 import androidx.navigation.compose.rememberNavController
+import com.example.project_ballin.Campsite
 import com.example.project_ballin.CampsiteList
 import com.example.project_ballin.reusableui.TopAppBar
 
@@ -30,7 +31,7 @@ class EntrantBrowseCampsites(){
     @Composable
     fun EntrantBrowseCampsites(
         navController: NavController,
-        campsiteList: CampsiteList,
+        getCampsites: () -> List<Campsite>,
         entrantID: String
     ) {
         TopAppBar(
@@ -39,7 +40,7 @@ class EntrantBrowseCampsites(){
         ) {
             val searchBar = SearchBar()
             Spacer(modifier = Modifier.height(16.dp))
-            searchBar.SearchBar(navController, campsiteList = campsiteList, entrantID = entrantID)
+            searchBar.SearchBar(navController, getCampsites = getCampsites, entrantID = entrantID)
         }
     }
 
@@ -48,6 +49,6 @@ class EntrantBrowseCampsites(){
     fun EntrantBrowseCampsitesPreview() {
         val navController = rememberNavController()
         val campsiteList = CampsiteList()
-        EntrantBrowseCampsites(navController, campsiteList, "123")
+        EntrantBrowseCampsites(navController, getCampsites = { emptyList() }, "123")
     }
 }

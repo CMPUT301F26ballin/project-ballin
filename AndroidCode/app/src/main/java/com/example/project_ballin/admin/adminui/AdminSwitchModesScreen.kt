@@ -1,6 +1,7 @@
 package com.example.project_ballin.admin.adminui
 
 import android.annotation.SuppressLint
+import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -65,6 +66,7 @@ class AdminSwitchModesScreen {
             navController = navController,
             screenTitle = "Switch Modes"
         ) {
+            val admin = adminList.getAdmin(adminID)
             Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -85,7 +87,7 @@ class AdminSwitchModesScreen {
                     "Admin Mode",
                     navController,
                     onRoleChange = {
-                        userDetailModel.onRoleChangeToAdmin(adminList)
+                        userDetailModel.onRoleChangeToAdmin(admin!!, adminID, adminList)
                     }
                 )
                 Spacer(modifier = Modifier.height(16.dp))
@@ -95,7 +97,7 @@ class AdminSwitchModesScreen {
                     "Entrant Mode",
                     navController,
                     onRoleChange = {
-                        userDetailModel.onRoleChangeToEntrant(entrantList)
+                        userDetailModel.onRoleChangeToEntrant(admin!!, adminID, entrantList)
                     }
                 )
 
@@ -107,7 +109,7 @@ class AdminSwitchModesScreen {
                     "Owner Mode",
                     navController,
                     onRoleChange = {
-                        userDetailModel.onRoleChangeToOwner(ownerList)
+                        userDetailModel.onRoleChangeToOwner(admin!!, adminID, ownerList)
                     }
                 )
             }

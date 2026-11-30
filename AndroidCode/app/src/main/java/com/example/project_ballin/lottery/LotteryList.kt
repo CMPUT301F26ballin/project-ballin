@@ -53,6 +53,9 @@ class LotteryList {
         lotteriesRef.document(lottery.lotteryID).set(lottery)
     }
 
+    fun getAllLotteries(): List<Lottery> {
+        return _lotteries
+    }
     fun updateLottery(oldLottery: Lottery, updatedLottery: Lottery) {
         lotteriesRef.document(oldLottery.lotteryID).set(updatedLottery)
     }
@@ -108,5 +111,13 @@ class LotteryList {
         val newLottery = getLottery(lotteryID)
         newLottery!!.losers.remove(entrantID)
         updateLottery(lottery!!, newLottery)
+    }
+
+    fun markWinnerBooked(lotteryID: String, entrantID: String) {
+        val lottery = getLottery(lotteryID)
+        val newlottery = getLottery(lotteryID)
+        if (entrantID !in newlottery!!.bookedWinners) newlottery.bookedWinners.add(entrantID)
+
+        updateLottery(lottery!!, newlottery)
     }
 }

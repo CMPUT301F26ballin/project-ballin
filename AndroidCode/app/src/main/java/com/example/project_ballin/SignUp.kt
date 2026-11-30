@@ -1,6 +1,7 @@
 package com.example.project_ballin
 
 import android.provider.Settings
+import android.util.Log
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.ui.*
@@ -72,7 +73,7 @@ class SignUp() {
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "Please sign up to continue:",
+                text = "Please sign in to continue:",
                 fontSize = 16.sp
             )
             Spacer(modifier = Modifier.height(16.dp))
@@ -106,7 +107,7 @@ class SignUp() {
                     if (isUser) {
                         Text("Continue as ${uiState.firstName}")
                     } else
-                        Text("Continue") //this will be the only valid button soon
+                        Text("Sign Up") //this will be the only valid button soon
                 }
             }
 
@@ -119,15 +120,6 @@ class SignUp() {
 //                modifier = Modifier.testTag("ownerSignin") // for testing
 //            ) {
 //                Text("Sign-up as Campsite Owner")
-//            }
-
-//            Button(
-//                onClick = {
-//                    navController.navigate("Admin Menu Screen")
-//                },
-//                modifier = Modifier.testTag("adminSignin") // for testing
-//            ) {
-//                Text("Sign-up as Admin")
 //            }
         }
     }

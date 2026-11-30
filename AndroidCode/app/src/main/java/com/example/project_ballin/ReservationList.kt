@@ -185,4 +185,28 @@ class ReservationList {
     fun updateReservation(oldReservation: Reservation, updatedReservation: Reservation){
         reservationsRef.document(oldReservation.resID).set(updatedReservation)
     }
+
+    /**
+     * Get the booked dates for a campsite
+     * check all the bookings, return a list of each booked date
+     *
+     * @param siteID string for the campsiteID to check
+     */
+    fun getBookedDates(siteID: String): List<Long> {
+        val dayMs = 24*60*60*1000L
+        val booked = mutableListOf<Long>()
+
+        for (res in reservations) {
+            if (res.campsiteID != siteID || res.cancelled || res.dates == null) {
+                continue
+            } else {
+                var day = res.dates[0]
+                while (day <= res.dates[1]) {
+                    booked.add(day)
+                    day += dayMs
+                }
+            }
+        }
+        return booked
+    }
 }

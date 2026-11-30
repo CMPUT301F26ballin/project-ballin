@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.navigation.NavController
 import androidx.room.util.TableInfo
+import com.example.project_ballin.Campsite
 import com.example.project_ballin.CampsiteList
 import com.example.project_ballin.ReservationList
 import com.example.project_ballin.entrant.Entrant
@@ -40,8 +41,11 @@ import com.example.project_ballin.lottery.LotteryList
 import com.example.project_ballin.reusableui.TopAppBar
 import java.text.DateFormat
 import java.util.Locale
+import java.util.TimeZone
 
-
+/**
+ * A screen class that allows users to view their active reservations
+ * */
 class ActiveReservationScreen {
 
 
@@ -52,6 +56,7 @@ class ActiveReservationScreen {
 
     fun Long.toDateString(dateFormat: Int =  DateFormat.MEDIUM): String {
         val df = DateFormat.getDateInstance(dateFormat, Locale.getDefault())
+        df.timeZone = TimeZone.getTimeZone("UTC")
         return df.format(this)
     }
 
@@ -65,16 +70,24 @@ class ActiveReservationScreen {
      * @param campsiteList the list of campsites
      */
     @Composable
-    fun ActiveReservations(navController: NavController, entrant: Entrant, campsiteList: CampsiteList, reservationList: ReservationList, lotteryList: LotteryList, onLeaveLottery: (Lottery, Entrant) -> Unit, onLeaveReservation: (Reservation) -> Unit){
+    fun ActiveReservations(
+        navController: NavController,
+        entrant: Entrant,
+        getCampsite: (String) -> Campsite?,
+        getCurrentReservations: () -> List<Reservation>,
+        getActiveLotteries: () -> List<Lottery>,
+        onLeaveLottery: (Lottery, Entrant) -> Unit,
+        onLeaveReservation: (Reservation) -> Unit
+    ){
         var lotteryToLeave by remember { mutableStateOf<Lottery?>(null) }
         var reservationToLeave by remember { mutableStateOf<Reservation?>(null) }
         var refresh by remember { mutableIntStateOf(0) }
 
         val currentReservations = remember(refresh) {
-            reservationList.getCurrentReservationsForEntrant(entrant.userID)
+            getCurrentReservations()
         }
         val activeLotteries = remember(refresh) {
-            lotteryList.getEntrantLotteries(entrant.userID)
+            getActiveLotteries()
         }
 
         Column(
@@ -103,7 +116,7 @@ class ActiveReservationScreen {
                         }
 
                         items(currentReservations) { reservation ->
-                            CurrentReservationCard(entrant, reservation, campsiteList, navController, { reservationToLeave = reservation })
+                            CurrentReservationCard(entrant, reservation, getCampsite, navController, { reservationToLeave = reservation })
 
                             Spacer(modifier = Modifier.height(16.dp))
                         }
@@ -128,7 +141,7 @@ class ActiveReservationScreen {
                         }
 
                         items(activeLotteries) { lottery ->
-                            ActiveLotteryCard(lottery, entrant, campsiteList, navController, { lotteryToLeave = lottery })
+                            ActiveLotteryCard(lottery, entrant, getCampsite, navController, { lotteryToLeave = lottery })
 
                             Spacer(modifier = Modifier.height(16.dp))
                         }
@@ -173,12 +186,12 @@ class ActiveReservationScreen {
      * Entrants can look at their active lotteries and leave them
      * @param lottery the lottery
      * @param entrant the entrant
-     * @param campsiteList the list of campsites
+     * @param getCampsite the list of campsites
      * @param navController the navigation controller for the app
      * @param onLeaveClick the function to run when the leave button is clicked
      */
     @Composable
-    fun ActiveLotteryCard(lottery: Lottery, entrant: Entrant, campsiteList: CampsiteList, navController: NavController, onLeaveClick: () -> Unit){
+    fun ActiveLotteryCard(lottery: Lottery, entrant: Entrant, getCampsite: (String) -> Campsite?, navController: NavController, onLeaveClick: () -> Unit){
         val campsites = lottery.associatedSites
         val startDate = lottery.registrationStart?.toDateString()
         val endDate = lottery.registrationEnd?.toDateString()
@@ -208,11 +221,14 @@ class ActiveReservationScreen {
 
 
                         for (site in campsites) {
+                            val campsite = getCampsite(site)
+                            val rating = campsite?.rating
 
-                            Spacer(modifier = Modifier.height(8.dp))
+
+                            Spacer(modifier = Modifier.height(16.dp))
 
                             Text(
-                                text = "${campsiteList.getCampsite(site)?.name}",
+                                text = "${campsite?.name}",
                                 style = MaterialTheme.typography.titleLarge
                             )
 
@@ -235,17 +251,13 @@ class ActiveReservationScreen {
                                             Column {
                                                 Text(
                                                     text = "- Location: ${
-                                                        campsiteList.getCampsite(
-                                                            site
-                                                        )?.locationName
+                                                        campsite?.locationName
                                                     }" ,
                                                     style = MaterialTheme.typography.bodyLarge
                                                 )
                                                 Text(
                                                     text = "- Occupancy: ${
-                                                        campsiteList.getCampsite(
-                                                            site
-                                                        )?.occupancy
+                                                        campsite?.occupancy
                                                     }",
                                                     style = MaterialTheme.typography.bodyLarge
 
@@ -254,16 +266,14 @@ class ActiveReservationScreen {
                                                 Text(
                                                     text = "- Price: $${
                                                         "%.2f".format(
-                                                            campsiteList.getCampsite(
-                                                                site
-                                                            )?.price
+                                                            campsite?.price
                                                         )
                                                     }/night",
                                                     style = MaterialTheme.typography.bodyLarge
 
                                                 )
 
-                                                if(campsiteList.getCampsite(site)?.rating == null){
+                                                if(getCampsite(site)?.rating == null){
                                                     Text(
                                                         text = "- No ratings yet",
                                                         style = MaterialTheme.typography.bodyLarge
@@ -273,37 +283,24 @@ class ActiveReservationScreen {
                                                     Text(
                                                         "- Rating: ${
                                                             "%.2f".format(
-                                                                campsiteList.getCampsite(
-                                                                    site
-                                                                )?.rating
+                                                                rating
                                                             )
                                                         }/5",
                                                         style = MaterialTheme.typography.bodyLarge
 
                                                     )
                                                 }
-
                                             }
-
                                         }
-                                    }
-
-                                    Column(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalAlignment = Alignment.End,
-                                        verticalArrangement = Arrangement.SpaceEvenly
-                                    ){
                                         Button(
                                             onClick = {
-                                                navController.navigate("CampsiteDetailScreen/${campsiteList.getCampsite(site)?.ID}/${entrant.userID}")
+                                                navController.navigate("CampsiteDetailScreen/${campsite?.ID}/${entrant.userID}")
 
                                             },
                                             modifier = Modifier
-                                                .testTag("More Details Button"),
-
-
-
-                                        ) {
+                                                .testTag("More Details Button")
+                                                .padding(start = 16.dp , top = 8.dp),
+                                            ) {
                                             Text("More details")
                                         }
                                     }
@@ -336,18 +333,6 @@ class ActiveReservationScreen {
                             {
 
                                 Button(
-                                    onClick = {
-
-                                    },
-                                    modifier = Modifier
-                                        .testTag("Messages Button")
-                                        .fillMaxWidth()
-
-                                ) {
-                                    Text("Messages")
-                                }
-
-                                Button(
                                     colors = ButtonDefaults.buttonColors(
                                         containerColor = MaterialTheme.colorScheme.error
                                     ),
@@ -378,10 +363,10 @@ class ActiveReservationScreen {
      *
      */
     @Composable
-    fun CurrentReservationCard(entrant: Entrant, reservation: Reservation, campsiteList: CampsiteList, navController: NavController, onCancelClick: () -> Unit){
-        val campsite = campsiteList.getCampsite(reservation.campsiteID)
-        val startDate = reservation.dates?.get(0)?.toDateString()
-        val endDate = reservation.dates?.get(1)?.toDateString()
+    fun CurrentReservationCard(entrant: Entrant, reservation: Reservation, getCampsite: (String) -> Campsite?, navController: NavController, onCancelClick: () -> Unit){
+        val campsite = getCampsite(reservation.campsiteID!!)
+        val startDate = reservation.dates?.firstOrNull()?.toDateString()
+        val endDate = reservation.dates?.lastOrNull()?.toDateString()
 
         Card(
             modifier = Modifier
@@ -453,7 +438,7 @@ class ActiveReservationScreen {
 
                 Button(
                     onClick = {
-                        navController.navigate("messageScreen/${entrant.userID}/${campsite!!.ownerID}")
+                        navController.navigate("messagingScreen/${entrant.userID}/${campsite!!.ownerID}")
                     },
                     modifier = Modifier
                         .fillMaxWidth()

@@ -2,6 +2,7 @@ package com.example.project_ballin
 
 import android.annotation.SuppressLint
 import androidx.camera.video.internal.muxer.Muxer
+import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,11 +10,15 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardColors
@@ -54,33 +59,41 @@ class MessagingScreen {
     @Composable
     fun MessagingScreen(navController: NavController, senderID: String, receiverID: String, receiverName: String,
                         onAddMessage:(senderID: String, receiverID: String, messageContent: String) -> Unit,
-                        onGetMessages:(senderID: String, receiverID: String) -> List<Message>){
+                        onGetMessages:(senderID: String, receiverID: String) -> List<Message>,
+                        receiverRole: String = "Entrant"){
         var messageContent by remember { mutableStateOf("") }
         var messages = onGetMessages(senderID, receiverID)
 
-        TopAppBar(navController, "Messaging ${receiverName}"){
+        TopAppBar(
+            navController,
+            "Messaging ${receiverName}",
+            // Lets the owner report the entrant they are messaging
+            // (a flag next to Profile; reports receiverID, the other person in the chat)
+            extraActions = {
+                GeneralReportButton().ReportIconButton(
+                    subjectReport = receiverRole,
+                    clickedID = receiverID,
+                    navController = navController,
+                    testTag = "reportUserButton"
+                )
+            }
+        ){
             Column(modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp)) {
-                // Lets the owner report the entrant they are messaging
-                GeneralReportButton().ReportButton(
-                    subjectReport = "Entrant",
-                    clickedID = senderID,
-                    navController = navController,
-                    label = "Report Entrant",
-                    testTag = "reportEntrantButton",
-                    modifier = Modifier
-                )
-
-                Row(modifier = Modifier.padding(16.dp)){
+                .padding(16.dp)
+                .verticalScroll(
+                    rememberScrollState(),
+                ),
+            ) {
+                Row(modifier = Modifier.padding(8.dp)){
                     LazyColumn(modifier = Modifier
-                        .fillMaxSize()
-                        .padding(16.dp)) {
+                        .fillMaxWidth()
+                        .height(400.dp)) {
                         itemsIndexed(messages){index, message ->
                             if(message.senderID == senderID){
                                 Row(modifier = Modifier
-                                    .width(100.dp)
-                                    .padding(16.dp),
+                                    .width(250.dp)
+                                    .padding(12.dp),
                                     horizontalArrangement = Arrangement.End){
                                     Card(colors = CardColors(
                                         containerColor = Color.Green,
@@ -96,15 +109,17 @@ class MessagingScreen {
                             else {
                                 Row(
                                     modifier = Modifier
-                                        .width(100.dp)
-                                        .padding(16.dp),
+                                        .width(250.dp)
+                                        .padding(12.dp),
                                     horizontalArrangement = Arrangement.Start
                                 ) {
-                                    Card(colors = CardColors(
+                                    Card(modifier = Modifier.padding(8.dp),
+                                        colors = CardColors(
                                         contentColor = Color.White,
                                         containerColor = Color.Gray,
                                         disabledContainerColor = Color.Black,
-                                        disabledContentColor = Color.Black
+                                        disabledContentColor = Color.Black,
+
                                     )) {
                                         Text(message.content)
                                         Text(java.text.SimpleDateFormat("dd/MM/yyyy").format(java.util.Date(message.dateSent)))
@@ -117,9 +132,10 @@ class MessagingScreen {
                 }
 
                 Row(modifier = Modifier
-                    .padding(16.dp)
+                    .padding(8.dp)
                     .fillMaxWidth()
-                    .testTag("sendMessageButton")){
+                    .testTag("sendMessageButton")
+                    .imePadding()){
 
                     OutlinedTextField(
                         value = messageContent,
@@ -131,8 +147,11 @@ class MessagingScreen {
                     )
                     Spacer(modifier = Modifier.width(12.dp))
                     Button(onClick = {
-                        onAddMessage(senderID, receiverID, messageContent)
-                        messages = onGetMessages(senderID, receiverID)
+                        if(messageContent.isNotEmpty()){
+                            onAddMessage(senderID, receiverID, messageContent)
+                            messages = onGetMessages(senderID, receiverID)
+                            messageContent = ""
+                        }
                     }){
                         Text("Send")
                     }

@@ -22,8 +22,15 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.toLowerCase
@@ -64,8 +71,15 @@ fun SelectProfileRole(
 
     val selectedRole by viewModel.selectedRole.collectAsState()
 
-    Text("Choose Account Type:")
-    Spacer(modifier = Modifier.height(16.dp))
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
+    ){
+        Text("Choose Account Type:")
+    }
+
+    Spacer(modifier = Modifier.height(8.dp))
+
     Column(
         modifier = Modifier
             .selectableGroup()
@@ -91,6 +105,8 @@ fun SelectProfileRole(
                 )
             }
         }
+
+        Spacer(modifier = Modifier.height(8.dp))
     }
 }
 
@@ -185,14 +201,7 @@ fun InputDetails(
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        if (mode == "create"){
-            Text(
-                text = "Before We Begin, Please Enter Your Details:",
-                fontSize = 24.sp,
-            )
-        }
 
-        Spacer(modifier = Modifier.height(16.dp))
 
         val imagePicker = rememberLauncherForActivityResult(
             contract = ActivityResultContracts.PickVisualMedia()
@@ -215,50 +224,115 @@ fun InputDetails(
 
         } else if (uiState.profilePic.isBlank()) {
             Box(
-                modifier = Modifier
-                    .size(200.dp)
-                    .background(MaterialTheme.colorScheme.primary)
-                    .clip(CircleShape)
-                    .clickable {
-                        imagePicker.launch(
-                            PickVisualMediaRequest(
-                                ActivityResultContracts.PickVisualMedia.ImageOnly)
-                        )
-                    },
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = "Tap To Select Profile Picture",
-                    textAlign = TextAlign.Center,
-                    fontSize = 34.sp,
-                    lineHeight = 34.sp,
-                    modifier = Modifier.padding(16.dp)
-                )
-            }
-        } else{
-            AsyncImage(
-                model = uiState.profilePic,
-                contentDescription = "Profile Picture",
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .size(200.dp)
-                    .clip(CircleShape)
-                    .clickable {
-                        imagePicker.launch(
-                            PickVisualMediaRequest(
-                                ActivityResultContracts.PickVisualMedia.ImageOnly)
-                        )
-                    }
-            )
-            Spacer(modifier = Modifier.height(8.dp))
 
-            Button(
-                onClick = {
-                    viewModel.removeProfilePic()
-                }
             ){
-                Text("Delete Profile Picture")
+                Box(
+                    modifier = Modifier
+                        .size(200.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primary)
+
+                        .clickable {
+                            imagePicker.launch(
+                                PickVisualMediaRequest(
+                                    ActivityResultContracts.PickVisualMedia.ImageOnly)
+                            )
+                        },
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Person,
+                        contentDescription = "Person",
+                        modifier = Modifier.fillMaxSize(),
+                        tint = MaterialTheme.colorScheme.onPrimary
+                    )
+                }
+                Box(
+                    modifier = Modifier
+                        .size(60.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primaryContainer)
+                        .align(Alignment.BottomEnd)
+                        .clickable {
+                            imagePicker.launch(
+                                PickVisualMediaRequest(
+                                    ActivityResultContracts.PickVisualMedia.ImageOnly)
+                            )
+                        }
+
+                ){
+                    Icon(
+                        imageVector = Icons.Default.Edit,
+                        contentDescription = "Edit",
+                        modifier = Modifier.fillMaxSize().padding(10.dp),
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                }
             }
+
+
+
+        } else{
+            Box{
+                AsyncImage(
+                    model = uiState.profilePic,
+                    contentDescription = "Profile Picture",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .size(200.dp)
+                        .clip(CircleShape)
+                        .clickable {
+                            imagePicker.launch(
+                                PickVisualMediaRequest(
+                                    ActivityResultContracts.PickVisualMedia.ImageOnly)
+                            )
+                        }
+                )
+
+                Box(
+                    modifier = Modifier
+                        .size(50.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primary)
+                        .align(Alignment.BottomStart)
+                        .clickable {
+                            viewModel.removeProfilePic()
+                        }
+
+                ){
+                    Icon(
+                        imageVector = Icons.Default.Delete,
+                        contentDescription = "Delete",
+                        modifier = Modifier.fillMaxSize().padding(10.dp),
+                        tint = MaterialTheme.colorScheme.onPrimary
+                    )
+                }
+
+                Box(
+                    modifier = Modifier
+                        .size(50.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primary)
+                        .align(Alignment.BottomEnd)
+                        .clickable {
+                            imagePicker.launch(
+                                PickVisualMediaRequest(
+                                    ActivityResultContracts.PickVisualMedia.ImageOnly)
+                            )
+                        }
+
+                ){
+                    Icon(
+                        imageVector = Icons.Default.Edit,
+                        contentDescription = "Edit",
+                        modifier = Modifier.fillMaxSize().padding(10.dp),
+                        tint = MaterialTheme.colorScheme.onPrimary
+                    )
+                }
+
+            }
+
+
+            Spacer(modifier = Modifier.height(8.dp))
 
         }
 

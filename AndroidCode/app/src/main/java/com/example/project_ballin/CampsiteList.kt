@@ -104,4 +104,13 @@ class CampsiteList {
     fun getCampsite(ID: String?): Campsite? =
         if (ID == null) null else _campsites.find { it.ID == ID }
 
+
+    fun updateCampsiteRating(campsiteID: String, newRating: Float){
+        val campsite = getCampsite(campsiteID)
+        if(campsite != null){
+            campsite.rating = newRating
+            updateCampsite(campsite, campsite)
+        }
+    }
+
 }

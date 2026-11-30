@@ -29,13 +29,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.project_ballin.Rating
-import com.example.project_ballin.RatingList
 import com.example.project_ballin.Review
-import com.example.project_ballin.ReviewList
 import com.example.project_ballin.entrant.Entrant
 import com.example.project_ballin.reusableui.GeneralReportButton
 import com.example.project_ballin.reusableui.TopAppBar
@@ -57,20 +55,27 @@ class EntrantLeaveCampsiteReview {
         navController: NavController,
         entrant: Entrant,
         campsiteID: String,
-        reviewList: ReviewList,
-        ratingList: RatingList
+        getReview: () -> Review?,
+        getRating: () -> Rating?,
+        getCampsiteRatings: () -> List<Rating>,
+        onAddRating: (Rating) -> Unit,
+        onAddReview: (Review) -> Unit,
+        onUpdateRating: (String, Float) -> Unit
     ){
         var reviewContents by remember { mutableStateOf("") }
         var confirmReview  by remember { mutableStateOf(false) }
-        var noPreviousReviewGiven by remember { mutableStateOf(true) }
+
+        val pastReview = getReview()
+        val pastRating = getRating()
+        val noPreviousReviewGiven = pastReview == null || pastRating == null
 
         var rating by remember { mutableStateOf(0) }
         var confirmRating by remember { mutableStateOf(false) }
 
 
-        if(entrant.userID in reviewList.getReviewsFromCampsite(campsiteID).map { it.reviewer }){
-            noPreviousReviewGiven = false
-        }
+
+
+
 
         TopAppBar(
             navController,
@@ -87,10 +92,11 @@ class EntrantLeaveCampsiteReview {
                             .fillMaxWidth()
                             .padding(16.dp),
                     ){
-                        if (!noPreviousReviewGiven) {
+                        if (pastRating != null && pastReview != null) {
                             PastReviewCard(
-                                ratingList.getCampsiteRatingFromEntrant(entrant.userID, campsiteID)!!,
-                                reviewList.getCampsiteReviewFromEntrant(entrant.userID, campsiteID)!!,                        )
+                                pastRating,
+                                pastReview
+                            )
                         } else {
 
                             Text(
@@ -126,6 +132,7 @@ class EntrantLeaveCampsiteReview {
                                 minLines = 1,
                                 modifier = Modifier
                                     .fillMaxWidth()
+                                    .testTag("Review Input")
 
                             )
 
@@ -135,9 +142,11 @@ class EntrantLeaveCampsiteReview {
                                 onClick = {
                                     confirmReview = true
                                     confirmRating = true
+
                                 },
                                 enabled = reviewContents.isNotBlank() && rating > 0,
                                 modifier = Modifier.fillMaxWidth()
+                                    .testTag("Submit Review")
                             ) {
                                 Text("Confirm")
                             }
@@ -156,14 +165,16 @@ class EntrantLeaveCampsiteReview {
                             message = "Are you sure you want to leave this review?\n",
                             confirm = { confirmed ->
                                 if (confirmed) {
-                                    val newRating = Rating(entrant.userID, rating, campsiteID)
-                                    ratingList.addRating(newRating)
-                                    navController.popBackStack()
+                                    val oldAvgRating = getCampsiteRatings()
+                                    val newAvgRating = (oldAvgRating.sumOf { it.ratingNumber } + rating) / (oldAvgRating.size + 1f)
 
-                                    val newReview = Review(entrant.userID, reviewContents, campsiteID)
-                                    reviewList.addReview(newReview)
+                                    onAddRating(Rating(entrant.userID, rating, campsiteID))
+                                    onAddReview(Review(entrant.userID, reviewContents, campsiteID))
+                                    onUpdateRating(campsiteID, newAvgRating)
+
                                     navController.popBackStack()
                                 }
+
                                 rating = 0
                                 confirmRating = false
 
@@ -229,7 +240,8 @@ class EntrantLeaveCampsiteReview {
             modifier = modifier
                 .size(size)
                 .clip(CircleShape)
-                .clickable { onSelectedRating(number) },
+                .clickable { onSelectedRating(number) }
+                .testTag("Rating Star $number"),
             contentAlignment = Alignment.Center
         ) {
             Icon(
@@ -243,13 +255,14 @@ class EntrantLeaveCampsiteReview {
     }
 
     @Composable
-    fun PastReviewCard(rating: Rating, review: Review, modifier: Modifier = Modifier){
+    fun PastReviewCard(rating: Rating?, review: Review?, modifier: Modifier = Modifier){
         val size = 32.dp
 
         Text(
             text = "You have already reviewed this campsite.",
             style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.padding(3.dp, 0.dp)
+                .testTag("Past Review Card")
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -257,7 +270,7 @@ class EntrantLeaveCampsiteReview {
         Row(
             modifier = Modifier.fillMaxWidth(),
         ) {
-            for (i in 1..(rating.ratingNumber)) {
+            for (i in 1..(rating!!.ratingNumber)) {
                 Box(
                     modifier = modifier
                         .size(size)
@@ -284,7 +297,7 @@ class EntrantLeaveCampsiteReview {
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = "Review contents: ${review.content}",
+            text = "Review contents: ${review?.content}",
             style = MaterialTheme.typography.bodyLarge,
             color = Color.Gray,
             modifier = Modifier.padding(3.dp, 0.dp)
