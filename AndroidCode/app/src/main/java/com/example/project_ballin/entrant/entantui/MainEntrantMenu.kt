@@ -1,28 +1,15 @@
 package com.example.project_ballin.entrant.entantui
 
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import android.util.Log
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.Button
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.ui.*
 import androidx.compose.ui.unit.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.*
@@ -48,7 +35,7 @@ class MainEntrantMenu(){
      * @param navController the navigation controller for the app
      */
     @Composable
-    fun EntrantMenuScreen(navController: NavController, entrantID: String, adminPrivileges: Boolean = false, needsNotif: Boolean) {
+    fun EntrantMenuScreen(navController: NavController, entrantID: String, adminPrivileges: Boolean = false) {
 
         val entrantList = remember { EntrantList() }
         val entrant = entrantList.getEntrant(entrantID)
@@ -76,39 +63,30 @@ class MainEntrantMenu(){
                     "BROWSE CAMPSITES",
                     "Browse Campsites",
                     "BROWSE CAMPSITES",
-                    navController,
-                    false
+                    navController
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 EntrantHomeButton(
                     "MY RESERVATIONS",
                     "EntrantBrowseReservations",
                     "MY RESERVATIONS",
-                    navController,
-                    needsNotif
+                    navController
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 EntrantHomeButton(
                     "MY CONVERSATIONS",
                     "messageListScreen/$entrantID",
                     "MY CONVERSATIONS",
-                    navController,
-                    false
+                    navController
                 )
                 Spacer(modifier = Modifier.height(16.dp))
-                EntrantHomeButton(
-                    "SCAN QR CODE",
-                    "ScanQRCode/${entrantID}",
-                    "SCAN QR CODE", navController,
-                    false
-                )
+                EntrantHomeButton("SCAN QR CODE", "ScanQRCode/${entrantID}", "SCAN QR CODE", navController)
                 Spacer(modifier = Modifier.height(16.dp))
                 EntrantHomeButton(
                     "POLICY AND GUIDELINES",
                     "PoliciesAndGuidelines",
                     "POLICY AND GUIDELINES",
-                    navController,
-                    false
+                    navController
                 )
 
                 if (adminPrivileges) {
@@ -117,8 +95,7 @@ class MainEntrantMenu(){
                         "SWITCH MODES",
                         "AdminSwitchModes/$entrantID",
                         "switchModesButton",
-                        navController,
-                        false
+                        navController
                     )
                 }
             }
@@ -137,39 +114,32 @@ class MainEntrantMenu(){
         name: String,
         destination: String,
         testTag: String,
-        navController: NavController,
-        needsNotif: Boolean
+        navController: NavController
     ) {
-        Box{
-            Button(
-                onClick = {
-                    navController.navigate(destination)
-                },
-                shape = RoundedCornerShape(10.dp),
-                modifier = Modifier
-                    .testTag(testTag) // for UI testing
-                    .width(250.dp)
-                    .height(85.dp)
+
+        Button(
+            onClick = {
+                navController.navigate(destination)
+            },
+            shape = RoundedCornerShape(10.dp),
+            modifier = Modifier
+                .testTag(testTag) // for UI testing
+                .width(250.dp)
+                .height(85.dp)
+        ) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Text(name)
-                }
-            }
-
-            if (needsNotif) {
-                Icon(
-                    imageVector = Icons.Default.Notifications,
-                    contentDescription = "Edit",
-                    modifier = Modifier.size(70.dp).padding(20.dp).align(Alignment.CenterEnd),
-                    tint = MaterialTheme.colorScheme.error
-                )
+                Text(name)
             }
         }
+    }
 
-
-
+    @Preview(showBackground = true)
+    @Composable
+    fun EntrantMenuScreenPreview() {
+        val navController = rememberNavController()
+        val entrantID = "123"
+        EntrantMenuScreen(navController, entrantID)
     }
 }

@@ -93,13 +93,6 @@ class BallinApp() {
         val reviewList = remember { ReviewList() }
         val ratingList = remember{ RatingList() }
 
-        val notif = { id: String ->
-            lotteryList.getEntrantLotteries(id).any { lottery ->
-                ((id in lottery.winners && id !in lottery.bookedWinners) || id in lottery.losers) && entrantList.getNotificationPermissions(id)
-            }
-        }
-
-
         var currentEntrant by remember {
             mutableStateOf<Entrant?>(null)
         }
@@ -579,16 +572,9 @@ class BallinApp() {
             composable("EntrantMenu/{EntrantID}") {
                 val entrantIDString = it.arguments!!.getString("EntrantID")
                 currentEntrant = entrantList.getEntrant(entrantIDString!!)
-                mainEntrantMenu.EntrantMenuScreen(
-                    navController,
-                    entrantIDString,
-                    needsNotif = notif(entrantIDString))
-                val hasAdminPrivileges = (adminList.getAdmin(entrantIDString) != null)
-                mainEntrantMenu.EntrantMenuScreen(
-                    navController,
-                    entrantIDString,
-                    hasAdminPrivileges,
-                    needsNotif = notif(entrantIDString))
+                mainEntrantMenu.EntrantMenuScreen(navController, entrantIDString!!)
+                val hasAdminPrivileges = (adminList.getAdmin(entrantIDString!!) != null)
+                mainEntrantMenu.EntrantMenuScreen(navController, entrantIDString!!, hasAdminPrivileges)
             }
 
             composable("AdminSwitchModes/{AdminID}") {
@@ -607,6 +593,10 @@ class BallinApp() {
                 )
             }
 
+            composable("MainEntrantMenu") {
+                mainEntrantMenu.EntrantMenuScreen(navController, "")
+            }
+
             composable("EntrantBrowseReservations") {
                 val entrant = currentEntrant
                 if (entrant != null) {
@@ -620,8 +610,7 @@ class BallinApp() {
                         },
                         onDeclineWinning = { lottery, entrant ->
                             lotteryList.remWinner(lottery, entrant)
-                        },
-                        needsNotifIcon = { needsNotif -> notif }
+                        }
                     )
                 }
             }
