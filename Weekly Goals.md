@@ -96,5 +96,4 @@ Leighan: still finishing up admin side - switch modes, reporting system and seei
 
 Nick: will test the implemented filter by dates, will start on notifications for entrants (prob during weekend)
 
-
-
+Salix: I plan to implement the owner sent notifications, the reservation confirm/cancel notifications, bug fixes, storyboard updates
