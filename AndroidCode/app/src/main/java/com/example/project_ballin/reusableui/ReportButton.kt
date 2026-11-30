@@ -1,7 +1,11 @@
 package com.example.project_ballin.reusableui
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -46,6 +50,38 @@ class GeneralReportButton {
             )
         ){
             Text(label)
+        }
+    }
+
+    /**
+     * A small flag icon that allows the user to report something,
+     * for tight spots like the top bar. Goes to the same report screen as ReportButton.
+     *
+     * @param subjectReport the subject of the report
+     * @param clickedID the ID of the clicked item that is being reported
+     * @param navController the navController Object
+     * @param testTag the button's tag for UI testing
+     */
+    @Composable
+    fun ReportIconButton(
+        subjectReport: String,
+        clickedID: String,
+        navController: NavController,
+        testTag: String = "reportIconButton"
+    ) {
+        IconButton(
+            onClick = {
+                navController.navigate(
+                    "UserReportScreen/${subjectReport}/${clickedID}"
+                )
+            },
+            modifier = Modifier.testTag(testTag)
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Flag,
+                contentDescription = "Report",
+                tint = MaterialTheme.colorScheme.error
+            )
         }
     }
 }

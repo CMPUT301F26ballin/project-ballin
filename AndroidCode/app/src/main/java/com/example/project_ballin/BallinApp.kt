@@ -290,7 +290,9 @@ class BallinApp() {
                             content = messageContent,
                             dateSent = System.currentTimeMillis()
                         ))},
-                    onGetMessages = {senderID, receiverID -> messageList.getMessagesBetween(senderID, receiverID)}
+                    onGetMessages = {senderID, receiverID -> messageList.getMessagesBetween(senderID, receiverID)},
+                    // For the report button: the person being messaged is an entrant unless they're only in the owner list
+                    receiverRole = if (user != null) "Entrant" else "Owner"
                     )
 
 
