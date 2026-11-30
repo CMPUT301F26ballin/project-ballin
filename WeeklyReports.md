@@ -81,6 +81,8 @@ yuming: add image test, put in report button
 
 Mies: Worked on how past and current reservations and lotteries are displayed to users, and user interactions with them
 
+Peter: Added QR code functionality and scanning (Needs testing), I added map functionality to choose locations (It has a small scroll bug). Added ability to view current, past, and cancelled reservations
+
 # Week 7:
 
 Nick: in-app notifications freshened up the UI for search bar, all filters working and now more compact. 
@@ -92,3 +94,5 @@ Leighan: Finished the deletion of ratings,reviews and campsite owners who violat
 Salix: Finished sending notifications, refined lottery screens, added new storyboard
 
 yuming: add qr code to so it can be displayed, add report buttons, add tests to report button, clear issues
+
+Peter: Fixed QR bugs and map bugs. Implemented messaging system, implemented notifications seen on Phone menu, Updated test cases and created new ones, Updated Owner elements on UML. Updated User campsite and User message scenarios to better reflect UI. Updated Ui Mockup to better reflect new UI
