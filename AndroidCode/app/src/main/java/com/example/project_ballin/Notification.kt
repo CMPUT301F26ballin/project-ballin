@@ -31,4 +31,12 @@ class Notification (
         val df = DateFormat.getDateInstance(dateFormat, Locale.getDefault())
         return df.format(Date(this.dateSent))
     }
+
+}
+fun hasUnseenNotifications(
+    notifications: List<Notification>,
+    entrantID: String,
+    lastSeen: Long
+): Boolean {
+    return notifications.any { it.recipientID == entrantID && it.dateSent > lastSeen }
 }

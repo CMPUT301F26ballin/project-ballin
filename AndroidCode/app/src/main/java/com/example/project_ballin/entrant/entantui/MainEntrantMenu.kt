@@ -56,7 +56,9 @@ class MainEntrantMenu(){
     fun EntrantMenuScreen(navController: NavController,
                           entrantID: String,
                           adminPrivileges: Boolean = false,
-                          needsNotif: Boolean) {
+                          needsNotif: Boolean,
+                          hasUnseenNotifs: Boolean = false
+    ) {
 
         val entrantList = remember { EntrantList() }
         val entrant = entrantList.getEntrant(entrantID)
@@ -110,7 +112,7 @@ class MainEntrantMenu(){
                     "EntrantNotificationListScreen/${entrantID}",
                     "MY NOTIFICATIONS",
                     navController,
-                    false
+                    hasUnseenNotifs
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 EntrantHomeButton(
