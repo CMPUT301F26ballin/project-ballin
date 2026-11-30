@@ -219,9 +219,17 @@ class SearchBar(){
                 Text(
                     text = "Max Number of Guests: ${campsite.occupancy}",
                 )
-                Text(
-                    text = "Rating: ${campsite.rating}/5",
-                )
+                if (campsite.rating == null){
+                    Text(
+                        text = "Rating: No Rating",
+                    )
+                }
+                else{
+                    Text(
+                        text = "Rating: ${campsite.rating}/5",
+                    )
+                }
+
             }
         }
     }

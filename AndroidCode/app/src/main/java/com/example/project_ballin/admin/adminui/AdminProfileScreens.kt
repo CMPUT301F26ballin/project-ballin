@@ -100,8 +100,6 @@ class AdminProfilesScreens {
         var query by rememberSaveable { mutableStateOf("") }
         val results = profiles.filter { it.matchesSearch(query) }
 
-
-
         if (profiles.isEmpty()) {
             Box(
                 modifier = Modifier.fillMaxSize().padding(16.dp),
@@ -127,7 +125,7 @@ class AdminProfilesScreens {
                         modifier = Modifier.fillMaxSize().padding(16.dp).testTag("profileList"),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        items(results, key = { it.userID }) { profile ->
+                        items(results, key = { "${it.userID}_${it.role}" }) { profile ->
                             ProfileItem(
                                 profile = profile,
                                 onClick = { onProfileClick(profile) },

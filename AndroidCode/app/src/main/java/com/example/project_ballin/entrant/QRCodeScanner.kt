@@ -96,9 +96,11 @@ class QRCodeScanner(){
                         }
                     }
 
-                    Row(modifier = Modifier.fillMaxWidth()){
+                    Row(modifier = Modifier.fillMaxWidth()
+                    ) {
                         Button(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth()
+                                .padding(16.dp),
                             onClick = {
                                 openCam = true
                             }) {
@@ -110,10 +112,12 @@ class QRCodeScanner(){
 
                     Row(modifier = Modifier.fillMaxWidth()){
                         Button(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth()
+                                .padding(16.dp),
                             onClick = {
                                 if(foundQR){ navController.navigate("CampsiteDetailScreen/$qrCodeResult/$userID") }
-                            }
+                            },
+                            enabled = foundQR
                         )
                         {
                             if(foundQR){ Text("Go to Campsite") }

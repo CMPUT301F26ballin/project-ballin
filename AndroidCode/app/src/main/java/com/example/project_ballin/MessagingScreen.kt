@@ -94,6 +94,8 @@ class MessagingScreen {
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     itemsIndexed(messages){index, message ->
+                        Spacer(modifier = Modifier.height(8.dp))
+
                         if(message.senderID == senderID){
                             Row(modifier = Modifier
                                 .fillMaxWidth(),
