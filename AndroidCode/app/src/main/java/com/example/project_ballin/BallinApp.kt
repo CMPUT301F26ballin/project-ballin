@@ -144,6 +144,9 @@ class BallinApp() {
                     navController, ownerIDString,
                     hasAdminPrivileges,
                     checkOverdueLotteries = {
+                        //val entrantIDsNotifsEnabled = entrantList.entrants.filter{
+                            //entrant -> entrant.notificationPermission == true
+                        //}
                         val drawn = LotteryDrawer().checkOverdueLotteries(
                             lotteryList.getAllLotteries()
                         ) { msg, lotteryID, ids ->
@@ -570,9 +573,23 @@ class BallinApp() {
             composable("EntrantMenu/{EntrantID}") {
                 val entrantIDString = it.arguments!!.getString("EntrantID")
                 currentEntrant = entrantList.getEntrant(entrantIDString!!)
-                mainEntrantMenu.EntrantMenuScreen(navController, entrantIDString!!)
+                mainEntrantMenu.EntrantMenuScreen(navController, entrantIDString!!,
+                    checkOverdueLotteries = {
+                    val drawn = LotteryDrawer().checkOverdueLotteries(
+                        lotteryList.getAllLotteries()
+                    ) { msg, lotteryID, ids ->
+                        notificationList.sendToEntrants(msg, lotteryID, ids) }
+                    drawn.forEach { lotteryList.updateLottery(it, it)}
+                })
                 val hasAdminPrivileges = (adminList.getAdmin(entrantIDString!!) != null)
-                mainEntrantMenu.EntrantMenuScreen(navController, entrantIDString!!, hasAdminPrivileges)
+                mainEntrantMenu.EntrantMenuScreen(navController, entrantIDString!!, hasAdminPrivileges,
+                    checkOverdueLotteries = {
+                        val drawn = LotteryDrawer().checkOverdueLotteries(
+                            lotteryList.getAllLotteries()
+                        ) { msg, lotteryID, ids ->
+                            notificationList.sendToEntrants(msg, lotteryID, ids) }
+                        drawn.forEach { lotteryList.updateLottery(it, it)}
+                    })
             }
 
             composable("AdminSwitchModes/{AdminID}") {
@@ -592,7 +609,14 @@ class BallinApp() {
             }
 
             composable("MainEntrantMenu") {
-                mainEntrantMenu.EntrantMenuScreen(navController, "")
+                mainEntrantMenu.EntrantMenuScreen(navController, "",
+                    checkOverdueLotteries = {
+                        val drawn = LotteryDrawer().checkOverdueLotteries(
+                            lotteryList.getAllLotteries()
+                        ) { msg, lotteryID, ids ->
+                            notificationList.sendToEntrants(msg, lotteryID, ids) }
+                        drawn.forEach { lotteryList.updateLottery(it, it)}
+                    })
             }
 
             composable("EntrantBrowseReservations") {

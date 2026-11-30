@@ -34,9 +34,18 @@ class MainEntrantMenu(){
      *
      * @param navController the navigation controller for the app
      */
-    @Composable
-    fun EntrantMenuScreen(navController: NavController, entrantID: String, adminPrivileges: Boolean = false) {
 
+    @Composable
+    fun EntrantMenuScreen(
+        navController: NavController,
+        entrantID: String,
+        adminPrivileges: Boolean = false,
+        checkOverdueLotteries: () -> Unit) {
+
+        // check for overdue lotteries to draw
+        LaunchedEffect(Unit) {
+            checkOverdueLotteries()
+        }
         val entrantList = remember { EntrantList() }
         val entrant = entrantList.getEntrant(entrantID)
         val firstName = entrant?.firstName ?: ""
@@ -140,6 +149,6 @@ class MainEntrantMenu(){
     fun EntrantMenuScreenPreview() {
         val navController = rememberNavController()
         val entrantID = "123"
-        EntrantMenuScreen(navController, entrantID)
+        EntrantMenuScreen(navController, entrantID, checkOverdueLotteries = {})
     }
 }
