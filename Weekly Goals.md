@@ -7,14 +7,20 @@
 # Week 1 :
 yuming7: part of story mockup(admin), most of UML(admin), half of crc card(admin), half of backlog/risk management(admin).
 
+nick: entrant UI mockup
+
 # Week 2 :
 Yuming: refined admin crc cards
+
+Nick: refined entrant UI mockup 
 
 # Week 3 :
 
 Peter:  I plan to implement the Campsite List; being able to add and update campsite listings with at least most of the details.
 
 yuming: doing admin class, doing profile class, profile list class, admin profile screen, confirm delete dialog, browse and remove profile
+
+Nick: making the topAppbar from the UI mockup (profile and back button)
 
 # Week 4 : 
 

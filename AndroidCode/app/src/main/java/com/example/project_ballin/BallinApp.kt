@@ -93,6 +93,13 @@ class BallinApp() {
         val reviewList = remember { ReviewList() }
         val ratingList = remember{ RatingList() }
 
+        val notif = { id: String ->
+            lotteryList.getEntrantLotteries(id).any { lottery ->
+                ((id in lottery.winners && id !in lottery.bookedWinners) || id in lottery.losers) && entrantList.getNotificationPermissions(id)
+            }
+        }
+
+
         var currentEntrant by remember {
             mutableStateOf<Entrant?>(null)
         }
@@ -293,7 +300,9 @@ class BallinApp() {
                             content = messageContent,
                             dateSent = System.currentTimeMillis()
                         ))},
-                    onGetMessages = {senderID, receiverID -> messageList.getMessagesBetween(senderID, receiverID)}
+                    onGetMessages = {senderID, receiverID -> messageList.getMessagesBetween(senderID, receiverID)},
+                    // For the report button: the person being messaged is an entrant unless they're only in the owner list
+                    receiverRole = if (user != null) "Entrant" else "Owner"
                     )
 
 
@@ -573,23 +582,16 @@ class BallinApp() {
             composable("EntrantMenu/{EntrantID}") {
                 val entrantIDString = it.arguments!!.getString("EntrantID")
                 currentEntrant = entrantList.getEntrant(entrantIDString!!)
-                mainEntrantMenu.EntrantMenuScreen(navController, entrantIDString!!,
-                    checkOverdueLotteries = {
-                    val drawn = LotteryDrawer().checkOverdueLotteries(
-                        lotteryList.getAllLotteries()
-                    ) { msg, lotteryID, ids ->
-                        notificationList.sendToEntrants(msg, lotteryID, ids) }
-                    drawn.forEach { lotteryList.updateLottery(it, it)}
-                })
-                val hasAdminPrivileges = (adminList.getAdmin(entrantIDString!!) != null)
-                mainEntrantMenu.EntrantMenuScreen(navController, entrantIDString!!, hasAdminPrivileges,
-                    checkOverdueLotteries = {
-                        val drawn = LotteryDrawer().checkOverdueLotteries(
-                            lotteryList.getAllLotteries()
-                        ) { msg, lotteryID, ids ->
-                            notificationList.sendToEntrants(msg, lotteryID, ids) }
-                        drawn.forEach { lotteryList.updateLottery(it, it)}
-                    })
+                mainEntrantMenu.EntrantMenuScreen(
+                    navController,
+                    entrantIDString,
+                    needsNotif = notif(entrantIDString))
+                val hasAdminPrivileges = (adminList.getAdmin(entrantIDString) != null)
+                mainEntrantMenu.EntrantMenuScreen(
+                    navController,
+                    entrantIDString,
+                    hasAdminPrivileges,
+                    needsNotif = notif(entrantIDString))
             }
 
             composable("AdminSwitchModes/{AdminID}") {
@@ -608,17 +610,6 @@ class BallinApp() {
                 )
             }
 
-            composable("MainEntrantMenu") {
-                mainEntrantMenu.EntrantMenuScreen(navController, "",
-                    checkOverdueLotteries = {
-                        val drawn = LotteryDrawer().checkOverdueLotteries(
-                            lotteryList.getAllLotteries()
-                        ) { msg, lotteryID, ids ->
-                            notificationList.sendToEntrants(msg, lotteryID, ids) }
-                        drawn.forEach { lotteryList.updateLottery(it, it)}
-                    })
-            }
-
             composable("EntrantBrowseReservations") {
                 val entrant = currentEntrant
                 if (entrant != null) {
@@ -632,7 +623,8 @@ class BallinApp() {
                         },
                         onDeclineWinning = { lottery, entrant ->
                             lotteryList.remWinner(lottery, entrant)
-                        }
+                        },
+                        needsNotifIcon = { needsNotif -> notif }
                     )
                 }
             }

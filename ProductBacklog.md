@@ -21,11 +21,11 @@
 - Story Points: 3
 - Risk: Low
 
-**US 01.01.06 As an entrant, I want to join an active lottery from the campsite details screen.** 
+**US 01.01.06 As an entrant, I want to join an active lottery from the campsite details screen.**✅ 
 - Story Points: 1
 - Risk: Low
 
-**US 01.02.01 As an entrant, I want to join the waiting list for a campsite lottery.** 
+**US 01.02.01 As an entrant, I want to join the waiting list for a campsite lottery.**✅ 
 - Story Points: 3
 - Risk: Low
 
@@ -41,11 +41,11 @@
 - Story Points: 5
 - Risk: Medium
 
-**US 01.04.01 As an entrant, if I win the lottery, I want to see available dates that I can reserve the campsite for.** 
+**US 01.04.01 As an entrant, if I win the lottery, I want to see available dates that I can reserve the campsite for.**✅
 - Story Points: 8
 - Risk: Low
 
-**US 01.04.02 As an entrant, if I win a multiple campsite lottery, I want to choose which campsite to reserve and which dates I want.** 
+**US 01.04.02 As an entrant, if I win a multiple campsite lottery, I want to choose which campsite to reserve and which dates I want.** ✅
 - Story Points: 8
 - Risk: Low
 
@@ -53,7 +53,7 @@
 - Story Points: 5
 - Risk: Low
 
-**US 01.05.01 As an entrant, I want to receive confirmation of my campsite reservation.**
+**US 01.05.01 As an entrant, I want to receive confirmation of my campsite reservation.**✅
 - Story Points: 3
 - Risk: Low
 
@@ -65,11 +65,11 @@
 - Story Points: 3
 - Risk: Low
 
-**US 01.06.02 As an entrant, I want to view a list of my past reservations.** 
+**US 01.06.02 As an entrant, I want to view a list of my past reservations.**✅ 
 - Story Points: 3
 - Risk: Low
 
-**US 01.07.01 As an entrant, I want to cancel my campsite reservation.** 
+**US 01.07.01 As an entrant, I want to cancel my campsite reservation.**✅
 - Story Points: 3
 - Risk: Low
 
@@ -101,19 +101,19 @@
 - Story Points: 1
 - Risk: Low
 
-**US 01.12.01 As an entrant, I want to view campsite details by scanning the promotional QR code.**
+**US 01.12.01 As an entrant, I want to view campsite details by scanning the promotional QR code.**✅
 - Story Points: 13
 - Risk: High
 
-**US 01.13.01 As an entrant, I want to give a rating for a campsite.**
+**US 01.13.01 As an entrant, I want to give a rating for a campsite.**✅
 - Story Points: 5
 - Risk: Low
 
-**US 01.13.02 As an entrant, I want to post a review for a campsite.**
+**US 01.13.02 As an entrant, I want to post a review for a campsite.**✅
 - Story Points: 5
 - Risk: Medium
 
-**US 01.14.01 As an entrant, I want to message the campsite owner for a reservation that I have.**
+**US 01.14.01 As an entrant, I want to message the campsite owner for a reservation that I have.**✅
 - Story Points: 5
 - Risk: Medium  
 
@@ -134,7 +134,7 @@
 - Story Points: 2  
 - Risk: Medium
 
-**US 02.02.01 As a campsite owner, I want the system to generate a unique QR code that links to the campsite details.**  
+**US 02.02.01 As a campsite owner, I want the system to generate a unique QR code that links to the campsite details.**✅ 
 - Story Points: 3  
 - Risk: High  
 
@@ -162,7 +162,7 @@
 - Story Points: 1 
 - Risk: High
 
-**US 02.04.06 As a campsite owner, I want to update my campsite lottery listing.**  
+**US 02.04.06 As a campsite owner, I want to update my campsite lottery listing.**✅  
 - Story Points: 3 
 - Risk: Medium
 
@@ -170,47 +170,47 @@
 - Story Points: 1 
 - Risk: Low
 
-**US 02.05.01 As a campsite owner, I want the system to automatically draw winners after the registration period ends.**  
+**US 02.05.01 As a campsite owner, I want the system to automatically draw winners after the registration period ends.**✅
 - Story Points: 5 
 - Risk: High
 
-**US 02.06.01 As a campsite owner, I want to view the currently booked dates for my campsite**  
+**US 02.06.01 As a campsite owner, I want to view the currently booked dates for my campsite**✅  
 - Story Points: 2
 - Risk: High
 
-**US 02.07.01 As a campsite owner, I want to view a list of active reservations.**  
+**US 02.07.01 As a campsite owner, I want to view a list of active reservations.**✅  
 - Story Points: 2 
 - Risk: Medium
 
-**US 02.07.02 As a campsite owner, I want to view a list of past reservations.**  
+**US 02.07.02 As a campsite owner, I want to view a list of past reservations.**✅  
 - Story Points: 2 
 - Risk: Low
 
-**US 02.07.03 As a campsite owner, I want to view a list of cancelled reservations.**  
+**US 02.07.03 As a campsite owner, I want to view a list of cancelled reservations.**✅
 - Story Points: 2 
 - Risk: Low
 
-**US 02.08.01 As a campsite owner, I want to reject a reservation.**  
+**US 02.08.01 As a campsite owner, I want to reject a reservation.**✅
 - Story Points: 2 
 - Risk: Medium  
 
-**US 02.09.01 As a campsite owner, I want to view a list of entrants who have joined the waitlist for my campsite lottery.**  
+**US 02.09.01 As a campsite owner, I want to view a list of entrants who have joined the waitlist for my campsite lottery.**✅
 - Story Points: 3
 - Risk: Medium
 
-**US 02.10.01 As a campsite owner, I want to send notifications to entrants who have joined the waitlist for my campsite lottery.**  
+**US 02.10.01 As a campsite owner, I want to send notifications to entrants who have joined the waitlist for my campsite lottery.**✅ 
 - Story Points: 3
 - Risk: Medium
 
-**US 02.10.02 As a campsite owner, I want to view a list of all notifications I have sent.**  
+**US 02.10.02 As a campsite owner, I want to view a list of all notifications I have sent.**✅  
 - Story Points: 3
 - Risk: Low
 
-**US 02.11.01 As a campsite owner, I want entrants to confirm that they have read the campsite rules and policies before confirming their reservation.**  
+**US 02.11.01 As a campsite owner, I want entrants to confirm that they have read the campsite rules and policies before confirming their reservation.**✅ 
 - Story Points: 1
 - Risk: Low
 
-**US 02.12.01 As a campsite owner, I want to message a user who is reserving my campsite.**  
+**US 02.12.01 As a campsite owner, I want to message a user who is reserving my campsite.**✅
 - Story Points: 5
 - Risk: Medium  
 
@@ -303,11 +303,11 @@
 - Story Points: 2
 - Risk: Low
 
-**US 03.08.01 As an admin, I want to remove campsite ratings that violate app policy.**
+**US 03.08.01 As an admin, I want to remove campsite ratings that violate app policy.**✅
 - Story Points: 3
 - Risk Medium
 
-**US 03.08.02 As an admin, I want to remove campsite reviews that violate app policy.**
+**US 03.08.02 As an admin, I want to remove campsite reviews that violate app policy.**✅
 - Story Points: 3
 - Risk Medium
 
