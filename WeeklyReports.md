@@ -79,6 +79,8 @@ Nick: Finished implementing profile pictures, should finish filter by dates soon
 
 yuming: add image test, put in report button 
 
+Mies: Worked on how past and current reservations and lotteries are displayed to users, and user interactions with them
+
 # Week 7:
 
 Nick: in-app notifications freshened up the UI for search bar, all filters working and now more compact. 
