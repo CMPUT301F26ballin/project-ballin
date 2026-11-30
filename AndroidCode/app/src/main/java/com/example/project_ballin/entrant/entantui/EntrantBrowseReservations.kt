@@ -43,7 +43,6 @@ class EntrantBrowseReservations{
      * @param getLotteries a lambda function that returns a list of lotteries
      * @param onLeaveLottery a lambda function that leaves a lottery
      * @param onDeclineWinning a lambda function that declines a winning lottery
-     * @param needsNotifIcon a lambda function that decides whether notification icon is shown
      */
     @Composable
     fun BrowseReservations (
