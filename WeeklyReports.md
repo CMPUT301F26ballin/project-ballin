@@ -85,7 +85,7 @@ Mies: Worked on how past and current reservations and lotteries are displayed to
 
 Nick: in-app notifications freshened up the UI for search bar, all filters working and now more compact. 
 
-Mies: made ratings screens, booking confirmation screen, bug fixes with lotteries and reservations showing up in wrong places, and did a bunch of ui fixes/changes throughout the whole app, such as the campsite detail screen. I made tests for the entrant side of the app as well
+Mies: made ratings screens, booking confirmation screen, bug fixes with lotteries and reservations showing up in wrong places, and did a bunch of ui fixes/changes throughout the whole app, such as the campsite detail screen. I made tests for the entrant side of the app as well, worked on the UML
 
 Leighan: Finished the deletion of ratings,reviews and campsite owners who violate the app policy. Refined the admin UI. Fixed bugs from admin side - switching modes feature, etc.
 
