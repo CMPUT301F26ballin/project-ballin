@@ -20,6 +20,8 @@ Nick: refined entrant UI mockup
 
 Peter: I plan to add to further refine the product backlog and UI mockup, work on the user scenario documents, and help with the CRC cards
 
+Mies: Going to finish up entrant CRC cards work on entrant storyboard
+
 # Week 3 :
 
 Peter:  I plan to implement the Campsite List; being able to add and update campsite listings with at least most of the details.
@@ -27,6 +29,8 @@ Peter:  I plan to implement the Campsite List; being able to add and update camp
 yuming: doing admin class, doing profile class, profile list class, admin profile screen, confirm delete dialog, browse and remove profile
 
 Nick: making the topAppbar from the UI mockup (profile and back button)
+
+Mies: Going to work on backend classes such as entrant, lottery, and lotteryList
 
 # Week 4 : 
 
@@ -39,6 +43,8 @@ Leighan: notifications browsing and deletion, implementing UI testing for admin 
 Salix: Lottery creation and editing screens
 
 Nick: searching for campsites + filters
+
+Mies: Going to do the view reservations pages, as well as make a date picker to make bookings. I also have to redo how the users are stored. Will also make tests for Entrant items. 
 
 # Week 5 :  
 
