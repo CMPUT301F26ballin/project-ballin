@@ -621,7 +621,8 @@ class BallinApp() {
                     navController,
                     entrantIDString,
                     needsNotif = notif(entrantIDString),
-                    hasUnseenNotifs = notifBell(entrantIDString)
+                    hasUnseenNotifs = notifBell(entrantIDString),
+                    onGetUnseenNotifs = {notificationList.getUnseenNotifs(it, entrantList.getEntrant(it)?.lastNotifsSeen!! )}
                 )
                 val hasAdminPrivileges = (adminList.getAdmin(entrantIDString) != null)
                 mainEntrantMenu.EntrantMenuScreen(
@@ -629,7 +630,8 @@ class BallinApp() {
                     entrantIDString,
                     hasAdminPrivileges,
                     needsNotif = notif(entrantIDString),
-                    hasUnseenNotifs = notifBell(entrantIDString)
+                    hasUnseenNotifs = notifBell(entrantIDString),
+                    onGetUnseenNotifs = {notificationList.getUnseenNotifs(it, entrantList.getEntrant(it)?.lastNotifsSeen!! )}
                 )
             }
 

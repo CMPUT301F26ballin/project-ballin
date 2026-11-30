@@ -130,4 +130,8 @@ class NotificationList (
 
     fun hasUnseenNotifs(entrantID: String, lastSeen: Long): Boolean =
         _notifications.any { it.recipientID == entrantID && it.dateSent > lastSeen }
+
+    fun getUnseenNotifs(entrantID: String, lastSeen: Long): List<Notification> =
+        _notifications.filter { it.recipientID == entrantID && it.dateSent > lastSeen }
+
 }

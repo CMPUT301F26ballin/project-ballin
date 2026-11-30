@@ -24,12 +24,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.*
 import androidx.navigation.compose.*
 import com.example.project_ballin.EntrantList
+import com.example.project_ballin.Notification
+import com.example.project_ballin.NotificationBuilder
 import com.example.project_ballin.reusableui.TopAppBar
+import okhttp3.internal.notify
 
 /**
  * The main menu for entrants logging into the app.
@@ -57,12 +61,31 @@ class MainEntrantMenu(){
                           entrantID: String,
                           adminPrivileges: Boolean = false,
                           needsNotif: Boolean,
-                          hasUnseenNotifs: Boolean = false
+                          hasUnseenNotifs: Boolean = false,
+                          onGetUnseenNotifs: (String) -> List<Notification>
     ) {
 
         val entrantList = remember { EntrantList() }
         val entrant = entrantList.getEntrant(entrantID)
         val firstName = entrant?.firstName ?: ""
+        val notifBuilder = NotificationBuilder()
+        var notifsSent by remember {mutableStateOf(false)}
+
+        if(!notifsSent){
+            val unseenNotifs = onGetUnseenNotifs(entrantID)
+            var ID = 0
+            unseenNotifs.forEach { notif->
+                val builder = notifBuilder.BuildNotif("You have a new notification!", notif.content,ID.toString())
+                notifBuilder.CreateNotifChannel(
+                    context = LocalContext.current,
+                    channelID = ID.toString()
+                )
+                notifBuilder.Notify(ID, LocalContext.current, builder)
+
+
+            }
+            notifsSent = true
+        }
 
         TopAppBar(
             navController,
