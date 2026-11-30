@@ -33,11 +33,11 @@
 - Story Points: 3
 - Risk: Low
 
-**US 01.03.01 As an entrant, I want to receive a notification when I win the campsite lottery.**
+**US 01.03.01 As an entrant, I want to receive a notification when I win the campsite lottery.**✅
 - Story Points: 5
 - Risk: Medium
 
-**US 01.03.02 As an entrant, I want to receive a notification when I lose the campsite lottery.**
+**US 01.03.02 As an entrant, I want to receive a notification when I lose the campsite lottery.**✅
 - Story Points: 5
 - Risk: Medium
 
@@ -57,7 +57,7 @@
 - Story Points: 3
 - Risk: Low
 
-**US 01.05.02 As an entrant, I want to receive reservation by notification or downloadable CSV.**
+**US 01.05.02 As an entrant, I want to receive reservation by notification or downloadable CSV.**✅
 - Story Points: 8
 - Risk: Medium
 
@@ -73,7 +73,7 @@
 - Story Points: 3
 - Risk: Low
 
-**US 01.07.02 As an entrant, I want to receive confirmation of my campsite cancellation by notification or downloadable CSV.**
+**US 01.07.02 As an entrant, I want to receive confirmation of my campsite cancellation by notification or downloadable CSV.**✅
 - Story Points: 8
 - Risk: Medium
 
@@ -93,7 +93,7 @@
 - Story Points: 8
 - Risk: Medium
 
-**US 01.10.01 As an entrant, I want to opt out of receiving notifications.** 
+**US 01.10.01 As an entrant, I want to opt out of receiving notifications.** ✅
 - Story Points: 3
 - Risk: Low
 
