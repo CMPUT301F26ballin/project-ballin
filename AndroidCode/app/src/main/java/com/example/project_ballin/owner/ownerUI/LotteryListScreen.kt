@@ -76,17 +76,6 @@ class LotteryListScreen() {
                             NewLotteryButton(navController, ownerID)
                         }
                     }
-                    if (lotteries.isEmpty()) {
-                        item() {
-                            Box(
-                                modifier = Modifier.fillMaxSize(),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text("No active lotteries",
-                                    fontWeight = FontWeight.Bold)
-                            }
-                        }
-                    }
 
                     item() {
                             Text("My Lotteries",
