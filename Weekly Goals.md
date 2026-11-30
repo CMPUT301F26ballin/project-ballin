@@ -11,6 +11,8 @@ nick: entrant UI mockup
 
 Peter: I will add user stories to the product backlog and begin the entrant UI mockup
 
+Mies: Going to do  entrant backlog/risk management, and start on the entrant CRC cards
+
 # Week 2 :
 Yuming: refined admin crc cards
 
