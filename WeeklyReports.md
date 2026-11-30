@@ -78,3 +78,8 @@ Leighan: Finished the violation detectors for owners, reviews and ratings.
 Nick: Finished implementing profile pictures, should finish filter by dates soon. 
 
 yuming: add image test, put in report button 
+
+# Week 7:
+
+Nick: in-app notifications freshened up the UI for search bar, all filters working and now more compact. 
+
