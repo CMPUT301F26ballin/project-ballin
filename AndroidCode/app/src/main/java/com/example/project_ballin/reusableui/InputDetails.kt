@@ -72,6 +72,7 @@ fun SelectProfileRole(
 
     val selectedRole by viewModel.selectedRole.collectAsState()
 
+
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically
@@ -186,6 +187,15 @@ fun InputDetails(
             Settings.Secure.ANDROID_ID
         ) ?: ""
     }
+
+    var notifPermission by remember { mutableStateOf(false) }
+
+    val permissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission(),
+        onResult = {isGranted ->
+            notifPermission = isGranted
+        }
+    )
 
     LaunchedEffect(deviceId, mode) {
         if (mode == "create") {
@@ -396,7 +406,14 @@ fun InputDetails(
         Switch(
             checked = uiState.enableNotifications,
             onCheckedChange = {
-                viewModel.onNotificationsChange(it)
+                notifPermission = it
+                if(notifPermission){
+                    //Must Check Permissions
+                    permissionLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                }
+
+
+                viewModel.onNotificationsChange(notifPermission)
             },
         )
         }
