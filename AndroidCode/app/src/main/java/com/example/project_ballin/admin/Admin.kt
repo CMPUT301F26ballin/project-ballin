@@ -28,6 +28,7 @@ data class Admin(
     override val deviceId: String = "",
     override var profilePic: String = "",
     override val userID: String = Uuid.random().toString(),
+    override var enableNotifications: Boolean = true,
     ): User{
     override fun updateDetails(
         firstName: String,
@@ -35,14 +36,16 @@ data class Admin(
         phoneNum: String,
         email: String,
         profilePic: String,
-        deviceId: String
+        deviceId: String,
+        enableNotifications: Boolean
     ): Admin = copy(
         firstName = firstName,
         lastName = lastName,
         phoneNum = phoneNum,
         email = email,
         profilePic = profilePic,
-        deviceId = deviceId
+        deviceId = deviceId,
+        enableNotifications = enableNotifications
     )
     override fun deleteProfile() {
         AdminList().deleteAdmin(this)

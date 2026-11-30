@@ -387,8 +387,10 @@ fun InputDetails(
             Text("Receive Notifications")
 
         Switch(
-            checked = true,
-            onCheckedChange = { /*TODO*/ },
+            checked = uiState.enableNotifications,
+            onCheckedChange = {
+                viewModel.onNotificationsChange(it)
+            },
         )
         }
         Spacer(modifier = Modifier.height(8.dp))
