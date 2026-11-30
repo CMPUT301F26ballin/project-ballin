@@ -12,7 +12,7 @@ import kotlin.uuid.Uuid
 /**
  * A class that stores all the information of an entrant
  *
- * Entrants have a name, phone number, email, device ID, profile picture, and app policy.
+ * Entrants have a name, phone number, email, device ID, profile picture, enable notifications, and last notifs seen.
  *
  * @property firstName the name of the entrant
  * @property lastName the last name of the entrant
@@ -22,6 +22,7 @@ import kotlin.uuid.Uuid
  * @property profilePic the profile picture of the entrant
  * @property userID the user ID of the entrant
  * @property notificationPermission the notification permission state of the entrant
+ * @property lastNotifsSeen the last time the entrant saw notifications
  *
  */
 

@@ -18,16 +18,17 @@ import com.example.project_ballin.reusableui.UserDetailModel
 import kotlin.uuid.Uuid
 import androidx.compose.runtime.collectAsState
 
+/**
+ *
+ * used to represent the different roles a user can select during account creation
+ *
+ */
 enum class UserRole {
     ENTRANT, OWNER, ADMIN
 }
 /**
  *
- * the first screen a user will see, need to implement something that will
- * recognize device ID
- *
- * @param navController a [NavController] to continue to enter details screen
- * @param viewModel a [UserDetailModel] to handle user details and update firebase
+ * the first screen a user will see, when they first open the app
  *
  */
 class SignUp() {

@@ -22,6 +22,12 @@ class SearchViewModel: ViewModel() {
     private val _query = MutableStateFlow("")
     val query = _query.asStateFlow()
 
+    /**
+     * changes the query text
+     *
+     * @param text the new text to set the query to
+     *
+     */
     fun onSearchTextChange(text: String) {
         _query.value = text
     }
@@ -29,6 +35,12 @@ class SearchViewModel: ViewModel() {
     private var _selectedNumOfGuests = MutableStateFlow<Int?>(null)
     var numOfGuests = _selectedNumOfGuests.asStateFlow()
 
+    /**
+     *
+     * changes the number of guests
+     *
+     * @param numFilter the new number of guests to set the query to
+     */
     fun onNumOfGuestsChange(numFilter: String) {
         _selectedNumOfGuests.value = numFilter.toIntOrNull()
     }
@@ -36,6 +48,12 @@ class SearchViewModel: ViewModel() {
     private var _selectedLocationFilter = MutableStateFlow<String?>(null)
     var locationFilter = _selectedLocationFilter.asStateFlow()
 
+    /**
+     *
+     * changes the location filter
+     *
+     * @param locationFilter the new location to set the query to
+     */
     fun onSelectedLocationFilterChange(locationFilter: String?){
         _selectedLocationFilter.value = locationFilter
     }
@@ -43,6 +61,12 @@ class SearchViewModel: ViewModel() {
     private var _selectedDateFilter = MutableStateFlow<List<Long>?>(null)
     var dateFilter = _selectedDateFilter.asStateFlow()
 
+    /**
+     *
+     * changes the date filter
+     *
+     * @param dateFilter the new date to set the query to
+     */
     fun onSelectedDateFilterChange(dateFilter: List<Long>?){
         _selectedDateFilter.value = dateFilter
     }
@@ -51,10 +75,20 @@ class SearchViewModel: ViewModel() {
 
     private val _campsites = MutableStateFlow<List<Campsite>>(emptyList())
 
+    /**
+     *
+     * updates the campsites
+     *
+     */
     fun updateCampsites(newList: List<Campsite>) {
         _campsites.value = newList
     }
 
+    /**
+     *
+     * clears the filters
+     *
+     */
     fun clearFilters(){
         _selectedNumOfGuests.value = null
         _selectedLocationFilter.value = null

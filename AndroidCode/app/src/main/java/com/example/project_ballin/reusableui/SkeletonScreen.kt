@@ -43,6 +43,9 @@ import androidx.navigation.compose.*
  *}
  * the buttons are True by default disable them by setting param to false.
  *
+ * Sources:
+ * https://developer.android.com/develop/ui/compose/components/app-bars
+ *
  * @param navController a [NavController] for the back button.
  * @param screenTitle appropiate title for screen user, auto capitalizes.
  * @param backButton  show or don't show the back button.

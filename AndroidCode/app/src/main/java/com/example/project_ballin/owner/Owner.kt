@@ -6,6 +6,22 @@ import com.example.project_ballin.User
 import com.example.project_ballin.entrant.Entrant
 import kotlin.uuid.Uuid
 
+/**
+ * A class that stores all the information of an entrant
+ *
+ * owner have a name, phone number, email, device ID, profile picture, and app policy.
+ *
+ * @property firstName the name of the entrant
+ * @property lastName the last name of the owners
+ * @property phoneNum the phone number of the owner
+ * @property email the email of the owner
+ * @property deviceId the device ID of the owner
+ * @property profilePic the profile picture of the owner
+ * @property userID the user ID of the owner
+ * @property enableNotifications the notification permission state of the owner
+ * @property campsitesOwned the list of campsites owned by the owner
+ *
+ */
 
 data class Owner(
     override var firstName: String = "",

@@ -28,6 +28,14 @@ import kotlin.collections.sorted
 
 /**
  * The important functions allowing the user to search for campsites based on a variety of factors
+ *
+ *
+ * Sources:
+ *  https://www.youtube.com/watch?v=CfL6Dl2_dAE
+ *  https://developer.android.com/develop/ui/compose/components/chip
+ *  https://dev.to/myougatheaxo/search-bar-in-compose-searchbar-filtering-debounce-554d
+ *
+ *
  * */
 class SearchBar(){
 
