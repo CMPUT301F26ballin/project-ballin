@@ -121,6 +121,10 @@ class NotificationListScreen {
     @Composable
     fun ListNotifications(navController: NavController, notifications: List<Notification>, onDelete: (Notification) -> Unit) {
         var notificationToDelete by remember {mutableStateOf<Notification?>(null)}
+        // Load the user lists once for this screen. Making new ones every time the
+        // screen redrew made it redraw forever, which froze the UI tests (timeouts).
+        val entrantList = remember { EntrantList() }
+        val ownerList = remember { OwnerList() }
 
         LazyColumn(
             modifier = Modifier
@@ -129,7 +133,8 @@ class NotificationListScreen {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             itemsIndexed(notifications) { index, notification ->
-                NotificationButtonRow(index, notification, navController, onDelete = {notificationToDelete = notification})
+                NotificationButtonRow(index, notification, navController, onDelete = {notificationToDelete = notification},
+                    entrantList = entrantList, ownerList = ownerList)
                 Spacer(modifier = Modifier.height(16.dp))
             }
         }
@@ -154,13 +159,17 @@ class NotificationListScreen {
      * @param notification the notification to show
      * @param navController the navController of the app
      * @param onDelete runs when the delete button is pressed
+     * @param entrantList the entrants, to look up the recipient's name
+     * @param ownerList the owners, to look up the recipient's name
      */
     @Composable
     fun NotificationButtonRow(
         index: Int,
         notification: Notification,
         navController: NavController,
-        onDelete: (Notification) -> Unit
+        onDelete: (Notification) -> Unit,
+        entrantList: EntrantList,
+        ownerList: OwnerList
     ) {
 
         Card(
@@ -187,8 +196,8 @@ class NotificationListScreen {
                         fontSize = 18.sp,
                         color = MaterialTheme.colorScheme.primary
                     )
-                    val entrant = EntrantList().getEntrant(notification.recipientID)
-                    val owner = OwnerList().getOwner(notification.recipientID)
+                    val entrant = entrantList.getEntrant(notification.recipientID)
+                    val owner = ownerList.getOwner(notification.recipientID)
 
                     // Trying to get name because its more useful information
                     // at a glance for admin, rather than UUID unique ID- harder to decipher

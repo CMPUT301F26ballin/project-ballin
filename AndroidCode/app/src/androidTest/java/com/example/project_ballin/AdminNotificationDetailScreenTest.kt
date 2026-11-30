@@ -3,10 +3,12 @@ package com.example.project_ballin
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.navigation.compose.rememberNavController
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.project_ballin.admin.adminui.NotificationDetailScreen
 import com.example.project_ballin.admin.adminui.NotificationListScreen
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -63,8 +65,10 @@ class AdminNotificationDetailScreenTest {
             .onNodeWithTag("removeNotification")
             .assertExists()
 
+        // The Remove button is at the bottom of the page, so scroll to it before tapping it
         composeTestRule
             .onNodeWithTag("removeNotification")
+            .performScrollTo()
             .performClick()
 
         composeTestRule
@@ -78,5 +82,8 @@ class AdminNotificationDetailScreenTest {
         composeTestRule
             .onNodeWithTag("checkNotification1")
             .assertDoesNotExist()
+
+        // The notification was actually deleted
+        assertTrue(sampleNotifications.isEmpty())
     }
 }

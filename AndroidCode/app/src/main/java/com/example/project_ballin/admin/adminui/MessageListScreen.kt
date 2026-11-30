@@ -121,6 +121,10 @@ class MessageListScreen {
     @Composable
     fun ListMessages(navController: NavController, messages: List<Message>, onDelete: (Message) -> Unit) {
         var messageToDelete by remember { mutableStateOf<Message?>(null) }
+        // Load the user lists once for this screen. Making new ones every time the
+        // screen redrew made it redraw forever, which froze the UI tests (timeouts).
+        val entrantList = remember { EntrantList() }
+        val ownerList = remember { OwnerList() }
 
         LazyColumn(
             modifier = Modifier
@@ -129,7 +133,8 @@ class MessageListScreen {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             itemsIndexed(messages) { index, message ->
-                MessageButtonRow(index, message, navController, onDelete = { messageToDelete = message })
+                MessageButtonRow(index, message, navController, onDelete = { messageToDelete = message },
+                    entrantList = entrantList, ownerList = ownerList)
                 Spacer(modifier = Modifier.height(16.dp))
             }
         }
@@ -154,13 +159,17 @@ class MessageListScreen {
      * @param message the message to show
      * @param navController the navController of the app
      * @param onDelete runs when the delete button is pressed
+     * @param entrantList the entrants, to look up the sender's name
+     * @param ownerList the owners, to look up the sender's name
      */
     @Composable
     fun MessageButtonRow(
         index: Int,
         message: Message,
         navController: NavController,
-        onDelete: (Message) -> Unit
+        onDelete: (Message) -> Unit,
+        entrantList: EntrantList,
+        ownerList: OwnerList
     ) {
         Card(
             onClick = {
@@ -186,8 +195,8 @@ class MessageListScreen {
                         color = MaterialTheme.colorScheme.primary
                     )
 
-                    val entrant = EntrantList().getEntrant(message.senderID)
-                    val owner = OwnerList().getOwner(message.senderID)
+                    val entrant = entrantList.getEntrant(message.senderID)
+                    val owner = ownerList.getOwner(message.senderID)
 
                     // Trying to get name because its more useful information
                     // at a glance for admin, rather than UUID unique ID- harder to decipher
