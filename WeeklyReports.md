@@ -90,3 +90,5 @@ Mies: made ratings screens, booking confirmation screen, bug fixes with lotterie
 Leighan: Finished the deletion of ratings,reviews and campsite owners who violate the app policy. Refined the admin UI. Fixed bugs from admin side - switching modes feature, etc.
 
 Salix: Finished sending notifications, refined lottery screens, added new storyboard
+
+yuming: add qr code to so it can be displayed, add report buttons, add tests to report button, clear issues
