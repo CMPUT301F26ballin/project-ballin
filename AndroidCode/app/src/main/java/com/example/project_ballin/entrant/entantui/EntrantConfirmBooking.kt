@@ -59,6 +59,7 @@ class EntrantConfirmBooking {
      * @param chosenDates the chosen dates for the reservation
      * @param reservationList the list of reservations
      * @param lottery the lottery associated with the site
+     * @param onBooked a lambda function that is called when a booking is made
      */
     @Composable
     fun ConfirmBooking(

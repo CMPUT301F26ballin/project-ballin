@@ -46,9 +46,15 @@ class MainEntrantMenu(){
      * - policies and guidelines
      *
      * @param navController the navigation controller for the app
+     * @param entrantID the ID of the entrant
+     * @param adminPrivileges whether the entrant has admin privileges
+     * @param needsNotif whether the entrant gets shown notifications
      */
     @Composable
-    fun EntrantMenuScreen(navController: NavController, entrantID: String, adminPrivileges: Boolean = false, needsNotif: Boolean) {
+    fun EntrantMenuScreen(navController: NavController,
+                          entrantID: String,
+                          adminPrivileges: Boolean = false,
+                          needsNotif: Boolean) {
 
         val entrantList = remember { EntrantList() }
         val entrant = entrantList.getEntrant(entrantID)
@@ -131,6 +137,8 @@ class MainEntrantMenu(){
      * @param name the name of the button
      * @param destination the destination of the button
      * @param testTag the test tag of the button
+     * @param navController the navigation controller for the app
+     * @param needsNotif whether the button needs a notification
      */
     @Composable
     fun EntrantHomeButton(

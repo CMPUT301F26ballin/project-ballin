@@ -23,7 +23,7 @@ class EntrantBrowseCampsites(){
      * Entrants can search for campsites by name, location, and number of occupants (so far)
      *
      * @param navController the navigation controller for the app
-     * @param campsiteList the list of campsites
+     * @param getCampsites a lambda function that returns a list of campsites
      * @param entrantID the ID of the entrant
      *
      */
