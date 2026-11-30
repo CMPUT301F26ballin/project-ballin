@@ -83,9 +83,9 @@ class BallinApp() {
         // remember = only create one ProfileList
         val campsiteList = remember { CampsiteList() }
         val messageList = remember { MessageList() }
-        val notificationList = remember { NotificationList() }
         val profileList = remember { ProfileList() }
         val entrantList = remember { EntrantList() }
+        val notificationList = remember { NotificationList {id -> entrantList.getEntrant(id)?.enableNotifications != false} }
         val ownerList = remember { OwnerList() }
         val adminList = remember { AdminList() }
         val lotteryList = remember { LotteryList() }
@@ -153,13 +153,11 @@ class BallinApp() {
                     navController, ownerIDString,
                     hasAdminPrivileges,
                     checkOverdueLotteries = {
-                        //val entrantIDsNotifsEnabled = entrantList.entrants.filter{
-                            //entrant -> entrant.notificationPermission == true
-                        //}
                         val drawn = LotteryDrawer().checkOverdueLotteries(
                             lotteryList.getAllLotteries()
                         ) { msg, lotteryID, ids ->
-                            notificationList.sendToEntrants(msg, lotteryID, ids) }
+                            notificationList.sendToEntrants(msg, "", ids
+                            ) }
                         drawn.forEach { lotteryList.updateLottery(it, it)}
                     }
                 )
@@ -260,7 +258,15 @@ class BallinApp() {
                     navController,
                     res!!,
                     ownerID!!,
-                    onCancel = { reservationList.cancelReservation(res) },
+                    onCancel = {
+                        reservationList.cancelReservation(res)
+                        val siteName = campsiteList.getCampsite(res.campsiteID ?: "")?.name ?: "your campsite"
+                        notificationList.sendToEntrants(
+                            "Your reservation at ${siteName} has been cancelled",
+                            "",
+                            listOfNotNull(res.userID)
+                        )
+                    },
                     onGetEntrant = {entrantList.getEntrant(it)},
                     onGetCampsite = {campsiteList.getCampsite(it)})
             }
@@ -397,7 +403,7 @@ class BallinApp() {
                     updateLottery = { old, new -> lotteryList.updateLottery(old, new) },
                     drawLottery = { lotto ->
                         LotteryDrawer().draw(lotto) { msg, id, ids ->
-                            notificationList.sendToEntrants(msg, id, ids)
+                            notificationList.sendToEntrants(msg, "", ids)
                         }
                         lotteryList.updateLottery(lotto, lotto)
                     })
@@ -734,7 +740,14 @@ class BallinApp() {
                             chosenDatesList,
                             lottery!!,
                             onAddReservation = { reservationList.addReservation(it) },
-                            onBooked = { lotteryID, entrantID -> lotteryList.markWinnerBooked(lotteryID, entrantID) }
+                            onBooked = { lotteryID, entrantID ->
+                                lotteryList.markWinnerBooked(lotteryID, entrantID)
+                                notificationList.sendToEntrants(
+                                    "Your booking at ${campsite!!.name} is confirmed",
+                                    lotteryID,
+                                    listOf(entrantID)
+                                )
+                            }
                         )
                     }
                 }
