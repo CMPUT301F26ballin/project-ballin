@@ -71,6 +71,7 @@ class MainEntrantMenu(){
                     text = "Welcome $firstName",
                     fontSize = 34.sp
                 )
+
                 Spacer(modifier = Modifier.height(128.dp))
                 EntrantHomeButton(
                     "BROWSE CAMPSITES",
