@@ -51,10 +51,6 @@ class MainEntrantMenu(){
     @Composable
     fun EntrantMenuScreen(navController: NavController, entrantID: String, adminPrivileges: Boolean = false, needsNotif: Boolean) {
 
-        // check for overdue lotteries to draw
-        LaunchedEffect(Unit) {
-            checkOverdueLotteries()
-        }
         val entrantList = remember { EntrantList() }
         val entrant = entrantList.getEntrant(entrantID)
         val firstName = entrant?.firstName ?: ""
@@ -98,6 +94,14 @@ class MainEntrantMenu(){
                     "MY CONVERSATIONS",
                     "messageListScreen/$entrantID",
                     "MY CONVERSATIONS",
+                    navController,
+                    false
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+                EntrantHomeButton(
+                    "MY NOTIFICATIONS",
+                    "EntrantNotificationListScreen/${entrantID}",
+                    "MY NOTIFICATIONS",
                     navController,
                     false
                 )

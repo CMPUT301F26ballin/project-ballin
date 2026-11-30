@@ -25,6 +25,7 @@ import com.example.project_ballin.entrant.entantui.EntrantBrowseCampsites
 import com.example.project_ballin.entrant.entantui.EntrantBrowseReservations
 import com.example.project_ballin.entrant.entantui.EntrantConfirmBooking
 import com.example.project_ballin.entrant.entantui.EntrantLeaveCampsiteReview
+import com.example.project_ballin.entrant.entantui.EntrantNotificationListScreen
 import com.example.project_ballin.entrant.entantui.EntrantSiteBooker
 import com.example.project_ballin.entrant.entantui.EntrantSiteSelector
 import com.example.project_ballin.entrant.entantui.MainEntrantMenu
@@ -120,6 +121,7 @@ class BallinApp() {
 
         val entrantBrowseCampsites = EntrantBrowseCampsites()
         val entrantLotteryList = EntrantLotteryListScreen()
+        val entrantNotificationListScreen = EntrantNotificationListScreen()
 
         val signUpScreen = SignUp()
         val userProfile = UserProfile()
@@ -237,6 +239,17 @@ class BallinApp() {
                 )
 
             }
+
+            composable("EntrantNotificationListScreen/{entrantID}"){
+                val entrantID = it.arguments!!.getString("entrantID")
+                val entrantNotifs = notificationList.getAllNotifications()
+                    .filter { it.recipientID == entrantID }
+                entrantNotificationListScreen.EntrantNotificationListScreen(
+                    navController = navController,
+                    entrantNotifs
+                )
+            }
+
 
             composable("reservationDetailScreen/{resID}/{OwnerID}") {
                 val resIDString = it.arguments!!.getString("resID")
