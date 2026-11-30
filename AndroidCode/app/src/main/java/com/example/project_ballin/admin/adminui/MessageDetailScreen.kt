@@ -52,6 +52,10 @@ class MessageDetailScreen {
         onDelete: (Message) -> Unit
     ) {
         var messageToDelete by remember { mutableStateOf<Message?>(null) }
+        // Load the user lists once for this screen. Making new ones every time the
+        // screen redrew made it redraw forever, which froze the UI tests (timeouts).
+        val entrantList = remember { EntrantList() }
+        val ownerList = remember { OwnerList() }
 
         TopAppBar(
             navController = navController,
@@ -64,8 +68,8 @@ class MessageDetailScreen {
                     .verticalScroll(rememberScrollState()),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                val senderName = getUserName(message.senderID)
-                val recieverName = getUserName(message.recipientID)
+                val senderName = getUserName(message.senderID, entrantList, ownerList)
+                val recieverName = getUserName(message.recipientID, entrantList, ownerList)
 
                 MessageDetailRows("Sent By User", senderName,"sentBy$senderName")
                 MessageDetailRows("Sent By User ID", message.senderID, "sentBy${message.senderID}")
@@ -141,9 +145,13 @@ class MessageDetailScreen {
     /**
      * Gets the names of targeted user - either sender or reciever
      */
-    fun getUserName(userID: String): String {
-        val entrant = EntrantList().getEntrant(userID)
-        val owner = OwnerList().getOwner(userID)
+    fun getUserName(
+        userID: String,
+        entrantList: EntrantList = EntrantList(),
+        ownerList: OwnerList = OwnerList()
+    ): String {
+        val entrant = entrantList.getEntrant(userID)
+        val owner = ownerList.getOwner(userID)
 
         // Trying to get name because its more useful information
         // at a glance for admin, rather than UUID unique ID- harder to decipher

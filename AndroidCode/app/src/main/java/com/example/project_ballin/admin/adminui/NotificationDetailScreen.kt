@@ -55,6 +55,10 @@ class NotificationDetailScreen {
         onDelete: (Notification) -> Unit
     ) {
         var notificationToDelete by remember { mutableStateOf<Notification?>(null) }
+        // Load the user lists once for this screen. Making new ones every time the
+        // screen redrew made it redraw forever, which froze the UI tests (timeouts).
+        val entrantList = remember { EntrantList() }
+        val ownerList = remember { OwnerList() }
 
         TopAppBar(
             navController = navController,
@@ -68,8 +72,8 @@ class NotificationDetailScreen {
             horizontalAlignment = Alignment.CenterHorizontally
             ) {
 
-                val entrant = EntrantList().getEntrant(notification.recipientID)
-                val owner = OwnerList().getOwner(notification.recipientID)
+                val entrant = entrantList.getEntrant(notification.recipientID)
+                val owner = ownerList.getOwner(notification.recipientID)
 
                 // Trying to get name because its more useful information
                 // at a glance for admin, rather than UUID unique ID- harder to decipher

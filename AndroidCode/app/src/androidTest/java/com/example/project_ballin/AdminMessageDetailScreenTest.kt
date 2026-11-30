@@ -3,8 +3,10 @@ package com.example.project_ballin
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.navigation.compose.rememberNavController
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -65,8 +67,10 @@ class AdminMessageDetailScreenTest {
             .onNodeWithTag("removeMessage")
             .assertExists()
 
+        // The Remove button is at the bottom of the page, so scroll to it before tapping it
         composeTestRule
             .onNodeWithTag("removeMessage")
+            .performScrollTo()
             .performClick()
 
         composeTestRule
@@ -80,5 +84,8 @@ class AdminMessageDetailScreenTest {
         composeTestRule
             .onNodeWithTag("checkMessage1")
             .assertDoesNotExist()
+
+        // The message was actually deleted
+        assertTrue(sampleMessages.isEmpty())
     }
 }
