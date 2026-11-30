@@ -83,9 +83,9 @@ class BallinApp() {
         // remember = only create one ProfileList
         val campsiteList = remember { CampsiteList() }
         val messageList = remember { MessageList() }
-        val notificationList = remember { NotificationList() }
         val profileList = remember { ProfileList() }
         val entrantList = remember { EntrantList() }
+        val notificationList = remember { NotificationList {id -> entrantList.getEntrant(id)?.enableNotifications != false} }
         val ownerList = remember { OwnerList() }
         val adminList = remember { AdminList() }
         val lotteryList = remember { LotteryList() }
@@ -153,13 +153,11 @@ class BallinApp() {
                     navController, ownerIDString,
                     hasAdminPrivileges,
                     checkOverdueLotteries = {
-                        //val entrantIDsNotifsEnabled = entrantList.entrants.filter{
-                            //entrant -> entrant.notificationPermission == true
-                        //}
                         val drawn = LotteryDrawer().checkOverdueLotteries(
                             lotteryList.getAllLotteries()
                         ) { msg, lotteryID, ids ->
-                            notificationList.sendToEntrants(msg, lotteryID, ids) }
+                            notificationList.sendToEntrants(msg, lotteryID, ids
+                            ) }
                         drawn.forEach { lotteryList.updateLottery(it, it)}
                     }
                 )
