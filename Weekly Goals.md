@@ -15,6 +15,8 @@ Mies: Going to do  entrant backlog/risk management, and start on the entrant CRC
 
 Leighan: most of story mockup(admin), part of UML(admin), half of crc cards(admin), half of product backlog(admin)
 
+Salix: Work on owner storyboard mockup
+
 # Week 2 :
 Yuming: refined admin crc cards
 
@@ -25,6 +27,8 @@ Peter: I plan to add to further refine the product backlog and UI mockup, work o
 Mies: Going to finish up entrant CRC cards work on entrant storyboard
 
 Leighan: refined the admin UI mockup/storyboard.
+
+Salix: Work on CRC cards and product backlog
 
 # Week 3 :
 
@@ -37,6 +41,8 @@ Nick: making the topAppbar from the UI mockup (profile and back button)
 Mies: Going to work on backend classes such as entrant, lottery, and lotteryList
 
 Leighan: doing the basics for admin - admin class, main menu, etc. Also start message classes implementation.
+
+Salix: Start on lottery creation screens
 
 # Week 4 : 
 
