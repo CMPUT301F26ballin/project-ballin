@@ -35,7 +35,7 @@ interface User {
         phoneNum: String = this.phoneNum,
         email: String = this.email,
         profilePic: String = this.profilePic,
-        deviceId: String = this.deviceId
+        deviceId: String = this.deviceId,
     ): User
 
     /**
