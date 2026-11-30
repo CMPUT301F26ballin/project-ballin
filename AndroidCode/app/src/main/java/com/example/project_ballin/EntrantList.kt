@@ -87,7 +87,7 @@ class EntrantList{
 
     fun getNotificationPermissions(id: String): Boolean {
         val entrant = getEntrant(id)
-        return entrant?.notificationPermission ?: false
+        return entrant?.enableNotifications ?: false
     }
 }
 
