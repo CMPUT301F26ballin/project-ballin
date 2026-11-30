@@ -51,6 +51,7 @@ class MainEntrantMenu(){
      * @param adminPrivileges whether the entrant has admin privileges
      * @param needsNotif whether the entrant gets shown notifications
      */
+
     @Composable
     fun EntrantMenuScreen(navController: NavController,
                           entrantID: String,
@@ -100,6 +101,14 @@ class MainEntrantMenu(){
                     "MY CONVERSATIONS",
                     "messageListScreen/$entrantID",
                     "MY CONVERSATIONS",
+                    navController,
+                    false
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+                EntrantHomeButton(
+                    "MY NOTIFICATIONS",
+                    "EntrantNotificationListScreen/${entrantID}",
+                    "MY NOTIFICATIONS",
                     navController,
                     false
                 )
