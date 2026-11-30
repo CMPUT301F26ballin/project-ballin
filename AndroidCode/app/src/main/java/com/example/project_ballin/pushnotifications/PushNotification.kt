@@ -1,6 +1,5 @@
 package com.example.project_ballin.pushnotifications
 
-
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
@@ -12,27 +11,48 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 
+class PushNotification : FirebaseMessagingService() {
 
-/**
- * the class for push notifications, not to be confused with notification which will prob end up being for in app
- * notifcations. there may have been a way to use the same class but its already being used in other places
- * and I don't wanna break it before the deadline
- */
-class PushNotification():
-    FirebaseMessagingService() {
-
+    @Suppress("DEPRECATION")
     override fun onNewToken(token: String) {
         super.onNewToken(token)
         val currentUserId = FirebaseAuth.getInstance().currentUser?.uid
         if (currentUserId != null) {
-            FirebaseFirestore.getInstance()
-                .collection("Entrants")
-                .document(currentUserId)
-                .update("fcmToken", token)
+            val db = FirebaseFirestore.getInstance()
+            db.collection("Entrants").document(currentUserId).update("fcmToken", token)
+            db.collection("Owners").document(currentUserId).update("fcmToken", token)
+            db.collection("Admins").document(currentUserId).update("fcmToken", token)
         }
     }
+
     override fun onMessageReceived(message: RemoteMessage) {
         super.onMessageReceived(message)
-    }
 
+        val channelId = "lottery_notifications_channel"
+        val notificationManager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+
+        val title = message.notification?.title ?: message.data["title"] ?: "Lottery Update"
+        val body = message.notification?.body ?: message.data["body"] ?: ""
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(
+                channelId,
+                "Lottery Notifications",
+                NotificationManager.IMPORTANCE_HIGH
+            ).apply {
+                description = "Notifications for lottery draw results"
+            }
+            notificationManager.createNotificationChannel(channel)
+        }
+
+        val notification = NotificationCompat.Builder(this, channelId)
+            .setSmallIcon(R.mipmap.ic_launcher)
+            .setContentTitle(title)
+            .setContentText(body)
+            .setAutoCancel(true)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .build()
+
+        notificationManager.notify(System.currentTimeMillis().toInt(), notification)
+    }
 }

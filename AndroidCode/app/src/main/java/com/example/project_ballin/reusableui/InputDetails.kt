@@ -174,6 +174,8 @@ fun InputDetails(
     mode: String
     ){
 
+    var receiveNotifications by remember { mutableStateOf(true) }
+
     val uiState by viewModel.uiState.collectAsState()
     val isUploadingImage by viewModel.isUploadingImage.collectAsState()
 
@@ -388,8 +390,15 @@ fun InputDetails(
             Text("Receive Notifications")
 
         Switch(
-            checked = true,
-            onCheckedChange = { /*TODO*/ },
+            checked = receiveNotifications,
+            onCheckedChange = { isChecked ->
+                receiveNotifications = isChecked
+                if (isChecked) {
+                    viewModel.fetchFcmToken()
+                } else {
+                    viewModel.setFcmToken("")
+                }
+            },
         )
         }
         Spacer(modifier = Modifier.height(8.dp))

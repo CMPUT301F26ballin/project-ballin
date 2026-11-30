@@ -45,7 +45,8 @@ import com.example.project_ballin.reusableui.UserReportScreen
 import com.example.project_ballin.owner.ownerUI.NotificationSendScreen
 import com.example.project_ballin.owner.ownerUI.OwnerNotificationListScreen
 import com.example.project_ballin.owner.ownerUI.WaitlistListScreen
-
+import com.example.project_ballin.pushnotifications.PushNotification
+import com.example.project_ballin.pushnotifications.sendPushToEntrants
 /**
  * The main class that houses the NavHost for the nav controller. All screen changes go through this class view.
  * */
@@ -130,6 +131,8 @@ class BallinApp() {
         val adminViolationListScreen = AdminViolationListScreen()
         val adminViolationDetailScreen = AdminViolationDetailScreen()
 
+        val PushNotification = PushNotification()
+
 
         NavHost(navController = navController, startDestination = "signup") {
             composable("signup") { signUpScreen.Signup(navController) }
@@ -147,7 +150,15 @@ class BallinApp() {
                         val drawn = LotteryDrawer().checkOverdueLotteries(
                             lotteryList.getAllLotteries()
                         ) { msg, lotteryID, ids ->
-                            notificationList.sendToEntrants(msg, lotteryID, ids) }
+                            notificationList.sendToEntrants(msg, lotteryID, ids)
+                            sendPushToEntrants(
+                                title = if (msg.contains("won")) "Lottery Winner!" else "Lottery Result",
+                                body = msg,
+                                entrantIDs = ids,
+                                entrantList = entrantList
+                            )
+                            true
+                        }
                         drawn.forEach { lotteryList.updateLottery(it, it)}
                     }
                 )
@@ -373,6 +384,13 @@ class BallinApp() {
                     drawLottery = { lotto ->
                         LotteryDrawer().draw(lotto) { msg, id, ids ->
                             notificationList.sendToEntrants(msg, id, ids)
+                            sendPushToEntrants(
+                                title = if (msg.contains("won")) "Lottery Winner!" else "Lottery Result",
+                                body = msg,
+                                entrantIDs = ids,
+                                entrantList = entrantList
+                            )
+                            true
                         }
                         lotteryList.updateLottery(lotto, lotto)
                     })
