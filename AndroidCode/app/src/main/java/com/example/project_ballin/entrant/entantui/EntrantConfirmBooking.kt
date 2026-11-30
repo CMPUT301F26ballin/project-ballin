@@ -59,6 +59,7 @@ class EntrantConfirmBooking {
      * @param chosenDates the chosen dates for the reservation
      * @param reservationList the list of reservations
      * @param lottery the lottery associated with the site
+     * @param onBooked a lambda function that is called when a booking is made
      */
     @Composable
     fun ConfirmBooking(
@@ -66,8 +67,8 @@ class EntrantConfirmBooking {
         campsite: Campsite,
         entrant: Entrant,
         chosenDates: List<Long>,
-        reservationList: ReservationList,
         lottery: Lottery,
+        onAddReservation: (Reservation) -> Unit,
         onBooked: (lotteryID: String, entrantID: String) -> Unit
     ) {
 
@@ -238,7 +239,7 @@ class EntrantConfirmBooking {
                                         resID = Uuid.random().toString(),
                                     )
 
-                                    reservationList.addReservation(newRes)
+                                    onAddReservation(newRes)
                                     onBooked(lottery.lotteryID, entrant.userID)
 
 

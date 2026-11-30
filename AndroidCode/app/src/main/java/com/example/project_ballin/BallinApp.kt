@@ -716,8 +716,8 @@ class BallinApp() {
                             campsite!!,
                             entrant!!,
                             chosenDatesList,
-                            reservationList,
                             lottery!!,
+                            onAddReservation = { reservationList.addReservation(it) },
                             onBooked = { lotteryID, entrantID -> lotteryList.markWinnerBooked(lotteryID, entrantID) }
                         )
                     }
