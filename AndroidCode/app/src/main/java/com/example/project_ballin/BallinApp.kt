@@ -3,6 +3,7 @@ package com.example.project_ballin
 import android.annotation.SuppressLint
 import android.util.Log
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -25,6 +26,7 @@ import com.example.project_ballin.entrant.entantui.EntrantBrowseCampsites
 import com.example.project_ballin.entrant.entantui.EntrantBrowseReservations
 import com.example.project_ballin.entrant.entantui.EntrantConfirmBooking
 import com.example.project_ballin.entrant.entantui.EntrantLeaveCampsiteReview
+import com.example.project_ballin.entrant.entantui.EntrantNotificationListScreen
 import com.example.project_ballin.entrant.entantui.EntrantSiteBooker
 import com.example.project_ballin.entrant.entantui.EntrantSiteSelector
 import com.example.project_ballin.entrant.entantui.MainEntrantMenu
@@ -82,9 +84,9 @@ class BallinApp() {
         // remember = only create one ProfileList
         val campsiteList = remember { CampsiteList() }
         val messageList = remember { MessageList() }
-        val notificationList = remember { NotificationList() }
         val profileList = remember { ProfileList() }
         val entrantList = remember { EntrantList() }
+        val notificationList = remember { NotificationList {id -> entrantList.getEntrant(id)?.enableNotifications != false} }
         val ownerList = remember { OwnerList() }
         val adminList = remember { AdminList() }
         val lotteryList = remember { LotteryList() }
@@ -92,6 +94,17 @@ class BallinApp() {
         val reservationList = remember { ReservationList() }
         val reviewList = remember { ReviewList() }
         val ratingList = remember{ RatingList() }
+
+        val notif = { id: String ->
+            lotteryList.getEntrantLotteries(id).any { lottery ->
+                ((id in lottery.winners && id !in lottery.bookedWinners) || id in lottery.losers) && entrantList.getNotificationPermissions(id)
+            }
+        }
+
+        val notifBell = { id: String ->
+            notificationList.hasUnseenNotifs(id, entrantList.getEntrant(id)?.lastNotifsSeen ?: 0L)
+        }
+
 
         var currentEntrant by remember {
             mutableStateOf<Entrant?>(null)
@@ -113,6 +126,7 @@ class BallinApp() {
 
         val entrantBrowseCampsites = EntrantBrowseCampsites()
         val entrantLotteryList = EntrantLotteryListScreen()
+        val entrantNotificationListScreen = EntrantNotificationListScreen()
 
         val signUpScreen = SignUp()
         val userProfile = UserProfile()
@@ -131,6 +145,7 @@ class BallinApp() {
         val adminViolationDetailScreen = AdminViolationDetailScreen()
 
 
+
         NavHost(navController = navController, startDestination = "signup") {
             composable("signup") { signUpScreen.Signup(navController) }
             composable("createprofile") { userProfile.CreateProfile(navController) }
@@ -147,7 +162,8 @@ class BallinApp() {
                         val drawn = LotteryDrawer().checkOverdueLotteries(
                             lotteryList.getAllLotteries()
                         ) { msg, lotteryID, ids ->
-                            notificationList.sendToEntrants(msg, lotteryID, ids) }
+                            notificationList.sendToEntrants(msg, "", ids
+                            ) }
                         drawn.forEach { lotteryList.updateLottery(it, it)}
                     }
                 )
@@ -230,6 +246,23 @@ class BallinApp() {
 
             }
 
+            composable("EntrantNotificationListScreen/{entrantID}"){
+                val entrantID = it.arguments!!.getString("entrantID")
+                val entrantNotifs = notificationList.getAllNotifications()
+                    .filter { it.recipientID == entrantID }
+
+                val newest = entrantNotifs.maxOfOrNull { n -> n.dateSent }
+                LaunchedEffect(newest) {
+                    if (newest != null) entrantList.markNotifsSeen(entrantID!!, newest)
+                }
+
+                entrantNotificationListScreen.EntrantNotificationListScreen(
+                    navController = navController,
+                    entrantNotifs
+                )
+            }
+
+
             composable("reservationDetailScreen/{resID}/{OwnerID}") {
                 val resIDString = it.arguments!!.getString("resID")
                 val res = reservationList.getReservation(resIDString!!)
@@ -239,7 +272,15 @@ class BallinApp() {
                     navController,
                     res!!,
                     ownerID!!,
-                    onCancel = { reservationList.cancelReservation(res) },
+                    onCancel = {
+                        reservationList.cancelReservation(res)
+                        val siteName = campsiteList.getCampsite(res.campsiteID ?: "")?.name ?: "your campsite"
+                        notificationList.sendToEntrants(
+                            "Your reservation at ${siteName} has been cancelled",
+                            "",
+                            listOfNotNull(res.userID)
+                        )
+                    },
                     onGetEntrant = {entrantList.getEntrant(it)},
                     onGetCampsite = {campsiteList.getCampsite(it)})
             }
@@ -292,7 +333,9 @@ class BallinApp() {
                             content = messageContent,
                             dateSent = System.currentTimeMillis()
                         ))},
-                    onGetMessages = {senderID, receiverID -> messageList.getMessagesBetween(senderID, receiverID)}
+                    onGetMessages = {senderID, receiverID -> messageList.getMessagesBetween(senderID, receiverID)},
+                    // For the report button: the person being messaged is an entrant unless they're only in the owner list
+                    receiverRole = if (user != null) "Entrant" else "Owner"
                     )
 
 
@@ -373,7 +416,13 @@ class BallinApp() {
                     ownerSites = campsiteList.getOwnerSites(ownerID),
                     getCampsite = { campsiteList.getCampsite(it) },
                     addLottery = { lotteryList.addLottery(it) },
-                    updateLottery = { old, new -> lotteryList.updateLottery(old, new) })
+                    updateLottery = { old, new -> lotteryList.updateLottery(old, new) },
+                    drawLottery = { lotto ->
+                        LotteryDrawer().draw(lotto) { msg, id, ids ->
+                            notificationList.sendToEntrants(msg, "", ids)
+                        }
+                        lotteryList.updateLottery(lotto, lotto)
+                    })
             }
 
             composable("NotificationSendScreen/{OwnerID}/{LotteryID}") {
@@ -568,9 +617,20 @@ class BallinApp() {
             composable("EntrantMenu/{EntrantID}") {
                 val entrantIDString = it.arguments!!.getString("EntrantID")
                 currentEntrant = entrantList.getEntrant(entrantIDString!!)
-                mainEntrantMenu.EntrantMenuScreen(navController, entrantIDString!!)
-                val hasAdminPrivileges = (adminList.getAdmin(entrantIDString!!) != null)
-                mainEntrantMenu.EntrantMenuScreen(navController, entrantIDString!!, hasAdminPrivileges)
+                mainEntrantMenu.EntrantMenuScreen(
+                    navController,
+                    entrantIDString,
+                    needsNotif = notif(entrantIDString),
+                    hasUnseenNotifs = notifBell(entrantIDString)
+                )
+                val hasAdminPrivileges = (adminList.getAdmin(entrantIDString) != null)
+                mainEntrantMenu.EntrantMenuScreen(
+                    navController,
+                    entrantIDString,
+                    hasAdminPrivileges,
+                    needsNotif = notif(entrantIDString),
+                    hasUnseenNotifs = notifBell(entrantIDString)
+                )
             }
 
             composable("AdminSwitchModes/{AdminID}") {
@@ -587,10 +647,6 @@ class BallinApp() {
                     clickedID!!,
                     onAdd = { userReportList.addReport(it) }
                 )
-            }
-
-            composable("MainEntrantMenu") {
-                mainEntrantMenu.EntrantMenuScreen(navController, "")
             }
 
             composable("EntrantBrowseReservations") {
@@ -629,6 +685,12 @@ class BallinApp() {
                         },
                         onLeaveReservation = { reservation ->
                             reservationList.cancelReservation(reservation)
+                            val siteName = campsiteList.getCampsite(reservation.campsiteID ?: "")?.name ?: "your campsite"
+                            notificationList.sendToEntrants(
+                                "You cancelled your reservation at ${siteName}",
+                                "",
+                                listOf(entrant.userID)
+                            )
                         }
                     )
                 }
@@ -701,9 +763,16 @@ class BallinApp() {
                             campsite!!,
                             entrant!!,
                             chosenDatesList,
-                            reservationList,
                             lottery!!,
-                            onBooked = { lotteryID, entrantID -> lotteryList.markWinnerBooked(lotteryID, entrantID) }
+                            onAddReservation = { reservationList.addReservation(it) },
+                            onBooked = { lotteryID, entrantID ->
+                                lotteryList.markWinnerBooked(lotteryID, entrantID)
+                                notificationList.sendToEntrants(
+                                    "Your booking at ${campsite!!.name} is confirmed",
+                                    lotteryID,
+                                    listOf(entrantID)
+                                )
+                            }
                         )
                     }
                 }

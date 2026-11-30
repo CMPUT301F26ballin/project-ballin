@@ -1,6 +1,7 @@
 package com.example.project_ballin.owner.ownerUI
 
 import android.annotation.SuppressLint
+import androidx.compose.foundation.BorderStroke
 import com.example.project_ballin.lottery.Lottery
 import com.example.project_ballin.reusableui.TopAppBar
 
@@ -20,6 +21,9 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -181,39 +185,64 @@ class LotteryListScreen() {
         onClick: () -> Unit,
         getCampsite: (String) -> Campsite?
     ) {
-        Row(
+        Card(
+            onClick = onClick,
             modifier = Modifier
                 .fillMaxWidth()
-                .border(2.dp, Color.Black)
-                .clickable { onClick() }
-                .padding(16.dp)
-                .testTag("lotteryItem_${lottery.lotteryID}"),
+                .testTag("campsiteSelectable_${lottery.lotteryID}"),
+            colors = if(!lottery.bWinnersDrawn) {
+                CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+            } else {
+                CardDefaults.cardColors()
+            },
+            border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
         ) {
-            Column {
-                Text(
-                    "Lottery period: ${formatDateMillisToDMY(lottery.registrationStart!!)} " +
-                            "to ${formatDateMillisToDMY(lottery.registrationEnd!!)}"
-                )
-                Text(
-                    "Booking period: ${formatDateMillisToDMY(lottery.bookingStart!!)} " +
-                            "to ${formatDateMillisToDMY(lottery.bookingEnd!!)}"
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                if (lottery.multipleOwnerLottery){
-                    Text("Group Lottery")
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+            ) {
+                Row {
+                    if (lottery.bWinnersDrawn) {
+                        Text("Lottery has completed", fontWeight = FontWeight.Bold)
+                        Spacer(modifier = Modifier.height(8.dp))
+                    }
+                }
+                Row {
+                    if (lottery.multipleOwnerLottery) {
+                        Text("Group Lottery", fontWeight = FontWeight.Bold)
+                        Spacer(modifier = Modifier.height(8.dp))
+                    }
+                }
+                Row {
+                    Text("Lottery period: ", fontWeight = FontWeight.Bold)
+                    Text("${formatDateMillisToDMY(lottery.registrationStart!!)} " +
+                                "to ${formatDateMillisToDMY(lottery.registrationEnd!!)}")
                     Spacer(modifier = Modifier.height(8.dp))
                 }
-                // list of the sites
-                if (lottery.associatedSites.isEmpty()) Text("No sites associated")
-                lottery.associatedSites.forEach { id ->
-                    val campsite = getCampsite(id)
-                    if (campsite != null) Text("${campsite.name} - ${campsite.description}")
-                    //else Text("Deleted campsite")
+                Row {
+                    Text("Booking period: ", fontWeight = FontWeight.Bold)
+                    Text("${formatDateMillisToDMY(lottery.bookingStart!!)} " +
+                                "to ${formatDateMillisToDMY(lottery.bookingEnd!!)}")
+                    Spacer(modifier = Modifier.height(8.dp))
                 }
-                Spacer(modifier = Modifier.height(16.dp))
+                Column {
+                    // list of the sites
+                    Text("Lottery Campsites", fontWeight = FontWeight.Bold)
+                    if (lottery.associatedSites.isEmpty()) Text("No sites associated")
+                    lottery.associatedSites.forEach { id ->
+                        val campsite = getCampsite(id)
+                        if (campsite != null) {
+                            Row() {
+                                Text("${campsite.name} - ${campsite.description}")
+                            }
+                        }
+                    }
+                }
+                    Spacer(modifier = Modifier.height(16.dp))
+                }
             }
         }
-    }
 
     /**
      * Convert the date picker Long millis times to standard date format

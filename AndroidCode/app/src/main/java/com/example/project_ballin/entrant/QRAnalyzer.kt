@@ -30,6 +30,7 @@ class QRAnalyzer(private val onQRDetected: (String) -> Unit): ImageAnalysis.Anal
             .build()
     )
 
+
     @OptIn(ExperimentalGetImage::class)
     override fun analyze(imageProxy: ImageProxy) {
         val mediaImage = imageProxy.image

@@ -22,6 +22,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardColors
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,6 +32,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onVisibilityChangedNode
@@ -59,81 +62,92 @@ class MessagingScreen {
     @Composable
     fun MessagingScreen(navController: NavController, senderID: String, receiverID: String, receiverName: String,
                         onAddMessage:(senderID: String, receiverID: String, messageContent: String) -> Unit,
-                        onGetMessages:(senderID: String, receiverID: String) -> List<Message>){
+                        onGetMessages:(senderID: String, receiverID: String) -> List<Message>,
+                        receiverRole: String = "Entrant"){
         var messageContent by remember { mutableStateOf("") }
         var messages = onGetMessages(senderID, receiverID)
 
-        TopAppBar(navController, "Messaging ${receiverName}"){
+        TopAppBar(
+            navController,
+            "Messaging ${receiverName}",
+            // Lets the owner report the entrant they are messaging
+            // (a flag next to Profile; reports receiverID, the other person in the chat)
+            extraActions = {
+                GeneralReportButton().ReportIconButton(
+                    subjectReport = receiverRole,
+                    clickedID = receiverID,
+                    navController = navController,
+                    testTag = "reportUserButton"
+                )
+            }
+        ){
             Column(modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp)
-                .verticalScroll(
-                    rememberScrollState(),
-                ),
+                .fillMaxSize()
+                .padding(horizontal = 16.dp)
+                .imePadding()
             ) {
-                // Lets the owner report the entrant they are messaging
-                Row(modifier = Modifier.padding(8.dp),
-                    horizontalArrangement = Arrangement.Center){
-                    GeneralReportButton().ReportButton(
-                        subjectReport = "Entrant",
-                        clickedID = senderID,
-                        navController = navController,
-                        label = "Report Entrant",
-                        testTag = "reportEntrantButton",
-                        modifier = Modifier
-                    )
-                }
 
-                Row(modifier = Modifier.padding(8.dp)){
-                    LazyColumn(modifier = Modifier
-                        .fillMaxWidth()
-                        .height(400.dp)) {
-                        itemsIndexed(messages){index, message ->
-                            if(message.senderID == senderID){
-                                Row(modifier = Modifier
-                                    .width(250.dp)
-                                    .padding(12.dp),
-                                    horizontalArrangement = Arrangement.End){
-                                    Card(colors = CardColors(
-                                        containerColor = Color.Green,
-                                        contentColor = Color.Black,
-                                        disabledContainerColor = Color.Black,
-                                        disabledContentColor = Color.Black
-                                    )){
+                LazyColumn(modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("messageList")
+                    .weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    itemsIndexed(messages){index, message ->
+                        if(message.senderID == senderID){
+                            Row(modifier = Modifier
+                                .fillMaxWidth(),
+                                horizontalArrangement = Arrangement.End){
+
+                                Card(colors = CardColors(
+                                    containerColor = MaterialTheme.colorScheme.primary,
+                                    contentColor = Color.White,
+                                    disabledContainerColor = Color.Black,
+                                    disabledContentColor = Color.Black
+                                )){
+                                    Column(
+                                        modifier = Modifier.padding(8.dp)
+                                    ){
                                         Text(message.content)
                                         Text(java.text.SimpleDateFormat("dd/MM/yyyy").format(java.util.Date(message.dateSent)))
                                     }
                                 }
                             }
-                            else {
-                                Row(
-                                    modifier = Modifier
-                                        .width(250.dp)
-                                        .padding(12.dp),
-                                    horizontalArrangement = Arrangement.Start
-                                ) {
-                                    Card(modifier = Modifier.padding(8.dp),
-                                        colors = CardColors(
-                                        contentColor = Color.White,
-                                        containerColor = Color.Gray,
-                                        disabledContainerColor = Color.Black,
-                                        disabledContentColor = Color.Black,
-
-                                    )) {
-                                        Text(message.content)
-                                        Text(java.text.SimpleDateFormat("dd/MM/yyyy").format(java.util.Date(message.dateSent)))
-                                    }
-                                }
-                            }
-
                         }
+                        else {
+                            Row(
+                                modifier = Modifier
+                                    .width(250.dp),
+                                horizontalArrangement = Arrangement.Start
+                            ) {
+                                Card(
+                                    colors = CardColors(
+                                    contentColor = Color.White,
+                                    containerColor = Color.Gray,
+                                    disabledContainerColor = Color.Black,
+                                    disabledContentColor = Color.Black,
+
+                                )) {
+                                    Column(
+                                        modifier = Modifier.padding(8.dp)
+                                    ) {
+                                        Text(message.content)
+                                        Text(java.text.SimpleDateFormat("dd/MM/yyyy").format(java.util.Date(message.dateSent)))
+                                    }
+                                }
+                            }
+                        }
+
                     }
                 }
+
+                HorizontalDivider()
 
                 Row(modifier = Modifier
                     .padding(8.dp)
                     .fillMaxWidth()
-                    .imePadding()){
+                    .testTag("sendMessageButton")
+                ){
 
                     OutlinedTextField(
                         value = messageContent,
@@ -143,15 +157,19 @@ class MessagingScreen {
                             .weight(1f)
                             .testTag("messageContent"),
                     )
-                    Spacer(modifier = Modifier.width(12.dp))
+                    Spacer(
+                        modifier = Modifier.width(16.dp)
+                    )
                     Button(onClick = {
                         if(messageContent.isNotEmpty()){
                             onAddMessage(senderID, receiverID, messageContent)
                             messages = onGetMessages(senderID, receiverID)
                             messageContent = ""
                         }
-                    },
-                        modifier = Modifier.testTag("sendMessage")){
+                        },
+                        modifier = Modifier.testTag("sendMessageButton")
+                            .align(Alignment.CenterVertically)
+                    ){
                         Text("Send")
                     }
                 }
