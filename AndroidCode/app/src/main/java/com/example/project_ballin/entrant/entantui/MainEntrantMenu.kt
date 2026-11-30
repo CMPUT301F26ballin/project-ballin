@@ -19,8 +19,10 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.*
 import androidx.compose.ui.unit.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.*
@@ -138,32 +140,36 @@ class MainEntrantMenu(){
         navController: NavController,
         needsNotif: Boolean
     ) {
-
-        Button(
-            onClick = {
-                navController.navigate(destination)
-            },
-            shape = RoundedCornerShape(10.dp),
-            modifier = Modifier
-                .testTag(testTag) // for UI testing
-                .width(250.dp)
-                .height(85.dp)
-        ) {
-
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally
+        Box{
+            Button(
+                onClick = {
+                    navController.navigate(destination)
+                },
+                shape = RoundedCornerShape(10.dp),
+                modifier = Modifier
+                    .testTag(testTag) // for UI testing
+                    .width(250.dp)
+                    .height(85.dp)
             ) {
-                Text(name)
+
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(name)
+                }
             }
 
             if (needsNotif) {
                 Icon(
                     imageVector = Icons.Default.Notifications,
                     contentDescription = "Edit",
-                    modifier = Modifier.size(36.dp).padding(10.dp),
+                    modifier = Modifier.size(70.dp).padding(20.dp).align(Alignment.CenterEnd),
                     tint = MaterialTheme.colorScheme.error
                 )
             }
         }
+
+
+
     }
 }
