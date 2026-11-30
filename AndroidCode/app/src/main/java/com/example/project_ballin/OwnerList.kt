@@ -15,6 +15,7 @@ import kotlin.uuid.Uuid
  * @property ownersRef the reference to the owners collection
  * @property owners the list of owners
  *
+ *
  */
 class OwnerList{
     private val _owners = mutableStateListOf<Owner>()

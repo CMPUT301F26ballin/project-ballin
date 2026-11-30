@@ -25,6 +25,16 @@ import kotlin.toString
  *
  * view model to handle account creation, editing and deletion
  *
+ * @property _selectedRole the role of the user
+ * @property _uiState the state of the user
+ * @property _isloading the loading state of the user
+ * @property _isUploadingImage the uploading state of the user
+ *
+ * @property selectedRole the role of the user
+ * @property uiState the state of the user
+ * @property isLoading the loading state of the user
+ * @property isUploadingImage the uploading state of the user
+ *
  * Sources:
  *
  * Profile Pictures:
