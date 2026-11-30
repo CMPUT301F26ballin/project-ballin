@@ -27,7 +27,7 @@ class NotificationSendScreen() {
 
     /**
      * Screen to send notifications to entrants in a lottery.
-     * Notifications are sent to one lottery for all entrants to read.
+     * Notifications are sent to all entrants in a lottery
      *
      * @param navController the navcontroller of the app
      * @param userID the userID of the owner sending the message

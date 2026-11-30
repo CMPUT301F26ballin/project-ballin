@@ -35,6 +35,14 @@ import androidx.compose.foundation.lazy.items
 
 class OwnerNotificationListScreen() {
 
+    /**
+     * Page for an owner to view a list of the notifications they've sent out
+     * Lists them all, latest sent to oldest
+     *
+     * @param navController the navcontroller of the app
+     * @param userID the userID of the owner we're checking messages of
+     * @param notifications the list of notifications for the user
+     */
     @SuppressLint("NotConstructor")
     @Composable
     fun OwnerNotificationListScreen(

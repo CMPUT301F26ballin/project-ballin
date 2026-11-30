@@ -40,8 +40,8 @@ import com.example.project_ballin.lottery.LotteryList
 class WaitlistListScreen() {
 
     /**
-     * Screen to send notifications to entrants in a lottery.
-     * Notifications are sent to one lottery for all entrants to read.
+     * Screen to view the waitlisted entrants for a lottery
+     * Lists them all out, doesn't allow kicking them out
      *
      * @param navController the navcontroller of the app
      * @param entrants the list of entrants enrolled in this lottery
