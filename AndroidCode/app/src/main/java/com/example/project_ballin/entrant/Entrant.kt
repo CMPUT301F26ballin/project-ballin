@@ -34,7 +34,7 @@ data class Entrant(
     override val deviceId: String = "",
     override var profilePic: String = "",
     override val userID: String = Uuid.random().toString(),
-    override var enableNotifications: Boolean = true,
+    override var enableNotifications: Boolean = false,
     var lastNotifsSeen: Long = 0L
 ) : User{
     override fun updateDetails(

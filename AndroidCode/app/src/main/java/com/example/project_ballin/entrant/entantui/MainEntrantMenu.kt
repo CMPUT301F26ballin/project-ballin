@@ -69,25 +69,23 @@ class MainEntrantMenu(){
         val entrant = entrantList.getEntrant(entrantID)
         val firstName = entrant?.firstName ?: ""
         val notifBuilder = NotificationBuilder()
-        var notifsSent by remember {mutableStateOf(false)}
-
-        if(!notifsSent){
-            val unseenNotifs = onGetUnseenNotifs(entrantID)
-            var ID = 0
-            unseenNotifs.forEach { notif->
-                val builder = notifBuilder.BuildNotif("You have a new notification!", notif.content,ID.toString())
-                notifBuilder.CreateNotifChannel(
-                    context = LocalContext.current,
-                    channelID = ID.toString()
-                )
-                notifBuilder.Notify(ID, LocalContext.current, builder)
-
-                ID += 1
 
 
-            }
-            notifsSent = true
+        val unseenNotifs = onGetUnseenNotifs(entrantID)
+        var ID = 0
+        unseenNotifs.forEach { notif->
+            val builder = notifBuilder.BuildNotif("You have a new notification!", notif.content,ID.toString())
+            notifBuilder.CreateNotifChannel(
+                context = LocalContext.current,
+                channelID = ID.toString()
+            )
+            notifBuilder.Notify(ID, LocalContext.current, builder)
+
+            ID += 1
+
+
         }
+
 
         TopAppBar(
             navController,
