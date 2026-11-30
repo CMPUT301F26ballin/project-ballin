@@ -117,7 +117,7 @@ class MessagingScreen {
                         else {
                             Row(
                                 modifier = Modifier
-                                    .width(250.dp),
+                                    .fillMaxWidth(),
                                 horizontalArrangement = Arrangement.Start
                             ) {
                                 Card(
