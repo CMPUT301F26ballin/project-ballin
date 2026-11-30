@@ -67,7 +67,7 @@ class ownerMessagingUiTest {
             .performTextInput("I")
 
         composeTestRule
-            .onNodeWithTag("sendMessage")
+            .onNodeWithTag("sendMessageButton")
             .assertExists()
             .performClick()
 

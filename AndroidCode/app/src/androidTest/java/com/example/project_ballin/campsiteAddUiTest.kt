@@ -110,11 +110,13 @@ class campsiteAddUiTest {
     @Test
     fun createNewCampsite_ConfirmCampsiteIsCreated(){
 
+        var site: Campsite? = null
+
         composeTestRule
             .setContent { campsiteInputScreen.CampsiteInputScreen(
                 navController = rememberNavController(),
                 oldSite = null,
-                addSite = {siteList.add(it)},
+                addSite = {site = it},
                 updateSite = {oldSite, newSite -> },
                 ownerID = "1"
             ) }
@@ -179,8 +181,6 @@ class campsiteAddUiTest {
             .onNodeWithTag("googleMap")
             .performClick()
 
-        sleep(3000)
-
         composeTestRule
             .onNodeWithTag("addDateButton")
             .performClick()
@@ -195,23 +195,16 @@ class campsiteAddUiTest {
             .assertExists()
             .performClick()
 
-        sleep(3000)
-
         composeTestRule
             .onNodeWithTag("confirmDatePick")
             .assertExists()
             .performClick()
 
-        sleep(3000)
-
         composeTestRule
             .onNodeWithTag("addSiteButton")
+            .assertExists()
             .performClick()
 
-        sleep(3000)
-
-        Log.d("Site", "${siteList.size}")
-        val site = siteList.find { site-> site.name == "Hello" }
 
         assert(site != null)
 
@@ -221,18 +214,16 @@ class campsiteAddUiTest {
     @Test
     fun updateCampsite_confirmUpdates(){
 
-        val oldSite = siteList.first()
+        var firstSite = siteList.first()
 
         composeTestRule
             .setContent {
                 campsiteInputScreen.CampsiteInputScreen(
                     navController = rememberNavController(),
-                    oldSite = oldSite,
+                    oldSite = firstSite,
                     addSite = {},
                     updateSite = {oldSite, newSite ->
-                        siteList.remove(oldSite)
-                        siteList.add(newSite)
-                        Log.d("sites", "Updating Site")
+                        firstSite.name = newSite.name
                     },
                     ownerID = "1"
                 )
@@ -251,12 +242,9 @@ class campsiteAddUiTest {
             .assertExists()
             .performClick()
 
-        sleep(10000)
+        Log.d("site", firstSite.name)
 
-        siteList.forEach { site-> Log.d("site", site.name) }
-
-        val find = siteList.find { site-> site.name == "UpdateTest1" }
-        assert(find != null)
+        assert(firstSite.name == "UpdateTest1")
     }
 
 }

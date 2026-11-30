@@ -146,7 +146,6 @@ class MessagingScreen {
                 Row(modifier = Modifier
                     .padding(8.dp)
                     .fillMaxWidth()
-                    .testTag("sendMessageButton")
                 ){
 
                     OutlinedTextField(

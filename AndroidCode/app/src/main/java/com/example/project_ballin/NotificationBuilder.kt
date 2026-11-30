@@ -16,6 +16,21 @@ import coil3.Uri
 import com.google.api.Context
 import kotlin.jvm.java
 
+/**
+ * A class that builds and send out a notification
+ *
+ * Sources:
+ * Title: Create a notification
+ * Author: Android
+ * Last Updated: 2026-11-18
+ * https://developer.android.com/develop/ui/compose/notifications/create-notification
+ *
+ * Title: Notification runtime permission
+ * Author: Android
+ * Last Updated: 2026-10-28
+ * https://developer.android.com/develop/ui/compose/notifications/notification-permission
+ * */
+
 class NotificationBuilder {
 
     @Composable
