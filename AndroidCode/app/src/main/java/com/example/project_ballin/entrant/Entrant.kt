@@ -20,6 +20,8 @@ import kotlin.uuid.Uuid
  * @property email the email of the entrant
  * @property deviceId the device ID of the entrant
  * @property profilePic the profile picture of the entrant
+ * @property userID the user ID of the entrant
+ * @property notificationPermission the notification permission state of the entrant
  *
  */
 
@@ -32,6 +34,8 @@ data class Entrant(
     override val deviceId: String = "",
     override var profilePic: String = "",
     override val userID: String = Uuid.random().toString(),
+    override var enableNotifications: Boolean = true,
+    var lastNotifsSeen: Long = 0L
 ) : User{
     override fun updateDetails(
         firstName: String,
@@ -39,14 +43,16 @@ data class Entrant(
         phoneNum: String,
         email: String,
         profilePic: String,
-        deviceId: String
+        deviceId: String,
+        enableNotifications: Boolean
     ): Entrant = copy(
         firstName = firstName,
         lastName = lastName,
         phoneNum = phoneNum,
         email = email,
         profilePic = profilePic,
-        deviceId = deviceId
+        deviceId = deviceId,
+        enableNotifications = enableNotifications
     )
     override fun deleteProfile() {
         EntrantList().deleteEntrant(this)

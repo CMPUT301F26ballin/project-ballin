@@ -1,3 +1,5 @@
 # Android Studio / IntelliJ settings for the repo root (the project lives in AndroidCode/)
 /.idea/
 AndroidCode/.idea/deviceHardwareInput.xml
+AndroidCode/.idea/codeStyles/Project.xml
+AndroidCode/.idea/codeStyles/codeStyleConfig.xml

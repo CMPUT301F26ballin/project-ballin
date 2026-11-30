@@ -46,8 +46,12 @@ class EntrantLeaveCampsiteReview {
      * @param navController the navController Object
      * @param entrant the entrant Object
      * @param campsiteID the ID of the campsite being reviewed
-     * @param onAdd the function that adds the review to the database
-     * @param noPreviousReviewGiven the boolean that checks if the entrant has already reviewed the campsite
+     * @param getReview a lambda function that returns the review
+     * @param getRating a lambda function that returns the rating
+     * @param getCampsiteRatings a lambda function that returns a list of ratings for a campsite
+     * @param onAddRating a lambda function that adds a rating
+     * @param onAddReview a lambda function that adds a review
+     * @param onUpdateRating a lambda function that updates the average rating for a campsite
      */
     @SuppressLint("NotConstructor")
     @Composable

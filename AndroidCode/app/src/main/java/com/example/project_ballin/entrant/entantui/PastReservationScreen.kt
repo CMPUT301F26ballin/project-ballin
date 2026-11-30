@@ -51,6 +51,9 @@ class PastReservationScreen {
      *
      * @param navController the navigation controller for the app
      * @param entrant the entrant
+     * @param getCampsite a function that takes a campsite ID and returns the list of campsites
+     * @param getPastReservations a function that returns the list of past reservations
+     * @param getCancelledReservations a function that returns the list of cancelled reservations
      */
     @Composable
     fun PastReservations(
@@ -229,8 +232,20 @@ class PastReservationScreen {
         }
     }
 
+    /**
+     * The entrant cancelled reservation card
+     * Entrants can look at their cancelled reservations
+     *
+     * @param entrant the entrant
+     * @param reservation the reservation
+     * @param getCampsite a function that takes a campsite ID and returns the campsite
+     * @param navController the navigation controller for the app
+     */
     @Composable
-    fun CancelledReservationCard(entrant: Entrant, reservation: Reservation, getCampsite: (String) -> Campsite?, navController: NavController) {
+    fun CancelledReservationCard(entrant: Entrant,
+                                 reservation: Reservation,
+                                 getCampsite: (String) -> Campsite?,
+                                 navController: NavController) {
         val campsite = getCampsite(reservation.campsiteID!!)
 
 

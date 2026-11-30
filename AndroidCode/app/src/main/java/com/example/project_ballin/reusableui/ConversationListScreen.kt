@@ -1,20 +1,28 @@
 package com.example.project_ballin.reusableui
 
+import android.R
 import android.annotation.SuppressLint
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Card
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.project_ballin.Message
@@ -43,26 +51,32 @@ class ConversationListScreen {
     fun MessageListScreen(navController: NavController, senderID: String, conversations: List<Message>, onGetUserName:(String)->String){
 
         TopAppBar(navController, "Your Conversations"){
-            Row(modifier = Modifier.padding(16.dp),
-                horizontalArrangement = Arrangement.Center){
-                Text("Click on a conversation to continue")
-            }
-            Spacer(modifier = Modifier.height(16.dp))
-            LazyColumn(modifier = Modifier.padding(16.dp).fillMaxSize()) {
-                itemsIndexed(conversations){ index, message->
-                    val otherUserID: String
-                    if(message.senderID == senderID){
-                        otherUserID = message.recipientID
-                    }
-                    else{
-                        otherUserID = message.senderID
-                    }
+            Column(modifier = Modifier.padding(16.dp)){
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.Center){
+                    Text("Tap a conversation to continue",
+                        style = MaterialTheme.typography.bodyLarge,)
+                }
 
-                    ConversationItem(
-                        message,
-                        onGetUserName(otherUserID),
-                        onClick = {navController.navigate("messagingScreen/$senderID/$otherUserID")})
+                Spacer(modifier = Modifier.height(16.dp))
 
+                LazyColumn(modifier = Modifier.fillMaxSize()) {
+                    itemsIndexed(conversations){ index, message->
+                        val otherUserID: String
+                        if(message.senderID == senderID){
+                            otherUserID = message.recipientID
+                        }
+                        else{
+                            otherUserID = message.senderID
+                        }
+
+                        ConversationItem(
+                            message,
+                            onGetUserName(otherUserID),
+                            onClick = {navController.navigate("messagingScreen/$senderID/$otherUserID")})
+
+                    }
                 }
             }
         }
@@ -80,10 +94,28 @@ class ConversationListScreen {
 
     @Composable
     fun ConversationItem(message: Message, otherUserName: String, onClick:()->Unit){
-        Card(modifier = Modifier.padding(12.dp).fillMaxWidth().clickable(onClick = {onClick()})){
-            Text("Name: $otherUserName")
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(message.content)
+        Card(modifier = Modifier.fillMaxWidth().clickable(onClick = {onClick()})){
+            Row(
+                modifier = Modifier.padding(16.dp)
+            ){
+                Text(
+                    "${otherUserName}:"
+                , style = MaterialTheme.typography.titleLarge
+                ,modifier = Modifier.alignByBaseline())
+
+                Spacer(modifier = Modifier.width(16.dp))
+
+                Text(message.content,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = Color.DarkGray,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier
+                        .weight(1f)
+                        .alignByBaseline()
+                )
+            }
+
         }
     }
 

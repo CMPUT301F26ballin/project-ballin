@@ -11,7 +11,10 @@ import kotlin.uuid.Uuid
  * A list that that stores all the notifications.
  * This connects to a Firestore database.
  */
-class NotificationList {
+class NotificationList (
+    private val wantsNotifications: (String) -> Boolean = {true}
+){
+
     private val _notifications = mutableStateListOf<Notification>()
 
     private val db = Firebase.firestore
@@ -90,6 +93,7 @@ class NotificationList {
      * @return successfully sent or not
      */
     fun sendToEntrants(content: String, lotteryID: String, entrantIDs: List<String>): Boolean {
+        val entrantIDs = entrantIDs.filter {wantsNotifications(it)}
         if (content.isBlank()) return false
         val now = System.currentTimeMillis()
         if (entrantIDs.isEmpty()) {
@@ -123,4 +127,7 @@ class NotificationList {
     fun getNotificationsByLottery(lotteryID: String) : List<Notification> {
         return _notifications.filter { it.lotteryID == lotteryID }
     }
+
+    fun hasUnseenNotifs(entrantID: String, lastSeen: Long): Boolean =
+        _notifications.any { it.recipientID == entrantID && it.dateSent > lastSeen }
 }

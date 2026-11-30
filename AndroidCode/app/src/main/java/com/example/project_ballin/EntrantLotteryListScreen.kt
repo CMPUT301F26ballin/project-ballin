@@ -57,8 +57,11 @@ class EntrantLotteryListScreen {
     @Composable
     fun EntrantLotteryListScreen(navController: NavController,entrantID: String, campsiteID: String, getLotteries: (String) -> List<Lottery>, onEnroll:(String, String) -> Unit){
 
-        val lotteries = remember { getLotteries(campsiteID) }
+        val now = System.currentTimeMillis()
 
+        val lotteries = getLotteries(campsiteID).filter{
+            now >= it.registrationStart!! && now <= it.registrationEnd!! && !it.bWinnersDrawn
+        }
 
         TopAppBar(navController, "Lotteries")
         {
