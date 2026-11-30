@@ -519,8 +519,7 @@ class CampsiteInputScreen(){
                                     campDesc.isNotBlank() &&
                                     campOccupancy.isNotBlank() &&
                                     campPrice.isNotBlank() &&
-                                    campRules.isNotBlank() &&
-                                    locationInput
+                                    campRules.isNotBlank()
 
                                 ) {
                                     //must assert numbers in price and occupancy
@@ -542,12 +541,10 @@ class CampsiteInputScreen(){
                                             //Campsite needs other elements based on what is commented out in campsite object
                                             locationName = campLocation,
                                             availability = campAvailableDates,
-                                            lotteries = mutableListOf(),
                                             qrCode = qrGenerator.encodeQRBlobFromString(campID)
                                         )
                                     )
                                     Log.d("Navigation", "Adding campsite and returning to list")
-                                    navController.popBackStack()
                                 }
 
                             },
@@ -562,8 +559,7 @@ class CampsiteInputScreen(){
                                     campDesc.isNotBlank() &&
                                     campOccupancy.isNotBlank() &&
                                     campPrice.isNotBlank() &&
-                                    campRules.isNotBlank() &&
-                                    locationInput
+                                    campRules.isNotBlank()
                                 ) {
                                     updateSite(
                                         oldSite, Campsite(
@@ -582,7 +578,6 @@ class CampsiteInputScreen(){
                                             images = campByteArray,
                                             locationName = campLocation,
                                             availability = campAvailableDates,
-                                            lotteries = mutableListOf(),
                                             qrCode = oldSite.qrCode
                                         )
                                     )
@@ -590,7 +585,6 @@ class CampsiteInputScreen(){
                                         "Navigation",
                                         "Updating campsite and returning to campsite details"
                                     )
-                                    navController.popBackStack()
                                 }
 
 

@@ -42,19 +42,19 @@ import java.lang.Thread.sleep
 @RunWith(AndroidJUnit4::class)
 class campsiteAddUiTest {
 
-    private lateinit var campsiteListScreen: CampsiteListScreen
-    private lateinit var campsiteDetailScreen: CampsiteDetailScreen
-    private lateinit var campsiteInputScreen: CampsiteInputScreen
-    private lateinit var testSite1: Campsite
-    private lateinit var testSite2: Campsite
-    private lateinit var siteList: MutableList<Campsite>
-    private lateinit var stubOwnerID: String
+
     
 
     @get:Rule
     val composeTestRule = createComposeRule()
 
-
+    private lateinit var campsiteListScreen: CampsiteListScreen
+    private lateinit var campsiteDetailScreen: CampsiteDetailScreen
+    private lateinit var campsiteInputScreen: CampsiteInputScreen
+    private lateinit var testSite1: Campsite
+    private lateinit var testSite2: Campsite
+    private var siteList: MutableList<Campsite> = mutableListOf<Campsite>()
+    private lateinit var stubOwnerID: String
 
     @Before
     fun varSetup(){
@@ -98,7 +98,8 @@ class campsiteAddUiTest {
         )
 
 
-        siteList = mutableListOf(testSite1, testSite2)
+        siteList.add(testSite1)
+        siteList.add(testSite2)
 
     }
 
@@ -231,6 +232,7 @@ class campsiteAddUiTest {
                     updateSite = {oldSite, newSite ->
                         siteList.remove(oldSite)
                         siteList.add(newSite)
+                        Log.d("sites", "Updating Site")
                     },
                     ownerID = "1"
                 )
@@ -246,7 +248,12 @@ class campsiteAddUiTest {
 
         composeTestRule
             .onNodeWithTag("updateSiteButton")
+            .assertExists()
             .performClick()
+
+        sleep(10000)
+
+        siteList.forEach { site-> Log.d("site", site.name) }
 
         val find = siteList.find { site-> site.name == "UpdateTest1" }
         assert(find != null)

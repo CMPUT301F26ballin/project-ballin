@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.project_ballin.Campsite
 import com.example.project_ballin.EntrantList
+import com.example.project_ballin.entrant.Entrant
 import com.example.project_ballin.entrant.Reservation
 import com.example.project_ballin.reusableui.TopAppBar
 
@@ -45,10 +46,12 @@ class OwnerReservationScreen {
      * @param navController: The navController of the app (passed for the sake of TopAppBar)
      * @param reservations a list of all of the reservations to be viewed by the user (Which reservations are determined
      * in the navHost)
+     * @param ownerID the ID of the owner of the site
+     * @param onGetReserver Gets an entrant object
      * */
     @SuppressLint("NotConstructor")
     @Composable
-    fun OwnerReservationScreen(navController: NavController, reservations: List<Reservation>, ownerID: String, clickable: Boolean){
+    fun OwnerReservationScreen(navController: NavController, reservations: List<Reservation>, ownerID: String, clickable: Boolean, onGetReserver:(String)-> Entrant){
 
         TopAppBar(navController, "Reservations"){
             LazyColumn(modifier = Modifier
@@ -68,7 +71,8 @@ class OwnerReservationScreen {
                 itemsIndexed(reservations) { index, reservation ->
                     ReservationRow(reservation, onClick = {if(clickable){
                      navController.navigate("reservationDetailScreen/${reservation.resID}/$ownerID")
-                    }})
+                    }},
+                        onGetReserver = {onGetReserver(it)})
                     if (index < reservations.lastIndex) {
                         HorizontalDivider()
                     }
@@ -80,13 +84,15 @@ class OwnerReservationScreen {
     /**
      * A composable row item that shows the details of a reservation. It shows the reserver's name and the start and end dates of the Reservation.
      * @param reservation the reservation being shown
+     * @param onClick The function that defines the actions taken when clicked
+     * @param onGetReserver The function that retreives an entrant object for the given reservation
      * */
 
     @Composable
-    fun ReservationRow(reservation: Reservation, onClick: () -> Unit){
+    fun ReservationRow(reservation: Reservation, onClick: () -> Unit, onGetReserver:(String)-> Entrant){
         val startDate = formatDateMillisToDMY(reservation.dates!!.first())
         val endDate = formatDateMillisToDMY(reservation.dates.last())
-        val reserverName = entrantList.getEntrant(reservation.userID!!)
+        val reserverName = onGetReserver(reservation.userID!!)
 
         Card(modifier = Modifier.fillMaxWidth().clickable(onClick = {onClick()}).testTag("Reservation${reservation.resID}")) {
             Row(modifier = Modifier.padding(8.dp)) {

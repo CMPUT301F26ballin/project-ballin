@@ -19,6 +19,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.project_ballin.entrant.Entrant
@@ -105,7 +106,7 @@ class ReservationDetailScreen {
                 }
                 Row(modifier = Modifier.padding(16.dp)){
                     Button(onClick = {navController.navigate("messagingScreen/${ownerID}/${res.userID}")},
-                        modifier = Modifier.fillMaxWidth()) {
+                        modifier = Modifier.fillMaxWidth().testTag("messageUser")) {
                         Text("Message User")
                     }
                 }
@@ -114,7 +115,8 @@ class ReservationDetailScreen {
                         modifier = Modifier.padding(16.dp),
                         horizontalArrangement = Arrangement.Center
                     ) {
-                        Button(onClick = { confirming = true }) {
+                        Button(onClick = { confirming = true },
+                            modifier = Modifier.testTag("rejectButton")) {
                             Text("Reject Reservation")
                         }
                     }

@@ -133,7 +133,6 @@ class MessagingScreen {
                 Row(modifier = Modifier
                     .padding(8.dp)
                     .fillMaxWidth()
-                    .testTag("sendMessageButton")
                     .imePadding()){
 
                     OutlinedTextField(
@@ -151,7 +150,8 @@ class MessagingScreen {
                             messages = onGetMessages(senderID, receiverID)
                             messageContent = ""
                         }
-                    }){
+                    },
+                        modifier = Modifier.testTag("sendMessage")){
                         Text("Send")
                     }
                 }
