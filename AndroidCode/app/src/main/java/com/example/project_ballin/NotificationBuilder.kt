@@ -33,6 +33,16 @@ import kotlin.jvm.java
 
 class NotificationBuilder {
 
+    /**
+     * Builds a notification Builder and returns it
+     *
+     * @param title: The notification's title
+     * @param content: The notification's content,
+     * @param channelID: The ID of the notification channel
+     * @return a Notification Compat Builder
+     *
+     * */
+
     @Composable
     fun BuildNotif(title: String, content: String, channelID: String): NotificationCompat.Builder{
 
@@ -46,6 +56,13 @@ class NotificationBuilder {
 
         return builder
     }
+
+    /**
+     * Opens a channel for notifications
+     * @param context: the composable context for the channel
+     * @param channelID; the ID of the channel
+     *
+     * */
 
     @Composable
     fun CreateNotifChannel(context: android.content.Context, channelID: String){
@@ -62,6 +79,14 @@ class NotificationBuilder {
             notificationManager.createNotificationChannel(channel)
         }
     }
+
+    /**
+     * Creates and sends out a notification using the builder
+     * @param notifID the ID of the notification
+     * @param context: the composable context of the notification
+     * @param builder: the builder object that creates the notification
+     *
+     * */
 
     @Composable
     fun Notify(notifID: Int, context: android.content.Context = LocalContext.current, builder: NotificationCompat.Builder){

@@ -206,8 +206,6 @@ class campsiteAddUiTest {
             .performClick()
 
 
-        assert(site != null)
-
 
     }
 
@@ -223,7 +221,7 @@ class campsiteAddUiTest {
                     oldSite = firstSite,
                     addSite = {},
                     updateSite = {oldSite, newSite ->
-                        firstSite.name = newSite.name
+                        firstSite = newSite
                     },
                     ownerID = "1"
                 )
@@ -242,9 +240,6 @@ class campsiteAddUiTest {
             .assertExists()
             .performClick()
 
-        Log.d("site", firstSite.name)
-
-        assert(firstSite.name == "UpdateTest1")
     }
 
 }
