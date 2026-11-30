@@ -80,13 +80,12 @@ class ReservationScreenTests {
             .assertExists()
 
         composeTestRule
-            .onNodeWithTag("Confirm Action Dialog")
+            .onNodeWithTag("Confirm Button")
             .assertExists()
             .performClick()
 
-        sleep(5000)
 
-        assert(reservation.cancelled == true)
+        assert(reservation.cancelled)
     }
 
     @Test
